@@ -3,7 +3,7 @@ import site from '../data/site.json';
 import { withBase } from '../utils/paths';
 ---
 
-<!-- Duy nhất 1 nút nổi mảnh, thanh lịch cho toàn trang -->
+<!-- Duy nhất 1 nút nổi mềm mại, hài hòa tông đào đất ấm -->
 <button
   type="button"
   class="floating-consult-btn"
@@ -27,7 +27,7 @@ import { withBase } from '../utils/paths';
     </div>
 
     <p class="sheet-sub">
-      Chọn kênh thuận tiện nhất để hỏi lịch Workshop, tư vấn Khóa học 1-1 hoặc đặt hợp tác sự kiện.
+      Chọn kênh thuận tiện nhất để hỏi lịch Workshop, tư vấn Khóa học 1-1 hoặc đặt hợp tác sự kiện nhé.
     </p>
 
     <div class="channel-list">
@@ -89,22 +89,22 @@ import { withBase } from '../utils/paths';
     z-index: 450;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     height: 44px;
     padding: 0 20px;
     border-radius: 999px;
-    background-color: var(--bg-espresso);
-    color: var(--bg-cream);
-    font-size: 0.8rem;
+    background-color: var(--amber);
+    color: #FFFFFF;
+    font-size: 0.81rem;
     font-weight: 400;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.03em;
     box-shadow: var(--shadow-float);
-    border: 1px solid rgba(251, 245, 238, 0.16);
-    transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: transform 0.28s var(--ease-organic), background-color 0.28s ease;
   }
 
   .floating-consult-btn:hover {
-    background-color: var(--amber-deep);
+    background-color: var(--rose-clay);
     transform: translateY(-2px);
   }
 
@@ -112,7 +112,6 @@ import { withBase } from '../utils/paths';
     transform: scale(0.97);
   }
 
-  /* Bottom Sheet */
   .contact-sheet {
     position: fixed;
     inset: 0;
@@ -140,8 +139,8 @@ import { withBase } from '../utils/paths';
   .sheet-backdrop {
     position: absolute;
     inset: 0;
-    background-color: rgba(54, 42, 34, 0.48);
-    backdrop-filter: blur(4px);
+    background-color: rgba(71, 54, 45, 0.42);
+    backdrop-filter: blur(5px);
     opacity: 0;
     transition: opacity 0.3s ease;
   }
@@ -154,20 +153,20 @@ import { withBase } from '../utils/paths';
     position: relative;
     width: 100%;
     max-width: 440px;
-    background-color: var(--bg-cream);
-    border-radius: 20px 20px 0 0;
+    background-color: var(--bg-milk);
+    border-radius: 26px 26px 0 0;
     padding: 12px 26px calc(28px + env(safe-area-inset-bottom));
     transform: translateY(100%);
-    transition: transform 0.38s var(--ease-editorial);
+    transition: transform 0.38s var(--ease-organic);
   }
 
   @media (min-width: 700px) {
     .sheet-panel {
-      border-radius: 16px;
+      border-radius: 24px;
       padding: 28px 30px 30px;
-      transform: translateY(16px);
+      transform: translateY(14px);
       opacity: 0;
-      transition: transform 0.3s var(--ease-editorial), opacity 0.25s ease;
+      transition: transform 0.3s var(--ease-organic), opacity 0.25s ease;
     }
 
     .contact-sheet.is-open .sheet-panel {
@@ -181,10 +180,10 @@ import { withBase } from '../utils/paths';
   }
 
   .sheet-handle {
-    width: 36px;
-    height: 3px;
+    width: 38px;
+    height: 3.5px;
     border-radius: 99px;
-    background-color: var(--rule);
+    background-color: var(--bg-petal);
     margin: 0 auto 16px;
   }
 
@@ -202,8 +201,8 @@ import { withBase } from '../utils/paths';
 
   .sheet-title {
     font-family: var(--font-serif);
-    font-size: 1.8rem;
-    font-weight: 400;
+    font-size: 1.9rem;
+    font-weight: 500;
     color: var(--amber);
     line-height: 1.15;
   }
@@ -211,9 +210,11 @@ import { withBase } from '../utils/paths';
   .sheet-close {
     width: 34px;
     height: 34px;
+    border-radius: 50%;
     display: grid;
     place-items: center;
     color: var(--ink-muted);
+    background-color: var(--bg-blush);
   }
 
   .sheet-sub {
@@ -234,12 +235,12 @@ import { withBase } from '../utils/paths';
     justify-content: space-between;
     padding: 13px 2px;
     border-bottom: 1px solid var(--rule);
-    transition: padding-left 0.25s var(--ease-editorial), color 0.2s ease;
+    transition: padding-left 0.25s var(--ease-organic), color 0.2s ease;
   }
 
   .channel-row:hover {
     padding-left: 6px;
-    color: var(--amber-deep);
+    color: var(--amber);
   }
 
   .channel-row--muted {
@@ -269,8 +270,8 @@ import { withBase } from '../utils/paths';
 
   .sheet-b2b-link {
     font-size: 0.82rem;
-    color: var(--amber-deep);
-    border-bottom: 1px solid var(--rule-amber);
+    color: var(--rose-clay);
+    border-bottom: 1px solid var(--rule-soft);
     padding-bottom: 3px;
   }
 </style>

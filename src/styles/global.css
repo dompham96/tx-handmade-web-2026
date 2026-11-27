@@ -11,16 +11,16 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background-color: var(--bg-white);
+  background-color: var(--bg-milk);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.78;
 }
 
 body {
   min-height: 100dvh;
-  background-color: var(--bg-white);
+  background-color: var(--bg-milk);
   color: var(--ink);
   font-weight: 300;
   overflow-x: clip;
@@ -59,76 +59,66 @@ button {
 }
 
 .section--white {
-  background-color: var(--bg-white);
+  background-color: var(--bg-milk);
 }
 
 .section--cream {
-  background-color: var(--bg-cream);
+  background-color: var(--bg-blush);
 }
 
-/* Tiêu đề biên tập mảnh, thanh lịch */
+/* Tiêu đề mềm mại, nữ tính — bỏ ALL CAPS cứng nhắc */
 .editorial-heading {
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.15rem, 6vw, 3.6rem);
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-size: clamp(2.25rem, 6.4vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   color: var(--amber);
 }
 
 .editorial-heading em {
   font-style: italic;
   font-weight: 400;
-  text-transform: uppercase;
+  color: var(--rose-clay);
 }
 
 .body-copy {
   font-size: clamp(0.9rem, 2vw, 0.98rem);
   font-weight: 300;
   color: var(--ink-secondary);
-  line-height: 1.8;
+  line-height: 1.82;
 }
 
-/* Nút viền mảnh chuẩn editorial (chỉ dùng trong Modal/Trang phụ) */
+/* Nút bo mềm hữu cơ (chỉ dùng trong Popup / Trang phụ) */
 .btn-editorial {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   min-height: 44px;
-  padding: 10px 24px;
-  border: 1px solid var(--amber);
-  color: var(--amber-deep);
-  background-color: transparent;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-soft);
+  color: var(--amber);
+  background-color: rgba(255, 255, 255, 0.6);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  letter-spacing: 0.03em;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
 }
 
 .btn-editorial:hover {
   background-color: var(--amber);
-  color: var(--bg-white);
+  border-color: var(--amber);
+  color: #FFFFFF;
+  transform: translateY(-1px);
 }
 
-.btn-editorial--solid {
-  background-color: var(--bg-espresso);
-  border-color: var(--bg-espresso);
-  color: var(--bg-cream);
-}
-
-.btn-editorial--solid:hover {
-  background-color: var(--amber-deep);
-  border-color: var(--amber-deep);
-}
-
-/* Hiệu ứng xuất hiện nhẹ nhàng khi cuộn */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+  transform: translateY(14px);
+  transition: opacity 0.85s var(--ease-organic), transform 0.85s var(--ease-organic);
 }
 
 .reveal.is-visible {

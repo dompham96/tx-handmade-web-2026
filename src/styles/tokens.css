@@ -1,36 +1,42 @@
 :root {
-  /* Bảng màu tinh giản, ấm áp & thanh thoát (lấy cảm hứng từ gốm, gỗ sồi, đá tự nhiên) */
-  --bg-white: #FFFFFF;
-  --bg-cream: #FBF5EE;
-  --bg-sand: #F3E9DD;
-  --bg-espresso: #362A22;
+  /* Bảng màu hữu cơ (organic), ấm áp & nữ tính — kem sữa, đào phấn, hổ phách mật ong, hồng đất dịu */
+  --bg-milk: #FDF9F5;
+  --bg-blush: #F7ECE2;
+  --bg-petal: #EFE0D3;
+  --bg-cocoa: #46352C;
 
-  --ink: #3E3027;
-  --ink-secondary: #6F5D50;
-  --ink-muted: #988576;
-  --ink-on-dark: #FBF5EE;
+  /* Alias tương thích đồng bộ toàn bộ component */
+  --bg-white: var(--bg-milk);
+  --bg-cream: var(--bg-blush);
+  --bg-sand: var(--bg-petal);
+  --bg-espresso: var(--bg-cocoa);
 
-  --amber: #D3853B;
-  --amber-deep: #B56925;
-  --tx-sun: #FDE073;
+  --ink: #47362D;
+  --ink-secondary: #755F52;
+  --ink-muted: #9E887B;
 
-  --rule: rgba(62, 48, 39, 0.11);
-  --rule-amber: rgba(211, 133, 59, 0.42);
+  --amber: #C97B42;
+  --amber-deep: #B56A36;
+  --amber-soft: #DA9360;
+  --rose-clay: #C27B6A;
+  --tx-sun: #FCE38A;
 
-  /* Chỉ 1 cặp font tinh tế, nhất quán toàn trang */
+  --rule: rgba(71, 54, 45, 0.1);
+  --rule-soft: rgba(201, 123, 66, 0.34);
+  --rule-amber: var(--rule-soft);
+
+  /* Duy nhất 1 cặp font thanh thoát, mềm mại */
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Spacing & Layout */
   --container-max: 1120px;
   --gutter: clamp(20px, 5vw, 48px);
-  --section-space: clamp(64px, 9.5vw, 118px);
+  --section-space: clamp(64px, 9vw, 112px);
   --header-h: 64px;
 
-  /* Shadows */
-  --shadow-soft: 0 14px 36px -14px rgba(54, 42, 34, 0.14);
-  --shadow-float: 0 12px 30px -8px rgba(54, 42, 34, 0.26);
+  --shadow-soft: 0 18px 42px -18px rgba(71, 54, 45, 0.15);
+  --shadow-float: 0 12px 28px -8px rgba(154, 88, 52, 0.28);
 
-  /* Motion */
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-organic: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-editorial: var(--ease-organic);
 }

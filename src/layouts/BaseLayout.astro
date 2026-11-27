@@ -17,7 +17,7 @@ interface Props {
 const {
   title = `${site.brand.name} — Trang sức thủ công, Workshop & Khóa học 1-1`,
   description = site.brand.description,
-  ogImage = site.home.hero.image,
+  ogImage = site.home.hero.slides[0].src,
   currentPath = '/',
   transparentHeader = false,
 } = Astro.props;
@@ -30,7 +30,7 @@ const fullOgImage = new URL(withBase(ogImage), Astro.site ?? 'https://dompham96.
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#FBF5EE" />
+    <meta name="theme-color" content="#FDF9F5" />
     <title>{title}</title>
     <meta name="description" content={description} />
 

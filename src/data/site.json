@@ -2,7 +2,7 @@
   "brand": {
     "name": "TX's Handmade",
     "shortName": "TX's",
-    "tagline": "Trang sức thủ công từ đá tự nhiên, ngọc trai & những câu chuyện kể.",
+    "tagline": "Trang sức thủ công từ đá tự nhiên, ngọc trai & những câu chuyện dịu dàng.",
     "founded": "2015",
     "city": "TP. Hồ Chí Minh",
     "logo": "/images/logo-tx.webp",
@@ -26,118 +26,241 @@
   ],
   "home": {
     "hero": {
-      "brandTop": "TX's",
-      "brandBottom": "HANDMADE",
-      "subtitle": "Trang sức thủ công từ đá tự nhiên, ngọc trai & những câu chuyện kể.",
-      "image": "/images/hero-handcraft.webp",
-      "imageAlt": "Đôi bàn tay nghệ nhân TX's Handmade xỏ hạt ngọc trai, đá tự nhiên và vỏ sò mạ vàng trên bàn gỗ thủ công"
+      "brandTop": "TX’s",
+      "brandBottom": "Handmade",
+      "subtitle": "Trang sức thủ công từ đá tự nhiên, ngọc trai & những câu chuyện dịu dàng.",
+      "slides": [
+        {
+          "src": "/images/hero-handcraft.webp",
+          "alt": "Đôi bàn tay nghệ nhân TX's Handmade xỏ hạt ngọc trai, đá tự nhiên và vỏ sò mạ vàng",
+          "tag": "Handcraft"
+        },
+        {
+          "src": "/images/hero-editorial.webp",
+          "alt": "Bộ sưu tập trang sức vỏ sò tự nhiên và ngọc trai TX's Handmade",
+          "tag": "New Collection"
+        },
+        {
+          "src": "/images/workshop-flatlay.webp",
+          "alt": "Không gian bàn chế tác Workshop cuối tuần cùng hơn 40 loại vật liệu",
+          "tag": "Workshop"
+        },
+        {
+          "src": "/images/hero-duo.webp",
+          "alt": "Trang sức đá tự nhiên phóng khoáng từ TX's Handmade",
+          "tag": "Seasonal Vibe"
+        }
+      ]
     },
     "welcome": {
-      "title": "WELCOME",
-      "body": "Hành trình của TX's Handmade bắt đầu từ năm 2015 tại Sài Gòn, khi những viên đá tự nhiên, ngọc trai và vỏ sò đầu tiên được kết lại bằng đôi bàn tay. Với TX, mỗi món trang sức không chỉ để đeo — mà là một câu chuyện dịu dàng để lưu giữ, sẻ chia qua từng bộ sưu tập, buổi workshop cuối tuần và những lớp học 1-1 ấm cúng."
+      "title": "Welcome",
+      "body": "Hành trình của TX’s Handmade bắt đầu từ năm 2015 tại Sài Gòn, khi những viên đá tự nhiên, ngọc trai và vỏ sò đầu tiên được kết lại bằng đôi bàn tay. Với TX, mỗi món trang sức không chỉ để đeo — mà là một chút niềm vui dịu dàng để lưu giữ và sẻ chia qua từng bộ sưu tập, buổi workshop cuối tuần và những lớp học 1-1 thân tình."
     },
     "showcases": [
       {
         "id": "gallery",
-        "titleLine1": "BỘ SƯU TẬP",
-        "titleLine2": "GALLERY",
-        "description": "Những thiết kế thủ công theo mùa mang hơi thở đại dương, kết hợp ngọc trai nước ngọt, đá tự nhiên và vỏ sò mạ vàng bền màu.",
+        "titleLine1": "Bộ sưu tập",
+        "titleLine2": "Gallery theo mùa",
+        "description": "Những thiết kế thủ công mềm mại mang hơi thở đại dương, kết hợp ngọc trai nước ngọt, đá tự nhiên và vỏ sò mạ vàng.",
         "detailHref": "/gallery",
         "detailLabel": "Xem chi tiết Bộ sưu tập",
         "surface": "cream",
         "images": [
           {
             "src": "/images/product-pearl-gold.webp",
-            "title": "Ngọc Trai & Vỏ Ốc Mạ Vàng",
+            "title": "Ngọc trai & Vỏ ốc mạ vàng",
             "caption": "Dây chuyền ngọc trai nước ngọt kết hợp charm vỏ ốc mạ vàng thủ công."
           },
           {
             "src": "/images/product-gold-charms.webp",
-            "title": "Sắc Vàng Đại Dương",
-            "caption": "Bộ sưu tập dây chuyền charm sao biển, vỏ sò và sinh vật biển tinh xảo."
+            "title": "Sắc vàng đại dương",
+            "caption": "Dây chuyền charm sao biển, vỏ sò và chi tiết biển xi mạ bền màu."
           },
           {
             "src": "/images/product-coral-stones.webp",
-            "title": "Đá Tự Nhiên Theo Mùa",
-            "caption": "Sự phối hợp ngẫu hứng giữa đá san hô đỏ, ngọc lam và chi tiết thủ công."
+            "title": "Đá tự nhiên theo mùa",
+            "caption": "Sự phối hợp ngẫu hứng giữa đá san hô đỏ, ngọc lam và hạt tự nhiên."
+          }
+        ],
+        "popupImages": [
+          {
+            "src": "/images/hero-editorial.webp",
+            "title": "Bộ sưu tập Vỏ Sò & Ngọc Trai",
+            "caption": "Những thiết kế thủ công độc bản tôn lên nét tự do và dịu dàng của người đeo."
+          },
+          {
+            "src": "/images/product-pearl-gold.webp",
+            "title": "Ngọc trai & Vỏ ốc mạ vàng",
+            "caption": "Kết hợp ánh xà cừ dịu mắt của ngọc trai nước ngọt và lớp mạ vàng ấm áp."
+          },
+          {
+            "src": "/images/product-gold-charms.webp",
+            "title": "Sắc vàng đại dương",
+            "caption": "Dây chuyền charm biển tinh xảo dễ phối nhiều tầng cho trang phục thường ngày."
+          },
+          {
+            "src": "/images/product-coral-stones.webp",
+            "title": "Đá tự nhiên đa sắc",
+            "caption": "Mỗi viên đá mang sắc độ riêng, không chiếc nào hoàn toàn giống chiếc nào."
+          },
+          {
+            "src": "/images/product-shells-card.webp",
+            "title": "Tỉ mỉ từng chi tiết hoàn thiện",
+            "caption": "Chế tác thủ công số lượng nhỏ tại xưởng TX’s Handmade TP.HCM."
           }
         ]
       },
       {
         "id": "workshop",
-        "titleLine1": "TRẢI NGHIỆM",
-        "titleLine2": "WORKSHOP",
-        "description": "Những buổi cuối tuần chậm rãi tại TP.HCM để bạn khám phá hơn 40 loại vật liệu và tự tay hoàn thiện trọn bộ dây chuyền, vòng tay, bông tai.",
+        "titleLine1": "Trải nghiệm",
+        "titleLine2": "Workshop cuối tuần",
+        "description": "Gác lại nhịp sống vội vã để chạm vào hơn 40 loại vật liệu tự nhiên và tự tay mang về trọn bộ trang sức của riêng mình.",
         "detailHref": "/workshop",
         "detailLabel": "Xem chi tiết Workshop",
         "surface": "white",
         "images": [
           {
             "src": "/images/workshop-flatlay.webp",
-            "title": "Bàn Chế Tác Cuối Tuần",
-            "caption": "Đầy đủ kềm chuyên dụng, bảng thiết kế gỗ và hơn 40 loại hạt đá, ngọc trai."
+            "title": "Bàn chế tác cuối tuần",
+            "caption": "Đầy đủ kềm chuyên dụng, bảng gỗ và hơn 40 loại hạt đá, ngọc trai."
           },
           {
             "src": "/images/workshop-student-1.webp",
-            "title": "Thành Phẩm Học Viên",
-            "caption": "Mỗi khách tham dự tự tay thiết kế và mang về bộ trang sức 3 món hoàn chỉnh."
+            "title": "Thành phẩm học viên",
+            "caption": "Tự tay thiết kế và mang về trọn bộ dây chuyền, vòng tay, bông tai."
           },
           {
             "src": "/images/workshop-student-3.webp",
-            "title": "Dấu Ấn Cá Nhân",
-            "caption": "Không cần khéo tay từ trước — TX đồng hành từng bước từ lên ý tưởng đến khóa cài."
+            "title": "Dấu ấn của riêng bạn",
+            "caption": "TX hướng dẫn từng bước nhẹ nhàng — không cần khéo tay từ trước."
+          }
+        ],
+        "popupImages": [
+          {
+            "src": "/images/workshop-flatlay.webp",
+            "title": "Bàn chế tác đầy cảm hứng",
+            "caption": "Hơn 40 loại đá tự nhiên, ngọc trai, vỏ sò và charm để bạn tự do sáng tạo."
+          },
+          {
+            "src": "/images/workshop-group.webp",
+            "title": "Không gian ấm cúng như những người bạn",
+            "caption": "Buổi cuối tuần thư thả vừa trò chuyện vừa tỉ mỉ kết từng hạt đá."
+          },
+          {
+            "src": "/images/workshop-student-1.webp",
+            "title": "Bộ sản phẩm hoàn chỉnh mang về",
+            "caption": "Trọn bộ 3 món đồng điệu gồm dây chuyền, vòng tay và bông tai."
+          },
+          {
+            "src": "/images/workshop-student-2.webp",
+            "title": "Sáng tạo không giới hạn phong cách",
+            "caption": "Từ dịu dàng nữ tính đến cá tính phóng khoáng đều do chính bạn chọn lựa."
+          },
+          {
+            "src": "/images/workshop-student-4.webp",
+            "title": "Món quà ý nghĩa cho bản thân & người thương",
+            "caption": "Lưu giữ kỷ niệm đáng yêu qua từng món đồ làm bằng đôi bàn tay."
           }
         ]
       },
       {
         "id": "courses",
-        "titleLine1": "ĐÀO TẠO 1-1",
-        "titleLine2": "KHÓA HỌC",
-        "description": "4 lộ trình học riêng từ Cơ bản, Nâng cao, Dạy nghề mở thương hiệu đến Cá nhân hóa — truyền trọn kỹ thuật khoan vỏ sò, sơn bóng và mạ vàng.",
+        "titleLine1": "Lớp học 1-1",
+        "titleLine2": "Khóa học cùng TX",
+        "description": "4 lộ trình từ Cơ bản, Nâng cao, Dạy nghề mở thương hiệu đến Cá nhân hóa — truyền trọn kỹ thuật xử lý vật liệu và gu thiết kế.",
         "detailHref": "/khoa-hoc",
         "detailLabel": "Xem chi tiết Khóa học",
         "surface": "cream",
         "images": [
           {
             "src": "/images/studio-table.webp",
-            "title": "Không Gian Học 1-1",
-            "caption": "Giáo trình thiết kế riêng theo đúng gu thẩm mỹ và mục tiêu của từng học viên."
+            "title": "Không gian học 1-1",
+            "caption": "Giáo trình thiết kế riêng theo đúng gu thẩm mỹ và mục tiêu của bạn."
           },
           {
             "src": "/images/product-sketch.webp",
-            "title": "Tư Duy Phác Thảo & Thiết Kế",
-            "caption": "Thực hành phác thảo sản phẩm từ con số 0 và nguyên lý phối chất liệu hài hòa."
+            "title": "Phác thảo từ con số 0",
+            "caption": "Thực hành phác thảo sản phẩm và nguyên lý phối chất liệu hài hòa."
           },
           {
             "src": "/images/studio-mentoring.webp",
-            "title": "Kèm Sát Từng Kỹ Thuật",
-            "caption": "Hướng dẫn trực tiếp từ khóa cài cơ bản đến khoan vỏ sò, mạ vàng và kinh doanh."
+            "title": "Kèm sát từng kỹ thuật",
+            "caption": "Truyền nghề từ khóa cài cơ bản đến khoan vỏ sò, phủ bóng và mạ vàng."
+          }
+        ],
+        "popupImages": [
+          {
+            "src": "/images/studio-table.webp",
+            "title": "Lớp học 1-1 thiết kế riêng cho bạn",
+            "caption": "Học trực tiếp cùng TX với đầy đủ dụng cụ và bộ vật liệu thực hành."
+          },
+          {
+            "src": "/images/product-sketch-hands.webp",
+            "title": "Từ bản phác thảo đến bộ sưu tập riêng",
+            "caption": "Rèn tư duy thiết kế và cách chọn lọc bảng màu, tỷ lệ cho từng bộ trang sức."
+          },
+          {
+            "src": "/images/studio-class.webp",
+            "title": "Kỹ thuật chế tác chuyên sâu",
+            "caption": "Khoan lỗ vỏ sò, sơn bóng bảo vệ, mạ vàng và đan dây nghệ thuật không cần keo."
+          },
+          {
+            "src": "/images/studio-beads.webp",
+            "title": "Hành trang mở thương hiệu handmade",
+            "caption": "Chia sẻ trọn kinh nghiệm nguồn vật liệu và vận hành từ hành trình 10 năm của TX."
           }
         ]
       },
       {
         "id": "b2b",
-        "titleLine1": "HỢP TÁC SỰ KIỆN",
-        "titleLine2": "BRANDING B2B",
-        "description": "Thiết kế trọn gói trải nghiệm Branding Workshop mang bản sắc riêng của từng nhãn hàng — đồng hành cùng Elise Urban và nhiều đối tác thời trang.",
+        "titleLine1": "Hợp tác sự kiện",
+        "titleLine2": "Branding Workshop B2B",
+        "description": "Tùy biến trải nghiệm thủ công tinh tế theo phong cách riêng của từng nhãn hàng — như hành trình đồng hành cùng Elise Urban.",
         "detailHref": "/hop-tac-b2b",
         "detailLabel": "Xem chi tiết Hợp tác B2B",
         "surface": "white",
         "images": [
           {
             "src": "/images/elise-overhead.webp",
-            "title": "TX's Handmade × Elise Urban",
+            "title": "TX’s Handmade × Elise Urban",
             "caption": "Đồng hành cùng Elise trong sự kiện ra mắt bộ sưu tập thời trang cao cấp."
           },
           {
             "src": "/images/elise-hands.webp",
-            "title": "Tùy Biến Theo Brand Style",
-            "caption": "Chọn lọc bảng màu hạt đá, dây đan và charm hài hòa tuyệt đối với concept sự kiện."
+            "title": "Tùy biến theo Brand Style",
+            "caption": "Chọn lọc bảng màu hạt đá, dây đan hài hòa với tinh thần sự kiện."
           },
           {
             "src": "/images/elise-guest.webp",
-            "title": "Trải Nghiệm Khách Mời VIP",
-            "caption": "Mang lại điểm chạm cảm xúc đáng nhớ và món quà thủ công do chính khách mời tạo nên."
+            "title": "Trải nghiệm khách mời VIP",
+            "caption": "Tạo điểm chạm cảm xúc đáng nhớ qua món phụ kiện khách mời tự tay làm."
+          }
+        ],
+        "popupImages": [
+          {
+            "src": "/images/elise-overhead.webp",
+            "title": "TX’s Handmade × Elise Urban",
+            "caption": "Không gian Branding Workshop sôi nổi tại sự kiện ra mắt BST mới của Elise."
+          },
+          {
+            "src": "/images/elise-hands.webp",
+            "title": "Đôi tay sáng tạo tại sự kiện",
+            "caption": "Khách mời tự do phối hạt đá & dây theo bảng màu riêng của bộ sưu tập."
+          },
+          {
+            "src": "/images/elise-cords.webp",
+            "title": "Thiết kế concept đồng điệu thương hiệu",
+            "caption": "Mỗi workshop được TX thiết kế riêng từ vật liệu đến cách bày trí bàn trải nghiệm."
+          },
+          {
+            "src": "/images/elise-guest.webp",
+            "title": "Niềm vui lưu giữ sau sự kiện",
+            "caption": "Mỗi vị khách mang về một món trang sức thủ công tinh tế mang dấu ấn thương hiệu."
+          },
+          {
+            "src": "/images/elise-topdown.webp",
+            "title": "Tổ chức trọn gói chuyên nghiệp",
+            "caption": "Phù hợp cho ra mắt BST, tri ân khách VIP, tiệc cuối năm và hoạt động gắn kết."
           }
         ]
       }
