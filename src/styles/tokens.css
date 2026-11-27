@@ -1,46 +1,35 @@
 :root {
-  /* Bảng màu Editorial Craft Atelier — lấy cảm hứng từ giấy mỹ thuật, đá tự nhiên & logo vàng nắng TX's */
-  --bg-paper: #FAF7F2;
-  --bg-ivory: #FFFDF9;
-  --bg-sand: #F1EAE0;
-  --bg-espresso: #1C1917;
-  --bg-espresso-soft: #26221F;
+  /* Bảng màu tinh giản, ấm áp & thanh thoát (lấy cảm hứng từ gốm, gỗ sồi, đá tự nhiên) */
+  --bg-white: #FFFFFF;
+  --bg-cream: #FBF5EE;
+  --bg-sand: #F3E9DD;
+  --bg-espresso: #362A22;
 
-  --ink: #1C1917;
-  --ink-secondary: #44403C;
-  --ink-muted: #78716C;
-  --ink-on-dark: #FAF7F2;
-  --ink-on-dark-muted: rgba(250, 247, 242, 0.72);
+  --ink: #3E3027;
+  --ink-secondary: #6F5D50;
+  --ink-muted: #988576;
+  --ink-on-dark: #FBF5EE;
 
-  --brass: #A67C37;
-  --brass-light: #D4AC63;
-  --terracotta: #9C523B;
+  --amber: #D3853B;
+  --amber-deep: #B56925;
   --tx-sun: #FDE073;
 
-  --rule: rgba(28, 25, 23, 0.12);
-  --rule-strong: rgba(28, 25, 23, 0.24);
-  --rule-dark: rgba(250, 247, 242, 0.16);
+  --rule: rgba(62, 48, 39, 0.11);
+  --rule-amber: rgba(211, 133, 59, 0.42);
 
-  /* Typography */
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Chỉ 1 cặp font tinh tế, nhất quán toàn trang */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Spacing & Layout */
-  --container-max: 1240px;
-  --gutter: clamp(18px, 5vw, 48px);
-  --section-space: clamp(64px, 10vw, 128px);
+  --container-max: 1120px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-space: clamp(64px, 9.5vw, 118px);
   --header-h: 64px;
 
-  /* Radius */
-  --radius-xs: 4px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
-
   /* Shadows */
-  --shadow-soft: 0 12px 32px -12px rgba(28, 25, 23, 0.12);
-  --shadow-float: 0 16px 40px -10px rgba(28, 25, 23, 0.28);
+  --shadow-soft: 0 14px 36px -14px rgba(54, 42, 34, 0.14);
+  --shadow-float: 0 12px 30px -8px rgba(54, 42, 34, 0.26);
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);

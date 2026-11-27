@@ -3,151 +3,116 @@ import site from '../data/site.json';
 import { withBase } from '../utils/paths';
 ---
 
-<!-- Thanh hành động cố định dưới màn hình điện thoại (1 chạm mở kênh liên hệ hoặc B2B) -->
-<div class="mobile-action-bar" role="region" aria-label="Hành động nhanh">
-  <button type="button" class="action-primary" data-open-contact>
-    <span class="action-dot" aria-hidden="true"></span>
-    <span>Nhắn TX tư vấn ngay</span>
-  </button>
-  <a href={withBase('/hop-tac-b2b')} class="action-secondary">
-    Hợp tác B2B
-  </a>
-</div>
+<!-- Duy nhất 1 nút nổi mảnh, thanh lịch cho toàn trang -->
+<button
+  type="button"
+  class="floating-consult-btn"
+  data-open-contact
+  aria-label="Nhắn TX tư vấn"
+>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+  </svg>
+  <span>Nhắn TX tư vấn</span>
+</button>
 
-<!-- Bottom Sheet chọn kênh liên hệ (hoạt động trên cả Mobile & Desktop) -->
+<!-- Hộp chọn kênh liên hệ tinh gọn -->
 <div class="contact-sheet" id="contact-sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-sheet-title">
   <div class="sheet-backdrop" data-close-contact></div>
   <div class="sheet-panel">
     <div class="sheet-handle" aria-hidden="true"></div>
     <div class="sheet-head">
-      <div>
-        <span class="eyebrow">Kết nối 1 chạm</span>
-        <h2 id="contact-sheet-title" class="sheet-title">Nhắn tin cùng TX's Handmade</h2>
-      </div>
+      <h2 id="contact-sheet-title" class="sheet-title">Nhắn tin cùng TX’s</h2>
       <button type="button" class="sheet-close" data-close-contact aria-label="Đóng hộp liên hệ">✕</button>
     </div>
 
     <p class="sheet-sub">
-      Chọn kênh bạn hay dùng nhất để đăng ký Workshop cuối tuần, tư vấn Khóa học 1-1 hoặc hỏi thêm về sản phẩm nhé.
+      Chọn kênh thuận tiện nhất để hỏi lịch Workshop, tư vấn Khóa học 1-1 hoặc đặt hợp tác sự kiện.
     </p>
 
     <div class="channel-list">
-      <a href={site.contact.messengerUrl} target="_blank" rel="noopener noreferrer" class="channel-card">
-        <span class="channel-badge">FB</span>
-        <span class="channel-info">
+      <a href={site.contact.messengerUrl} target="_blank" rel="noopener noreferrer" class="channel-row">
+        <span>
           <strong>Facebook Messenger</strong>
-          <small>Nhắn trực tiếp Fanpage TX's Handmade</small>
+          <small>Fanpage TX’s Handmade</small>
         </span>
-        <span class="channel-go" aria-hidden="true">↗</span>
+        <span class="channel-arrow" aria-hidden="true">→</span>
       </a>
 
-      <a href={site.contact.instagramUrl} target="_blank" rel="noopener noreferrer" class="channel-card">
-        <span class="channel-badge">IG</span>
-        <span class="channel-info">
-          <strong>Instagram DM (@tx.bracelet)</strong>
-          <small>Xem ảnh mới & nhắn tin tư vấn nhanh</small>
+      <a href={site.contact.instagramUrl} target="_blank" rel="noopener noreferrer" class="channel-row">
+        <span>
+          <strong>Instagram DM</strong>
+          <small>@tx.bracelet</small>
         </span>
-        <span class="channel-go" aria-hidden="true">↗</span>
+        <span class="channel-arrow" aria-hidden="true">→</span>
       </a>
 
-      <a href={site.contact.tiktokUrl} target="_blank" rel="noopener noreferrer" class="channel-card">
-        <span class="channel-badge">TT</span>
-        <span class="channel-info">
-          <strong>TikTok (@tx_handmade)</strong>
-          <small>Video mẹo làm nghề & hậu trường xưởng</small>
+      <a href={site.contact.tiktokUrl} target="_blank" rel="noopener noreferrer" class="channel-row">
+        <span>
+          <strong>TikTok</strong>
+          <small>@tx_handmade</small>
         </span>
-        <span class="channel-go" aria-hidden="true">↗</span>
+        <span class="channel-arrow" aria-hidden="true">→</span>
       </a>
 
       {site.contact.zaloUrl ? (
-        <a href={site.contact.zaloUrl} target="_blank" rel="noopener noreferrer" class="channel-card channel-card--highlight">
-          <span class="channel-badge">ZL</span>
-          <span class="channel-info">
-            <strong>Zalo TX's Handmade</strong>
-            <small>Phản hồi nhanh & gửi lịch workshop</small>
+        <a href={site.contact.zaloUrl} target="_blank" rel="noopener noreferrer" class="channel-row">
+          <span>
+            <strong>Zalo TX’s Handmade</strong>
+            <small>Phản hồi trực tiếp</small>
           </span>
-          <span class="channel-go" aria-hidden="true">↗</span>
+          <span class="channel-arrow" aria-hidden="true">→</span>
         </a>
       ) : (
-        <div class="channel-card channel-card--soon" aria-disabled="true">
-          <span class="channel-badge">ZL</span>
-          <span class="channel-info">
-            <strong>Zalo OA TX's Handmade</strong>
-            <small>Đang cập nhật đường dẫn ở giai đoạn kế tiếp</small>
+        <div class="channel-row channel-row--muted" aria-disabled="true">
+          <span>
+            <strong>Zalo TX’s Handmade</strong>
+            <small>Sẽ cập nhật đường dẫn ở giai đoạn sau</small>
           </span>
         </div>
       )}
     </div>
 
-    <div class="sheet-b2b">
-      <span>Bạn đại diện nhãn hàng muốn đặt Branding Workshop?</span>
-      <a href={withBase('/hop-tac-b2b')} data-close-contact class="text-link">Gửi Brief B2B tại đây →</a>
+    <div class="sheet-footer">
+      <a href={withBase('/hop-tac-b2b')} data-close-contact class="sheet-b2b-link">
+        Đặt Branding Workshop cho nhãn hàng (B2B) →
+      </a>
     </div>
   </div>
 </div>
 
 <style>
-  .mobile-action-bar {
+  .floating-consult-btn {
     position: fixed;
-    left: 14px;
-    right: 14px;
-    bottom: max(14px, env(safe-area-inset-bottom));
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
     z-index: 450;
-    display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: 8px;
-    padding: 6px;
-    border-radius: var(--radius-pill);
-    background-color: rgba(28, 25, 23, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: var(--shadow-float);
-    border: 1px solid rgba(250, 247, 242, 0.14);
-  }
-
-  .action-primary,
-  .action-secondary {
-    min-height: 44px;
-    border-radius: var(--radius-pill);
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    padding-inline: 14px;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    gap: 9px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background-color: var(--bg-espresso);
+    color: var(--bg-cream);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    box-shadow: var(--shadow-float);
+    border: 1px solid rgba(251, 245, 238, 0.16);
+    transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease;
   }
 
-  .action-primary {
-    background-color: var(--tx-sun);
-    color: var(--ink);
+  .floating-consult-btn:hover {
+    background-color: var(--amber-deep);
+    transform: translateY(-2px);
   }
 
-  .action-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--terracotta);
-  }
-
-  .action-secondary {
-    color: var(--bg-ivory);
-    background-color: rgba(250, 247, 242, 0.08);
-  }
-
-  .action-primary:active,
-  .action-secondary:active {
+  .floating-consult-btn:active {
     transform: scale(0.97);
   }
 
-  @media (min-width: 900px) {
-    .mobile-action-bar {
-      display: none;
-    }
-  }
-
-  /* Bottom Sheet Modal */
+  /* Bottom Sheet */
   .contact-sheet {
     position: fixed;
     inset: 0;
@@ -175,8 +140,8 @@ import { withBase } from '../utils/paths';
   .sheet-backdrop {
     position: absolute;
     inset: 0;
-    background-color: rgba(28, 25, 23, 0.56);
-    backdrop-filter: blur(5px);
+    background-color: rgba(54, 42, 34, 0.48);
+    backdrop-filter: blur(4px);
     opacity: 0;
     transition: opacity 0.3s ease;
   }
@@ -188,27 +153,26 @@ import { withBase } from '../utils/paths';
   .sheet-panel {
     position: relative;
     width: 100%;
-    max-width: 480px;
-    background-color: var(--bg-paper);
-    border-radius: 24px 24px 0 0;
-    padding: 12px 22px calc(26px + env(safe-area-inset-bottom));
+    max-width: 440px;
+    background-color: var(--bg-cream);
+    border-radius: 20px 20px 0 0;
+    padding: 12px 26px calc(28px + env(safe-area-inset-bottom));
     transform: translateY(100%);
     transition: transform 0.38s var(--ease-editorial);
-    box-shadow: 0 -16px 48px rgba(28, 25, 23, 0.22);
   }
 
   @media (min-width: 700px) {
     .sheet-panel {
-      border-radius: 24px;
-      padding: 26px 28px 28px;
-      transform: translateY(18px) scale(0.97);
+      border-radius: 16px;
+      padding: 28px 30px 30px;
+      transform: translateY(16px);
       opacity: 0;
-      transition: transform 0.32s var(--ease-editorial), opacity 0.25s ease;
+      transition: transform 0.3s var(--ease-editorial), opacity 0.25s ease;
     }
 
     .contact-sheet.is-open .sheet-panel {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
   }
 
@@ -217,10 +181,10 @@ import { withBase } from '../utils/paths';
   }
 
   .sheet-handle {
-    width: 40px;
-    height: 4px;
+    width: 36px;
+    height: 3px;
     border-radius: 99px;
-    background-color: var(--rule-strong);
+    background-color: var(--rule);
     margin: 0 auto 16px;
   }
 
@@ -232,31 +196,28 @@ import { withBase } from '../utils/paths';
 
   .sheet-head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 12px;
   }
 
   .sheet-title {
     font-family: var(--font-serif);
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-top: 6px;
-    line-height: 1.2;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--amber);
+    line-height: 1.15;
   }
 
   .sheet-close {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid var(--rule-strong);
+    width: 34px;
+    height: 34px;
     display: grid;
     place-items: center;
-    flex-shrink: 0;
+    color: var(--ink-muted);
   }
 
   .sheet-sub {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: var(--ink-secondary);
     margin-top: 8px;
     margin-bottom: 18px;
@@ -265,78 +226,52 @@ import { withBase } from '../utils/paths';
   .channel-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
   }
 
-  .channel-card {
+  .channel-row {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 13px 15px;
-    border-radius: var(--radius-md);
-    background-color: var(--bg-ivory);
-    border: 1px solid var(--rule);
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    justify-content: space-between;
+    padding: 13px 2px;
+    border-bottom: 1px solid var(--rule);
+    transition: padding-left 0.25s var(--ease-editorial), color 0.2s ease;
   }
 
-  .channel-card:hover {
-    border-color: var(--ink);
-    transform: translateY(-1px);
+  .channel-row:hover {
+    padding-left: 6px;
+    color: var(--amber-deep);
   }
 
-  .channel-card--soon {
-    opacity: 0.62;
-    background-color: var(--bg-sand);
+  .channel-row--muted {
+    opacity: 0.55;
     pointer-events: none;
   }
 
-  .channel-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background-color: var(--bg-espresso);
-    color: var(--tx-sun);
-    display: grid;
-    place-items: center;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    flex-shrink: 0;
-  }
-
-  .channel-info {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    line-height: 1.3;
-  }
-
-  .channel-info strong {
+  .channel-row strong {
+    display: block;
     font-size: 0.92rem;
-    font-weight: 600;
+    font-weight: 400;
   }
 
-  .channel-info small {
-    font-size: 0.78rem;
+  .channel-row small {
+    display: block;
+    font-size: 0.76rem;
     color: var(--ink-muted);
-    margin-top: 2px;
   }
 
-  .channel-go {
-    font-size: 1rem;
-    color: var(--brass);
+  .channel-arrow {
+    color: var(--amber);
   }
 
-  .sheet-b2b {
+  .sheet-footer {
     margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    font-size: 0.84rem;
-    color: var(--ink-secondary);
+  }
+
+  .sheet-b2b-link {
+    font-size: 0.82rem;
+    color: var(--amber-deep);
+    border-bottom: 1px solid var(--rule-amber);
+    padding-bottom: 3px;
   }
 </style>
 

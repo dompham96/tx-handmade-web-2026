@@ -11,38 +11,21 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background-color: var(--bg-paper);
+  background-color: var(--bg-white);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.75;
 }
 
 body {
   min-height: 100dvh;
-  background-color: var(--bg-paper);
+  background-color: var(--bg-white);
   color: var(--ink);
+  font-weight: 300;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  padding-bottom: 84px; /* Chừa khoảng thở cho Sticky Mobile Bar */
-}
-
-@media (min-width: 900px) {
-  body {
-    padding-bottom: 0;
-  }
-}
-
-/* Lớp hạt giấy mỹ thuật siêu mảnh tạo chiều sâu vật lý */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 900;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 img {
@@ -64,7 +47,6 @@ button {
   cursor: pointer;
 }
 
-/* Layout Utilities */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -76,165 +58,77 @@ button {
   padding-block: var(--section-space);
 }
 
-.section--tight {
-  padding-block: clamp(44px, 7vw, 88px);
+.section--white {
+  background-color: var(--bg-white);
 }
 
-.section--dark {
-  background-color: var(--bg-espresso);
-  color: var(--ink-on-dark);
+.section--cream {
+  background-color: var(--bg-cream);
 }
 
-.section--sand {
-  background-color: var(--bg-sand);
-}
-
-/* Typography Hierarchy */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+/* Tiêu đề biên tập mảnh, thanh lịch */
+.editorial-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 6vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: var(--amber);
 }
 
-.eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 1px;
-  background-color: currentColor;
-}
-
-.section--dark .eyebrow {
-  color: var(--tx-sun);
-}
-
-.display-title {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.section-heading {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: clamp(1.9rem, 5.2vw, 3.1rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin-top: 12px;
-}
-
-.section-heading em {
+.editorial-heading em {
   font-style: italic;
-  font-weight: 500;
-  color: var(--terracotta);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
-.section--dark .section-heading em {
-  color: var(--tx-sun);
-}
-
-.lead {
-  font-size: clamp(0.96rem, 2.2vw, 1.08rem);
+.body-copy {
+  font-size: clamp(0.9rem, 2vw, 0.98rem);
+  font-weight: 300;
   color: var(--ink-secondary);
-  line-height: 1.7;
-  max-width: 56ch;
+  line-height: 1.8;
 }
 
-.section--dark .lead {
-  color: var(--ink-on-dark-muted);
-}
-
-/* Buttons */
-.btn {
+/* Nút viền mảnh chuẩn editorial (chỉ dùng trong Modal/Trang phụ) */
+.btn-editorial {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: var(--radius-pill);
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  transition: transform 0.3s var(--ease-editorial), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  white-space: nowrap;
-}
-
-.btn:active {
-  transform: scale(0.97);
-}
-
-.btn--primary {
-  background-color: var(--ink);
-  color: var(--bg-ivory);
-  border: 1px solid var(--ink);
-}
-
-.btn--primary:hover {
-  background-color: var(--terracotta);
-  border-color: var(--terracotta);
-}
-
-.btn--sun {
-  background-color: var(--tx-sun);
-  color: var(--ink);
-  border: 1px solid var(--tx-sun);
-  font-weight: 600;
-}
-
-.btn--sun:hover {
-  background-color: #FCE89A;
-}
-
-.btn--outline {
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid var(--amber);
+  color: var(--amber-deep);
   background-color: transparent;
-  color: var(--ink);
-  border: 1px solid var(--rule-strong);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-.btn--outline:hover {
-  border-color: var(--ink);
-  background-color: rgba(28, 25, 23, 0.04);
+.btn-editorial:hover {
+  background-color: var(--amber);
+  color: var(--bg-white);
 }
 
-.btn--outline-light {
-  background-color: rgba(250, 247, 242, 0.08);
-  color: var(--bg-ivory);
-  border: 1px solid rgba(250, 247, 242, 0.35);
-  backdrop-filter: blur(8px);
+.btn-editorial--solid {
+  background-color: var(--bg-espresso);
+  border-color: var(--bg-espresso);
+  color: var(--bg-cream);
 }
 
-.btn--outline-light:hover {
-  background-color: rgba(250, 247, 242, 0.18);
-  border-color: var(--bg-ivory);
+.btn-editorial--solid:hover {
+  background-color: var(--amber-deep);
+  border-color: var(--amber-deep);
 }
 
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding-bottom: 4px;
-  border-bottom: 1px solid currentColor;
-  transition: gap 0.3s var(--ease-editorial), opacity 0.2s ease;
-}
-
-.text-link:hover {
-  gap: 13px;
-  opacity: 0.8;
-}
-
-/* Editorial Reveal Animation */
+/* Hiệu ứng xuất hiện nhẹ nhàng khi cuộn */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.75s var(--ease-editorial), transform 0.75s var(--ease-editorial);
+  transform: translateY(16px);
+  transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
 }
 
 .reveal.is-visible {
@@ -250,8 +144,7 @@ button {
   }
 }
 
-/* Focus accessibility */
 :focus-visible {
-  outline: 2px solid var(--brass);
+  outline: 1.5px solid var(--amber);
   outline-offset: 3px;
 }

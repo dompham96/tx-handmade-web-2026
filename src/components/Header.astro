@@ -4,21 +4,16 @@ import { withBase } from '../utils/paths';
 
 interface Props {
   currentPath?: string;
+  transparent?: boolean;
 }
 
-const { currentPath = '/' } = Astro.props;
+const { currentPath = '/', transparent = false } = Astro.props;
 ---
 
-<header class="site-header" id="site-header">
+<header class:list={['site-header', { 'is-transparent': transparent }]} id="site-header">
   <div class="container header-inner">
-    <a href={withBase('/')} class="brand-lockup" aria-label="TX's Handmade — Về trang chủ">
-      <span class="brand-mark">
-        <img src={withBase(site.brand.logo)} alt="Logo TX's Handmade" width="38" height="38" />
-      </span>
-      <span class="brand-text">
-        <span class="brand-name">{site.brand.name}</span>
-        <span class="brand-sub">Est. {site.brand.founded} · Sài Gòn</span>
-      </span>
+    <a href={withBase('/')} class="brand-wordmark" aria-label="TX's Handmade — Về trang chủ">
+      TX’s <em>Handmade</em>
     </a>
 
     <nav class="desktop-nav" aria-label="Điều hướng chính">
@@ -32,22 +27,17 @@ const { currentPath = '/' } = Astro.props;
       })}
     </nav>
 
-    <div class="header-actions">
-      <button type="button" class="btn btn--primary header-cta" data-open-contact>
-        Nhắn TX ngay
-      </button>
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menu-toggle"
-        aria-label="Mở menu điều hướng"
-        aria-expanded="false"
-        aria-controls="mobile-drawer"
-      >
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
-      </button>
-    </div>
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Mở menu điều hướng"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+    </button>
   </div>
 </header>
 
@@ -56,21 +46,22 @@ const { currentPath = '/' } = Astro.props;
   <div class="drawer-backdrop" data-close-drawer></div>
   <div class="drawer-panel">
     <div class="drawer-top">
-      <span class="eyebrow">Danh mục</span>
+      <span class="drawer-brand">TX’s <em>Handmade</em></span>
       <button type="button" class="drawer-close" data-close-drawer aria-label="Đóng menu">
         ✕
       </button>
     </div>
 
     <nav class="drawer-nav" aria-label="Menu di động">
-      {site.nav.map((item, index) => (
+      <a href={withBase('/')} class:list={['drawer-link', { 'is-active': currentPath === '/' }]}>
+        Trang chủ
+      </a>
+      {site.nav.map((item) => (
         <a
           href={withBase(item.href)}
           class:list={['drawer-link', { 'is-active': currentPath === item.href }]}
         >
-          <span class="drawer-index">0{index + 1}</span>
-          <span class="drawer-label">{item.label}</span>
-          <span class="drawer-arrow" aria-hidden="true">→</span>
+          {item.label}
         </a>
       ))}
     </nav>
@@ -92,10 +83,30 @@ const { currentPath = '/' } = Astro.props;
     top: 0;
     z-index: 400;
     height: var(--header-h);
-    background-color: rgba(250, 247, 242, 0.86);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--rule);
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  }
+
+  .site-header.is-transparent {
+    position: fixed;
+    left: 0;
+    right: 0;
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+    color: #FFFFFF;
+  }
+
+  .site-header.is-transparent.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: var(--rule);
+    color: var(--ink);
   }
 
   .header-inner {
@@ -103,132 +114,80 @@ const { currentPath = '/' } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 20px;
   }
 
-  .brand-lockup {
-    display: inline-flex;
-    align-items: center;
-    gap: 11px;
-  }
-
-  .brand-mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    overflow: hidden;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(28, 25, 23, 0.08);
-    border: 1px solid rgba(28, 25, 23, 0.08);
-  }
-
-  .brand-mark img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-
-  .brand-name {
+  .brand-wordmark {
     font-family: var(--font-serif);
-    font-size: 1.08rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--ink);
+    font-size: 1.38rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: inherit;
+    white-space: nowrap;
   }
 
-  .brand-sub {
-    font-size: 0.66rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    margin-top: 2px;
+  .brand-wordmark em {
+    font-style: italic;
+    font-weight: 400;
   }
 
   .desktop-nav {
     display: none;
     align-items: center;
-    gap: 28px;
+    gap: 30px;
   }
 
   .nav-link {
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--ink-secondary);
-    position: relative;
-    padding-block: 6px;
-    transition: color 0.2s ease;
-  }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1.5px;
-    background-color: var(--terracotta);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s var(--ease-editorial);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: inherit;
+    opacity: 0.85;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: opacity 0.2s ease, border-color 0.25s ease;
   }
 
   .nav-link:hover,
   .nav-link.is-active {
-    color: var(--ink);
-  }
-
-  .nav-link.is-active::after,
-  .nav-link:hover::after {
-    transform: scaleX(1);
-  }
-
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .header-cta {
-    display: none;
-    min-height: 40px;
-    padding: 8px 18px;
-    font-size: 0.84rem;
+    opacity: 1;
+    border-bottom-color: currentColor;
   }
 
   .menu-toggle {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 1px solid var(--rule-strong);
+    width: 40px;
+    height: 40px;
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    background-color: var(--bg-ivory);
+    gap: 6px;
+    color: inherit;
   }
 
   .menu-line {
-    width: 17px;
-    height: 1.5px;
-    background-color: var(--ink);
-    border-radius: 2px;
-    transition: transform 0.25s ease;
+    width: 22px;
+    height: 1px;
+    background-color: currentColor;
   }
 
-  @media (min-width: 960px) {
+  @media (min-width: 900px) {
+    .site-header.is-transparent:not(.is-scrolled) .brand-wordmark {
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+      overflow: hidden;
+    }
+
+    .site-header.is-transparent:not(.is-scrolled) .header-inner {
+      justify-content: center;
+    }
+
     .desktop-nav {
       display: flex;
     }
-    .header-cta {
-      display: inline-flex;
-    }
+
     .menu-toggle {
       display: none;
     }
@@ -252,7 +211,7 @@ const { currentPath = '/' } = Astro.props;
   .drawer-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(28, 25, 23, 0.45);
+    background: rgba(54, 42, 34, 0.42);
     backdrop-filter: blur(4px);
     opacity: 0;
     transition: opacity 0.35s ease;
@@ -267,15 +226,15 @@ const { currentPath = '/' } = Astro.props;
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(88vw, 380px);
-    background-color: var(--bg-paper);
-    padding: 22px 24px 32px;
+    width: min(84vw, 340px);
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    padding: 24px 28px 32px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transform: translateX(100%);
     transition: transform 0.4s var(--ease-editorial);
-    box-shadow: -12px 0 40px rgba(28, 25, 23, 0.18);
   }
 
   .mobile-drawer.is-open .drawer-panel {
@@ -290,80 +249,74 @@ const { currentPath = '/' } = Astro.props;
     border-bottom: 1px solid var(--rule);
   }
 
+  .drawer-brand {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--amber);
+  }
+
   .drawer-close {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid var(--rule-strong);
+    width: 36px;
+    height: 36px;
     display: grid;
     place-items: center;
     font-size: 0.95rem;
+    color: var(--ink-secondary);
   }
 
   .drawer-nav {
     display: flex;
     flex-direction: column;
-    margin-block: 16px auto;
+    margin-block: 20px auto;
   }
 
   .drawer-link {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    padding: 15px 4px;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .drawer-index {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--brass);
-    letter-spacing: 0.1em;
-  }
-
-  .drawer-label {
     font-family: var(--font-serif);
-    font-size: 1.4rem;
-    font-weight: 500;
-    flex: 1;
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
   }
 
-  .drawer-link.is-active .drawer-label {
+  .drawer-link.is-active {
     font-style: italic;
-    color: var(--terracotta);
-  }
-
-  .drawer-arrow {
-    font-size: 1rem;
-    color: var(--ink-muted);
+    color: var(--amber);
   }
 
   .drawer-footer {
     padding-top: 20px;
-    border-top: 1px solid var(--rule);
   }
 
   .drawer-note {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     color: var(--ink-secondary);
     margin-bottom: 14px;
   }
 
   .drawer-socials {
     display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 0.82rem;
-    font-weight: 600;
+    gap: 18px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--brass);
+    color: var(--amber-deep);
   }
 </style>
 
 <script>
+  const header = document.getElementById('site-header');
+  if (header?.classList.contains('is-transparent')) {
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 80);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   const toggleBtn = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
   const closeTargets = document.querySelectorAll('[data-close-drawer]');
