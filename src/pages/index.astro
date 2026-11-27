@@ -3,11 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import site from '../data/site.json';
 import { withBase } from '../utils/paths';
 
-const { hero, welcome, showcases } = site.home;
+const { hero, welcome, interlude, showcases } = site.home;
+const galleryGroup = showcases.find((g) => g.id === 'gallery')!;
+const workshopGroup = showcases.find((g) => g.id === 'workshop')!;
+const coursesGroup = showcases.find((g) => g.id === 'courses')!;
+const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
 ---
 
 <BaseLayout currentPath="/" transparentHeader={true}>
-  <!-- 1. HERO FULL-BLEED: SLIDESHOW TỰ ĐỘNG 4 HÌNH (HANDCRAFT · NEW COLLECTION · WORKSHOP · SEASONAL) -->
+  <!-- 1. HERO FULL-BLEED SLIDESHOW 4 HÌNH + SÓNG HỮU CƠ -->
   <section class="hero-craft" aria-label="TX's Handmade">
     <div class="hero-slides" id="hero-slides">
       {hero.slides.map((slide, i) => (
@@ -26,7 +30,6 @@ const { hero, welcome, showcases } = site.home;
     <div class="hero-veil" aria-hidden="true"></div>
 
     <div class="hero-brand-center">
-      <!-- Họa tiết vỏ sò & tia nắng vẽ tay hữu cơ siêu mảnh -->
       <svg class="hero-organic-mark" width="38" height="28" viewBox="0 0 42 30" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 25C13.5 25 8 20.5 7 14.2c-.3-2 1.1-3.8 3-3.5 1.3.2 2.4-.7 3.1-2 .9-1.7 2.8-2.6 4.7-1.9 1.2.4 2.2-.3 3.2-1.8 1 1.5 2 2.2 3.2 1.8 1.9-.7 3.8.2 4.7 1.9.7 1.3 1.8 2.2 3.1 2 1.9-.3 3.3 1.5 3 3.5-1 6.3-6.5 10.8-14 10.8Z" />
         <path d="M21 25V9M21 25l-5.5-13.2M21 25l5.5-13.2M21 25l-10-9.5M21 25l10-9.5" opacity="0.72" />
@@ -40,7 +43,6 @@ const { hero, welcome, showcases } = site.home;
       <p class="hero-brand-sub">{hero.subtitle}</p>
     </div>
 
-    <!-- Dấu chỉ slide siêu mảnh & nhãn dịu mắt ở chân Hero -->
     <div class="hero-indicators" aria-label="Chuyển ảnh bìa">
       {hero.slides.map((slide, i) => (
         <button
@@ -54,17 +56,15 @@ const { hero, welcome, showcases } = site.home;
       ))}
     </div>
 
-    <!-- Đường sóng hữu cơ mềm mại nối mượt sang phần Welcome -->
-    <svg class="hero-wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="wave-bottom" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,38 C280,82 540,4 860,44 C1120,76 1300,26 1440,34 L1440,72 L0,72 Z" fill="var(--bg-milk)" />
     </svg>
   </section>
 
-  <!-- 2. WELCOME + GIỚI THIỆU MỀM MẠI VỀ TX -->
+  <!-- 2. WELCOME -->
   <section class="section section--white welcome-section">
     <div class="container welcome-inner reveal">
       <h2 class="editorial-heading welcome-title">{welcome.title}</h2>
-      <!-- Họa tiết cành lá & hạt ngọc trai vẽ tay mảnh thay cho đường kẻ thẳng -->
       <svg class="organic-divider" width="68" height="18" viewBox="0 0 68 18" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
         <path d="M2 9c10 0 15-6 23-6 4 0 6 3 9 6 3-3 5-6 9-6 8 0 13 6 23 6" opacity="0.65" />
         <circle cx="34" cy="10.5" r="2.5" fill="currentColor" stroke="none" opacity="0.7" />
@@ -73,57 +73,193 @@ const { hero, welcome, showcases } = site.home;
     </div>
   </section>
 
-  <!-- 3. CÁC CỤM ẢNH DỊCH VỤ (GALLERY · WORKSHOP · KHÓA HỌC · HỢP TÁC B2B — MỖI MỤC 3 HÌNH) -->
-  {showcases.map((group) => (
-    <section
-      id={group.id}
-      class:list={['section', group.surface === 'cream' ? 'section--cream' : 'section--white', 'showcase-section']}
-    >
-      <div class="container">
-        <div class="showcase-head reveal">
-          <h2 class="editorial-heading showcase-title">
-            <span>{group.titleLine1}</span>
-            <em>{group.titleLine2}</em>
-          </h2>
-          <p class="body-copy showcase-desc">{group.description}</p>
-        </div>
+  <!-- 3. GALLERY — LAYOUT 1: CÁC Ô CỬA SỔ VIỀN KÉP TỰ TRƯỢT NGANG VÔ HẠN -->
+  <section id="gallery" class="section section--cream gallery-marquee-section">
+    <div class="container center-head reveal">
+      <h2 class="editorial-heading">
+        {galleryGroup.titleLine1}<br /><em>{galleryGroup.titleLine2}</em>
+      </h2>
+      <p class="body-copy center-desc">{galleryGroup.description}</p>
+    </div>
 
-        <div class="arch-rail" data-arch-group={group.id}>
-          {group.images.map((img, idx) => (
+    <div class="window-marquee" aria-label="Bộ sưu tập TX's Handmade">
+      <div class="window-track">
+        {[...galleryGroup.images, ...galleryGroup.images].map((img, i) => {
+          const origIdx = i % galleryGroup.images.length;
+          return (
             <button
               type="button"
-              class="arch-card reveal"
-              style={`transition-delay: ${idx * 75}ms`}
+              class:list={['window-item', { 'is-tall': origIdx % 2 === 1 }]}
               data-open-viewer
-              data-group-id={group.id}
-              data-index={idx}
-              aria-label={`Xem bộ ảnh ${group.titleLine2}: ${img.title}`}
+              data-group-id="gallery"
+              data-index={origIdx}
+              aria-label={`Xem bộ sưu tập: ${img.title}`}
             >
-              <div class="arch-frame">
-                <img
-                  src={withBase(img.src)}
-                  alt={img.title}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div class="arch-caption">
-                  <span class="arch-title">{img.title}</span>
-                </div>
-              </div>
+              <span class="window-outer">
+                <span class="window-inner">
+                  <img src={withBase(img.src)} alt={img.title} loading="eager" decoding="async" />
+                </span>
+              </span>
+              <span class="window-label">{img.title}</span>
             </button>
-          ))}
-        </div>
+          );
+        })}
       </div>
-    </section>
-  ))}
+    </div>
+  </section>
 
-  <!-- POPUP XEM HÌNH LỚN BO GÓC MỀM + ANIMATION CHẠY TỰ ĐỘNG 4–5 HÌNH + NÚT ĐIỀU HƯỚNG -->
+  <!-- 4. WORKSHOP — LAYOUT 2: 3 THẺ VÒM MỘC MẠC (ẢNH TRÊN + KHỐI CHỮ MỀM PHÍA DƯỚI) -->
+  <section id="workshop" class="section section--white workshop-section">
+    <div class="container">
+      <div class="center-head reveal">
+        <h2 class="editorial-heading">
+          {workshopGroup.titleLine1} <em>{workshopGroup.titleLine2}</em>
+        </h2>
+        <p class="body-copy center-desc">{workshopGroup.description}</p>
+      </div>
+
+      <div class="workshop-trio">
+        {workshopGroup.images.map((img, idx) => (
+          <button
+            type="button"
+            class="ws-arch-card reveal"
+            style={`transition-delay: ${idx * 80}ms`}
+            data-open-viewer
+            data-group-id="workshop"
+            data-index={idx}
+            aria-label={`Xem Workshop: ${img.title}`}
+          >
+            <div class="ws-arch-photo">
+              <img src={withBase(img.src)} alt={img.title} loading="lazy" decoding="async" />
+            </div>
+            <div class="ws-arch-panel">
+              <h3 class="ws-card-title">{img.title}</h3>
+              <p class="ws-card-caption">{img.caption}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KHOẢNG NGHỈ THỊ GIÁC TRƯỚC PHẦN KHÓA HỌC (ẢNH LỚN + ĐƯỜNG GIAO LƯỢN SÓNG TRÊN & DƯỚI) -->
+  <section class="interlude-band" aria-label="Không gian thủ công TX's Handmade">
+    <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L1440,0 L1440,34 C1180,74 880,6 560,44 C300,74 120,26 0,42 Z" fill="var(--bg-milk)" />
+    </svg>
+
+    <img
+      src={withBase(interlude.image)}
+      alt={interlude.alt}
+      class="interlude-bg"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="interlude-veil" aria-hidden="true"></div>
+
+    <div class="container interlude-content reveal">
+      <p class="interlude-quote">{interlude.quote}</p>
+      <span class="interlude-caption">{interlude.caption}</span>
+    </div>
+
+    <svg class="wave-bottom" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,42 C320,2 620,76 960,36 C1180,10 1330,48 1440,34 L1440,72 L0,72 Z" fill="var(--bg-milk)" />
+    </svg>
+  </section>
+
+  <!-- 6. KHÓA HỌC 1-1 — LAYOUT 3: BỐ CỤC BẤT ĐỐI XỨNG ĐƯỜNG CONG HỮU CƠ -->
+  <section id="courses" class="section section--white courses-section">
+    <div class="container">
+      <div class="courses-split">
+        <div class="courses-left reveal">
+          <div class="courses-outline-box">
+            <h2 class="editorial-heading courses-heading">
+              <span>{coursesGroup.titleLine1}</span>
+              <em>{coursesGroup.titleLine2}</em>
+            </h2>
+            <p class="body-copy courses-desc">{coursesGroup.description}</p>
+          </div>
+
+          <div class="courses-mini-pair">
+            {coursesGroup.images.slice(1, 3).map((img, idx) => (
+              <button
+                type="button"
+                class="course-mini-card"
+                data-open-viewer
+                data-group-id="courses"
+                data-index={idx + 1}
+                aria-label={`Xem Khóa học: ${img.title}`}
+              >
+                <div class="course-mini-photo">
+                  <img src={withBase(img.src)} alt={img.title} loading="lazy" decoding="async" />
+                </div>
+                <span class="course-mini-title">{img.title}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="courses-feature-dome reveal"
+          data-open-viewer
+          data-group-id="courses"
+          data-index={0}
+          aria-label={`Xem Khóa học: ${coursesGroup.images[0].title}`}
+        >
+          <img
+            src={withBase(coursesGroup.images[0].src)}
+            alt={coursesGroup.images[0].title}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="dome-caption">{coursesGroup.images[0].title}</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. HỢP TÁC B2B — LAYOUT 4: 3 KHUNG ẢNH EDITORIAL BO GÓC MỀM KIỂU FILM -->
+  <section id="b2b" class="section section--cream b2b-section">
+    <div class="container">
+      <div class="b2b-head reveal">
+        <h2 class="editorial-heading">
+          <span>{b2bGroup.titleLine1}</span>
+          <em>{b2bGroup.titleLine2}</em>
+        </h2>
+        <p class="body-copy b2b-desc">{b2bGroup.description}</p>
+      </div>
+
+      <div class="b2b-strip">
+        {b2bGroup.images.map((img, idx) => (
+          <button
+            type="button"
+            class="b2b-frame-card reveal"
+            style={`transition-delay: ${idx * 80}ms`}
+            data-open-viewer
+            data-group-id="b2b"
+            data-index={idx}
+            aria-label={`Xem Hợp tác B2B: ${img.title}`}
+          >
+            <div class="b2b-photo">
+              <img src={withBase(img.src)} alt={img.title} loading="lazy" decoding="async" />
+            </div>
+            <div class="b2b-meta">
+              <span class="b2b-title">{img.title}</span>
+              <span class="b2b-sub">{img.caption}</span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- POPUP HÌNH LỚN BO GÓC MỀM + ANIMATION CHẠY TỰ ĐỘNG 4-5 HÌNH + NÚT XEM CHI TIẾT -->
   <div class="viewer-modal" id="showcase-viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
     <div class="viewer-backdrop" data-close-viewer></div>
     <div class="viewer-dialog">
       <button type="button" class="viewer-close" data-close-viewer aria-label="Đóng cửa sổ xem ảnh">✕</button>
 
-      <!-- Khung ảnh lớn bo góc mềm (KHÔNG crop khung vòm), chạy animation chuyển mượt 4-5 hình -->
       <div class="viewer-stage">
         <div class="viewer-slides" id="viewer-slides"></div>
         <button type="button" class="viewer-arrow viewer-prev" id="viewer-prev" aria-label="Hình trước">‹</button>
@@ -160,7 +296,7 @@ const { hero, welcome, showcases } = site.home;
     })),
   })),
 }}>
-  /* ===== 1. HERO AUTO-SLIDESHOW NHẸ NHÀNG (5 GIÂY / HÌNH) ===== */
+  /* ===== 1. HERO AUTO-SLIDESHOW NHẸ NHÀNG ===== */
   const heroSlides = Array.from(document.querySelectorAll('[data-hero-slide]'));
   const heroDots = Array.from(document.querySelectorAll('[data-hero-dot]'));
   let heroIdx = 0;
@@ -400,7 +536,6 @@ const { hero, welcome, showcases } = site.home;
   .hero-brand-title em {
     font-style: italic;
     font-weight: 400;
-    letter-spacing: 0.03em;
   }
 
   .hero-brand-sub {
@@ -440,16 +575,19 @@ const { hero, welcome, showcases } = site.home;
     background-color: #FFFDF9;
   }
 
-  .hero-wave {
+  .wave-bottom,
+  .wave-top {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -1px;
     width: 100%;
-    height: clamp(28px, 4.5vw, 56px);
+    height: clamp(30px, 4.8vw, 62px);
     z-index: 3;
     pointer-events: none;
   }
+
+  .wave-bottom { bottom: -1px; }
+  .wave-top { top: -1px; }
 
   /* ================= 2. WELCOME ================= */
   .welcome-section {
@@ -468,7 +606,6 @@ const { hero, welcome, showcases } = site.home;
     font-style: italic;
     font-weight: 400;
     font-size: clamp(2.5rem, 7vw, 3.8rem);
-    letter-spacing: 0.02em;
   }
 
   .organic-divider {
@@ -476,38 +613,120 @@ const { hero, welcome, showcases } = site.home;
     margin-block: 16px 22px;
   }
 
-  .welcome-body {
-    color: var(--ink-secondary);
+  .center-head {
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+    margin-bottom: clamp(34px, 5.5vw, 52px);
   }
 
-  /* ================= 3. SHOWCASE 4 CỤM × 3 HÌNH KHUNG VÒM MỀM ================= */
-  .showcase-head {
+  .center-desc {
+    margin-top: 12px;
+  }
+
+  /* ================= 3. GALLERY: Ô CỬA SỔ VIỀN KÉP TỰ TRƯỢT NGANG ================= */
+  .gallery-marquee-section {
+    overflow: hidden;
+  }
+
+  .window-marquee {
+    width: 100%;
+    overflow: hidden;
+    padding-block: 10px 6px;
+  }
+
+  .window-track {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: clamp(30px, 5vw, 48px);
+    align-items: center;
+    gap: clamp(16px, 2.6vw, 28px);
+    width: max-content;
+    animation: windowGlide 38s linear infinite;
   }
 
-  @media (min-width: 820px) {
-    .showcase-head {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 40px;
+  .window-marquee:hover .window-track,
+  .window-marquee:focus-within .window-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes windowGlide {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
     }
   }
 
-  .showcase-title {
+  @media (prefers-reduced-motion: reduce) {
+    .window-track {
+      animation: none;
+      overflow-x: auto;
+    }
+  }
+
+  .window-item {
     display: flex;
     flex-direction: column;
-    line-height: 1.06;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    width: clamp(195px, 52vw, 250px);
+    transition: transform 0.5s var(--ease-organic);
   }
 
-  .showcase-desc {
-    max-width: 44ch;
+  .window-item.is-tall {
+    width: clamp(210px, 56vw, 274px);
+    transform: translateY(-8px);
   }
 
-  .arch-rail {
+  .window-item:hover {
+    transform: translateY(-12px);
+  }
+
+  /* Khung ô cửa sổ viền kép mảnh giống ảnh tham khảo */
+  .window-outer {
+    display: block;
+    width: 100%;
+    padding: 7px;
+    border: 1px solid rgba(201, 123, 66, 0.36);
+    border-radius: 999px 999px 26px 26px;
+    background-color: rgba(253, 249, 245, 0.65);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .window-inner {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 3.85;
+    border-radius: 999px 999px 20px 20px;
+    overflow: hidden;
+    background-color: var(--bg-petal);
+  }
+
+  .window-item.is-tall .window-inner {
+    aspect-ratio: 3 / 4.1;
+  }
+
+  .window-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-organic);
+  }
+
+  .window-item:hover .window-inner img {
+    transform: scale(1.05);
+  }
+
+  .window-label {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.12rem;
+    color: var(--ink);
+  }
+
+  /* ================= 4. WORKSHOP: 3 THẺ VÒM MỘC MẠC (ẢNH TRÊN + CHỮ DƯỚI) ================= */
+  .workshop-trio {
     display: flex;
     gap: 18px;
     overflow-x: auto;
@@ -519,72 +738,355 @@ const { hero, welcome, showcases } = site.home;
     scrollbar-width: none;
   }
 
-  .arch-rail::-webkit-scrollbar {
+  .workshop-trio::-webkit-scrollbar {
     display: none;
   }
 
-  .arch-card {
-    flex: 0 0 74%;
+  .ws-arch-card {
+    flex: 0 0 76%;
     scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
     text-align: center;
+    border-radius: 999px 999px 20px 20px;
+    overflow: hidden;
+    background-color: var(--bg-blush);
+    border: 1px solid rgba(201, 123, 66, 0.16);
+    transition: transform 0.45s var(--ease-organic), box-shadow 0.45s ease;
   }
 
-  @media (min-width: 720px) {
-    .arch-rail {
+  .ws-arch-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (min-width: 760px) {
+    .workshop-trio {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(20px, 3vw, 34px);
+      gap: clamp(20px, 3vw, 32px);
       margin-inline: 0;
       padding-inline: 0;
       overflow: visible;
     }
 
-    .arch-card {
+    .ws-arch-card {
       flex: unset;
     }
   }
 
-  .arch-frame {
-    position: relative;
-    border-radius: 999px 999px 18px 18px;
+  .ws-arch-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
     overflow: hidden;
-    aspect-ratio: 3 / 4;
+    background-color: var(--bg-petal);
+  }
+
+  .ws-arch-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-organic);
+  }
+
+  .ws-arch-card:hover .ws-arch-photo img {
+    transform: scale(1.045);
+  }
+
+  .ws-arch-panel {
+    padding: 22px 20px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ws-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--amber);
+    line-height: 1.2;
+  }
+
+  .ws-card-caption {
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  /* ================= 5. KHOẢNG NGHỈ THỊ GIÁC LƯỢN SÓNG TRÊN & DƯỚI ================= */
+  .interlude-band {
+    position: relative;
+    width: 100%;
+    min-height: clamp(320px, 46vw, 480px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-color: var(--bg-cocoa);
+    margin-block: 10px;
+  }
+
+  .interlude-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .interlude-veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(54, 38, 28, 0.44);
+  }
+
+  .interlude-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #FFFDF9;
+    max-width: 700px;
+    padding-block: 72px;
+  }
+
+  .interlude-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.55rem, 4.6vw, 2.55rem);
+    font-weight: 400;
+    line-height: 1.32;
+    text-shadow: 0 3px 24px rgba(32, 20, 14, 0.3);
+  }
+
+  .interlude-caption {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 250, 242, 0.85);
+  }
+
+  /* ================= 6. KHÓA HỌC 1-1: BỐ CỤC BẤT ĐỐI XỨNG ĐƯỜNG CONG HỮU CƠ ================= */
+  .courses-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  @media (min-width: 860px) {
+    .courses-split {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+    }
+  }
+
+  .courses-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+
+  /* Khung đường kẻ mảnh bo cong lớn 1 góc giống image_2.png */
+  .courses-outline-box {
+    border: 1px solid rgba(201, 123, 66, 0.34);
+    border-radius: 22px 120px 22px 22px;
+    padding: clamp(26px, 4.5vw, 42px) clamp(24px, 4vw, 38px);
+    background-color: var(--bg-blush);
+  }
+
+  .courses-heading {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.08;
+  }
+
+  .courses-desc {
+    margin-top: 14px;
+    max-width: 42ch;
+  }
+
+  .courses-mini-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .course-mini-card {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .course-mini-photo {
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3.4;
+    background-color: var(--bg-petal);
+  }
+
+  .course-mini-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease-organic);
+  }
+
+  .course-mini-card:hover .course-mini-photo img {
+    transform: scale(1.05);
+  }
+
+  .course-mini-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.12rem;
+    color: var(--ink);
+  }
+
+  .courses-feature-dome {
+    position: relative;
+    border-radius: 180px 26px 26px 180px;
+    overflow: hidden;
+    min-height: 380px;
+    aspect-ratio: 4 / 4.4;
     background-color: var(--bg-petal);
     box-shadow: var(--shadow-soft);
   }
 
-  .arch-frame img {
+  @media (max-width: 859px) {
+    .courses-feature-dome {
+      border-radius: 120px 120px 22px 22px;
+      aspect-ratio: 4 / 4.2;
+      min-height: 320px;
+    }
+  }
+
+  .courses-feature-dome img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.9s var(--ease-organic);
+    object-position: center top;
+    transition: transform 0.85s var(--ease-organic);
   }
 
-  .arch-card:hover .arch-frame img {
+  .courses-feature-dome:hover img {
+    transform: scale(1.04);
+  }
+
+  .dome-caption {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    text-align: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background-color: rgba(253, 249, 245, 0.88);
+    backdrop-filter: blur(6px);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.12rem;
+    color: var(--ink);
+  }
+
+  /* ================= 7. HỢP TÁC B2B: 3 KHUNG ẢNH EDITORIAL BO GÓC MỀM KIỂU FILM ================= */
+  .b2b-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: clamp(30px, 5vw, 48px);
+  }
+
+  @media (min-width: 820px) {
+    .b2b-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+  }
+
+  .b2b-head h2 {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.06;
+  }
+
+  .b2b-desc {
+    max-width: 44ch;
+  }
+
+  .b2b-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 760px) {
+    .b2b-strip {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+
+  .b2b-frame-card {
+    background-color: var(--bg-milk);
+    padding: 12px 12px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(201, 123, 66, 0.16);
+    text-align: left;
+    transition: transform 0.45s var(--ease-organic), box-shadow 0.45s ease;
+  }
+
+  .b2b-frame-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .b2b-photo {
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3.3;
+    background-color: var(--bg-petal);
+  }
+
+  .b2b-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-organic);
+  }
+
+  .b2b-frame-card:hover .b2b-photo img {
     transform: scale(1.045);
   }
 
-  .arch-caption {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    padding: 46px 16px 18px;
-    background: linear-gradient(to top, rgba(64, 44, 34, 0.72) 0%, rgba(64, 44, 34, 0.14) 65%, transparent 100%);
-    color: #FFFDF9;
+  .b2b-meta {
+    padding: 14px 6px 0;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
   }
 
-  .arch-title {
+  .b2b-title {
     font-family: var(--font-serif);
-    font-size: 1.24rem;
-    font-weight: 400;
-    font-style: italic;
-    letter-spacing: 0.01em;
-    line-height: 1.25;
+    font-size: 1.28rem;
+    font-weight: 500;
+    color: var(--amber);
+    line-height: 1.2;
   }
 
-  /* ================= 4. POPUP HÌNH LỚN BO GÓC MỀM + AUTO-SLIDESHOW ================= */
+  .b2b-sub {
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  /* ================= POPUP HÌNH LỚN BO GÓC MỀM + AUTO-SLIDESHOW ================= */
   .viewer-modal {
     position: fixed;
     inset: 0;
@@ -642,7 +1144,6 @@ const { hero, welcome, showcases } = site.home;
     box-shadow: 0 4px 14px rgba(42, 28, 20, 0.16);
   }
 
-  /* Khung ảnh lớn bo góc mềm, KHÔNG crop khung vòm */
   .viewer-stage {
     position: relative;
     width: 100%;

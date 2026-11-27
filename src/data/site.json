@@ -56,19 +56,25 @@
       "title": "Welcome",
       "body": "Hành trình của TX’s Handmade bắt đầu từ năm 2015 tại Sài Gòn, khi những viên đá tự nhiên, ngọc trai và vỏ sò đầu tiên được kết lại bằng đôi bàn tay. Với TX, mỗi món trang sức không chỉ để đeo — mà là một chút niềm vui dịu dàng để lưu giữ và sẻ chia qua từng bộ sưu tập, buổi workshop cuối tuần và những lớp học 1-1 thân tình."
     },
+    "interlude": {
+      "image": "/images/studio-table.webp",
+      "alt": "Không gian bàn chế tác trang sức thủ công ngập ánh sáng ấm tại TX's Handmade",
+      "quote": "“Mỗi món trang sức làm bằng đôi bàn tay đều mang nhịp điệu riêng — không chiếc nào hoàn toàn giống chiếc nào.”",
+      "caption": "TX’s Atelier · Sài Gòn"
+    },
     "showcases": [
       {
         "id": "gallery",
+        "layout": "window-marquee",
         "titleLine1": "Bộ sưu tập",
         "titleLine2": "Gallery theo mùa",
         "description": "Những thiết kế thủ công mềm mại mang hơi thở đại dương, kết hợp ngọc trai nước ngọt, đá tự nhiên và vỏ sò mạ vàng.",
         "detailHref": "/gallery",
         "detailLabel": "Xem chi tiết Bộ sưu tập",
-        "surface": "cream",
         "images": [
           {
             "src": "/images/product-pearl-gold.webp",
-            "title": "Ngọc trai & Vỏ ốc mạ vàng",
+            "title": "Ngọc trai & Vỏ ốc",
             "caption": "Dây chuyền ngọc trai nước ngọt kết hợp charm vỏ ốc mạ vàng thủ công."
           },
           {
@@ -78,8 +84,18 @@
           },
           {
             "src": "/images/product-coral-stones.webp",
-            "title": "Đá tự nhiên theo mùa",
+            "title": "Đá tự nhiên đa sắc",
             "caption": "Sự phối hợp ngẫu hứng giữa đá san hô đỏ, ngọc lam và hạt tự nhiên."
+          },
+          {
+            "src": "/images/product-shells-card.webp",
+            "title": "Vỏ ốc thủ công",
+            "caption": "Từng chiếc vỏ sò tự nhiên được xử lý tỉ mỉ và kết hợp dịu dàng."
+          },
+          {
+            "src": "/images/product-starfish.webp",
+            "title": "Cảm hứng mùa hè",
+            "caption": "Sắc màu biển phóng khoáng kết hợp cùng ngọc trai nhẹ nhàng."
           }
         ],
         "popupImages": [
@@ -112,27 +128,27 @@
       },
       {
         "id": "workshop",
+        "layout": "arch-cards",
         "titleLine1": "Trải nghiệm",
         "titleLine2": "Workshop cuối tuần",
         "description": "Gác lại nhịp sống vội vã để chạm vào hơn 40 loại vật liệu tự nhiên và tự tay mang về trọn bộ trang sức của riêng mình.",
         "detailHref": "/workshop",
         "detailLabel": "Xem chi tiết Workshop",
-        "surface": "white",
         "images": [
           {
             "src": "/images/workshop-flatlay.webp",
             "title": "Bàn chế tác cuối tuần",
-            "caption": "Đầy đủ kềm chuyên dụng, bảng gỗ và hơn 40 loại hạt đá, ngọc trai."
+            "caption": "Hơn 40 loại hạt đá, ngọc trai và đầy đủ kềm chuyên dụng."
           },
           {
             "src": "/images/workshop-student-1.webp",
-            "title": "Thành phẩm học viên",
-            "caption": "Tự tay thiết kế và mang về trọn bộ dây chuyền, vòng tay, bông tai."
+            "title": "Thành phẩm 3 món",
+            "caption": "Tự tay hoàn thiện bộ dây chuyền, vòng tay và bông tai đồng điệu."
           },
           {
             "src": "/images/workshop-student-3.webp",
-            "title": "Dấu ấn của riêng bạn",
-            "caption": "TX hướng dẫn từng bước nhẹ nhàng — không cần khéo tay từ trước."
+            "title": "Không gian thân tình",
+            "caption": "Hướng dẫn dịu dàng từng bước, không cần khéo tay từ trước."
           }
         ],
         "popupImages": [
@@ -165,27 +181,27 @@
       },
       {
         "id": "courses",
+        "layout": "organic-split",
         "titleLine1": "Lớp học 1-1",
         "titleLine2": "Khóa học cùng TX",
-        "description": "4 lộ trình từ Cơ bản, Nâng cao, Dạy nghề mở thương hiệu đến Cá nhân hóa — truyền trọn kỹ thuật xử lý vật liệu và gu thiết kế.",
+        "description": "4 lộ trình từ Cơ bản, Nâng cao, Dạy nghề mở thương hiệu đến Cá nhân hóa — truyền trọn kỹ thuật xử lý vật liệu và gu thiết kế riêng.",
         "detailHref": "/khoa-hoc",
         "detailLabel": "Xem chi tiết Khóa học",
-        "surface": "cream",
         "images": [
           {
-            "src": "/images/studio-table.webp",
-            "title": "Không gian học 1-1",
-            "caption": "Giáo trình thiết kế riêng theo đúng gu thẩm mỹ và mục tiêu của bạn."
+            "src": "/images/studio-mentoring.webp",
+            "title": "Kèm sát 1-1 từng thao tác",
+            "caption": "Thiết kế bài giảng riêng theo đúng nhu cầu và sở thích cá nhân của bạn."
           },
           {
             "src": "/images/product-sketch.webp",
             "title": "Phác thảo từ con số 0",
-            "caption": "Thực hành phác thảo sản phẩm và nguyên lý phối chất liệu hài hòa."
+            "caption": "Thực hành phác thảo sản phẩm và nguyên lý phối chất liệu."
           },
           {
-            "src": "/images/studio-mentoring.webp",
-            "title": "Kèm sát từng kỹ thuật",
-            "caption": "Truyền nghề từ khóa cài cơ bản đến khoan vỏ sò, phủ bóng và mạ vàng."
+            "src": "/images/product-sketch-hands.webp",
+            "title": "Chế tác & mở thương hiệu",
+            "caption": "Khoan vỏ sò, sơn bóng, mạ vàng và kinh nghiệm kinh doanh thực tế."
           }
         ],
         "popupImages": [
@@ -213,27 +229,27 @@
       },
       {
         "id": "b2b",
+        "layout": "editorial-strip",
         "titleLine1": "Hợp tác sự kiện",
         "titleLine2": "Branding Workshop B2B",
         "description": "Tùy biến trải nghiệm thủ công tinh tế theo phong cách riêng của từng nhãn hàng — như hành trình đồng hành cùng Elise Urban.",
         "detailHref": "/hop-tac-b2b",
         "detailLabel": "Xem chi tiết Hợp tác B2B",
-        "surface": "white",
         "images": [
           {
             "src": "/images/elise-overhead.webp",
             "title": "TX’s Handmade × Elise Urban",
-            "caption": "Đồng hành cùng Elise trong sự kiện ra mắt bộ sưu tập thời trang cao cấp."
+            "caption": "Sự kiện ra mắt bộ sưu tập thời trang cao cấp."
           },
           {
             "src": "/images/elise-hands.webp",
             "title": "Tùy biến theo Brand Style",
-            "caption": "Chọn lọc bảng màu hạt đá, dây đan hài hòa với tinh thần sự kiện."
+            "caption": "Bảng màu hạt đá và dây đan đồng điệu concept thương hiệu."
           },
           {
             "src": "/images/elise-guest.webp",
             "title": "Trải nghiệm khách mời VIP",
-            "caption": "Tạo điểm chạm cảm xúc đáng nhớ qua món phụ kiện khách mời tự tay làm."
+            "caption": "Điểm chạm cảm xúc qua món phụ kiện khách mời tự tay làm."
           }
         ],
         "popupImages": [
