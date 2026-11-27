@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  currentPath: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  stageNote: string;
+  previewImage: string;
+}
+
+const { currentPath, eyebrow, title, description, stageNote, previewImage } = Astro.props;
+---
+
+<BaseLayout title={`${title} — TX's Handmade`} description={description} currentPath={currentPath}>
+  <section class="section">
+    <div class="container preview-shell">
+      <div class="preview-copy">
+        <span class="eyebrow">{eyebrow}</span>
+        <h1 class="section-heading">{title}</h1>
+        <p class="lead">{description}</p>
+        <p class="stage-note">{stageNote}</p>
+        <div class="preview-actions">
+          <button type="button" class="btn btn--primary" data-open-contact>
+            Nhắn TX tư vấn ngay
+          </button>
+          <a href={withBase('/')} class="btn btn--outline">← Quay về Trang chủ</a>
+        </div>
+      </div>
+
+      <div class="preview-media">
+        <img src={withBase(previewImage)} alt={title} loading="eager" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .preview-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  @media (min-width: 860px) {
+    .preview-shell {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+    }
+  }
+
+  .preview-copy .lead {
+    margin-top: 16px;
+  }
+
+  .stage-note {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-left: 2px solid var(--brass);
+    background-color: var(--bg-sand);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+  }
+
+  .preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .preview-media {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 4.4;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .preview-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

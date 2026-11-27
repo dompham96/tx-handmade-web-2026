@@ -1,0 +1,1048 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import { withBase } from '../utils/paths';
+
+const { hero, lookbook, services, spotlight, journalPreview, miniStory } = site.home;
+---
+
+<BaseLayout currentPath="/">
+  <!-- 1. HERO VISUAL-FIRST (WOW NGAY 3 GIÂY ĐẦU TRÊN MOBILE & DESKTOP) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-visual">
+        <div class="hero-main-frame">
+          <img
+            src={withBase(hero.mainImage)}
+            alt={hero.mainImageAlt}
+            width="1280"
+            height="963"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="hero-mobile-scrim" aria-hidden="true"></div>
+        </div>
+
+        <figure class="hero-floating-frame" aria-hidden="true">
+          <img
+            src={withBase(hero.accentImage)}
+            alt={hero.accentImageAlt}
+            width="900"
+            height="1350"
+            loading="eager"
+          />
+        </figure>
+      </div>
+
+      <div class="hero-copy">
+        <span class="eyebrow hero-eyebrow">{hero.eyebrow}</span>
+        <h1 class="hero-title display-title">
+          {hero.headlineLine1}<br />
+          <em>{hero.headlineItalic}</em><br />
+          {hero.headlineLine2}
+        </h1>
+        <p class="hero-subtitle">{hero.subtitle}</p>
+        <div class="hero-actions">
+          <a href={withBase(hero.primaryCta.href)} class="btn btn--primary">
+            {hero.primaryCta.label}
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href={withBase(hero.secondaryCta.href)} class="btn btn--outline hero-btn-secondary">
+            {hero.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DẢI CHẤT LIỆU TINH TẾ -->
+  <div class="craft-ribbon" aria-label="Chất liệu đặc trưng của TX's Handmade">
+    <div class="ribbon-track">
+      <span>Đá tự nhiên</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Ngọc trai nước ngọt</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Vỏ sò mạ vàng</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Charm sứ thủ công</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Đan dây nghệ thuật</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Workshop Sài Gòn</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Đá tự nhiên</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Ngọc trai nước ngọt</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Vỏ sò mạ vàng</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Charm sứ thủ công</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Đan dây nghệ thuật</span>
+      <span class="ribbon-sep">✦</span>
+      <span>Workshop Sài Gòn</span>
+      <span class="ribbon-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- 2. LOOKBOOK SẢN PHẨM & CHẤT LIỆU (ÍT CHỮ, NHIỀU CẢM XÚC) -->
+  <section class="section lookbook-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">{lookbook.eyebrow}</span>
+          <h2 class="section-heading">
+            Dấu ấn thủ công từ <em>đại dương</em> & đá tự nhiên
+          </h2>
+        </div>
+        <p class="section-aside">
+          Chạm vào từng bức ảnh để xem cận chất liệu. Mỗi món trang sức tại TX đều mang nhịp điệu riêng của đôi bàn tay.
+        </p>
+      </div>
+
+      <div class="lookbook-grid">
+        {lookbook.items.map((item, idx) => (
+          <button
+            type="button"
+            class:list={['lookbook-tile', `lookbook-tile--${item.span}`, 'reveal']}
+            data-lightbox-src={withBase(item.image)}
+            data-lightbox-caption={item.caption}
+            aria-label={`Xem phóng to: ${item.caption}`}
+            style={`transition-delay: ${Math.min(idx * 55, 260)}ms`}
+          >
+            <img src={withBase(item.image)} alt={item.alt} loading="lazy" decoding="async" />
+            <span class="lookbook-caption">
+              <span>{item.caption}</span>
+              <span class="lookbook-zoom" aria-hidden="true">+</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BA LỐI RẼ DỊCH VỤ (CHỌN NHANH THEO NHU CẦU SẴN CÓ) -->
+  <section class="section section--sand services-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">{services.eyebrow}</span>
+          <h2 class="section-heading">
+            Chọn cách bạn muốn <em>bắt đầu</em>
+          </h2>
+        </div>
+        <button type="button" class="text-link" data-open-contact>
+          Chưa biết chọn gì? Nhắn TX tư vấn →
+        </button>
+      </div>
+
+      <div class="services-grid">
+        {services.cards.map((card, idx) => (
+          <a
+            href={withBase(card.href)}
+            class="service-card reveal"
+            style={`transition-delay: ${idx * 80}ms`}
+          >
+            <div class="service-media">
+              <img src={withBase(card.image)} alt={card.title} loading="lazy" decoding="async" />
+              <span class="service-number">{card.number}</span>
+            </div>
+            <div class="service-body">
+              <span class="service-tag">{card.tag}</span>
+              <h3 class="service-title">{card.title}</h3>
+              <p class="service-summary">{card.summary}</p>
+              <span class="service-cta">
+                {card.cta} <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SPOTLIGHT SỰ KIỆN B2B — TX'S HANDMADE × ELISE URBAN -->
+  <section class="section section--dark spotlight-section">
+    <div class="container">
+      <div class="spotlight-layout">
+        <div class="spotlight-copy reveal">
+          <span class="eyebrow">{spotlight.eyebrow}</span>
+          <p class="spotlight-collab">{spotlight.brand}</p>
+          <h2 class="section-heading">
+            Giao thoa thủ công & <em>thời trang cao cấp</em>
+          </h2>
+          <p class="lead spotlight-desc">{spotlight.description}</p>
+
+          <div class="spotlight-highlights">
+            <div>
+              <strong>Tùy biến 100%</strong>
+              <span>Bảng màu & vật liệu riêng theo BST thương hiệu</span>
+            </div>
+            <div>
+              <strong>Trọn gói A–Z</strong>
+              <span>Vật liệu, dụng cụ, đội ngũ hướng dẫn tại sự kiện</span>
+            </div>
+          </div>
+
+          <div class="spotlight-actions">
+            <a href={withBase(spotlight.cta.href)} class="btn btn--sun">
+              {spotlight.cta.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="spotlight-gallery reveal">
+          <button
+            type="button"
+            class="spotlight-hero-img"
+            data-lightbox-src={withBase(spotlight.primaryImage)}
+            data-lightbox-caption="TX's Handmade × Elise Urban — Branding Workshop Experience"
+          >
+            <img
+              src={withBase(spotlight.primaryImage)}
+              alt="Toàn cảnh Workshop TX's Handmade đồng hành cùng Elise Urban"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+
+          <div class="spotlight-subgrid">
+            {spotlight.secondaryImages.map((img) => (
+              <button
+                type="button"
+                class="spotlight-thumb"
+                data-lightbox-src={withBase(img.src)}
+                data-lightbox-caption={img.alt}
+              >
+                <img src={withBase(img.src)} alt={img.alt} loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GÓC CHIA SẺ — BLOG & THƯ VIỆN TƯ LIỆU (LƯỚT NGANG TRÊN MOBILE) -->
+  <section class="section journal-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">{journalPreview.eyebrow}</span>
+          <h2 class="section-heading">
+            Góc nhỏ chia sẻ <em>chuyện làm nghề</em>
+          </h2>
+        </div>
+        <a href={withBase('/blog')} class="text-link">Xem tất cả bài viết & video →</a>
+      </div>
+
+      <div class="journal-rail">
+        {journalPreview.items.map((post, idx) => (
+          <a
+            href={withBase(post.href)}
+            class="journal-card reveal"
+            style={`transition-delay: ${idx * 70}ms`}
+          >
+            <div class="journal-img">
+              <img src={withBase(post.image)} alt={post.title} loading="lazy" decoding="async" />
+            </div>
+            <span class="journal-cat">{post.category}</span>
+            <h3 class="journal-title">{post.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MINI-STORY (2015–NAY) & CHỐT NHẸ NHÀNG -->
+  <section class="section section--tight story-section">
+    <div class="container">
+      <div class="story-card reveal">
+        <div class="story-media">
+          <img
+            src={withBase(miniStory.image)}
+            alt="Không gian hướng dẫn chế tác thủ công 1-1 tại TX's Handmade"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="story-content">
+          <span class="eyebrow">{miniStory.eyebrow}</span>
+          <blockquote class="story-quote">{miniStory.quote}</blockquote>
+
+          <div class="story-stats">
+            {miniStory.stats.map((st) => (
+              <div class="stat-item">
+                <strong>{st.value}</strong>
+                <span>{st.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="story-actions">
+            <button type="button" class="btn btn--primary" data-open-contact>
+              Nhắn TX đặt lịch ngay
+            </button>
+            <a href={withBase(miniStory.cta.href)} class="text-link">
+              {miniStory.cta.label} →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX XEM ẢNH PHÓNG TO MƯỢT MÀ -->
+  <div class="lightbox" id="lookbook-lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-content">
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="Đóng xem ảnh">✕</button>
+      <img
+        id="lightbox-img"
+        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        alt=""
+      />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+</BaseLayout>
+
+<style>
+  /* ================= 1. HERO ================= */
+  .hero {
+    padding-top: clamp(14px, 2.5vw, 36px);
+    padding-bottom: clamp(28px, 5vw, 68px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .hero-main-frame {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 3.6;
+    background-color: var(--bg-espresso);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hero-main-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 26%;
+    transition: transform 1.2s var(--ease-editorial);
+  }
+
+  .hero-mobile-scrim {
+    display: none;
+  }
+
+  .hero-floating-frame {
+    position: absolute;
+    bottom: -14px;
+    right: 12px;
+    width: 82px;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 3px solid var(--bg-ivory);
+    box-shadow: var(--shadow-float);
+    transform: rotate(3deg);
+  }
+
+  .hero-floating-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-copy {
+    position: relative;
+    padding-top: 4px;
+    color: var(--ink);
+  }
+
+  .hero-eyebrow {
+    color: var(--brass);
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 8.6vw, 3.65rem);
+    margin-top: 10px;
+    color: var(--ink);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--terracotta);
+  }
+
+  .hero-subtitle {
+    margin-top: 12px;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    max-width: 44ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      padding-top: clamp(32px, 4vw, 56px);
+      padding-bottom: clamp(48px, 6vw, 84px);
+    }
+
+    .hero-grid {
+      grid-template-columns: 1.05fr 1fr;
+      gap: clamp(36px, 5vw, 72px);
+    }
+
+    .hero-visual {
+      order: 2;
+    }
+
+    .hero-copy {
+      order: 1;
+      padding-top: 0;
+    }
+
+    .hero-main-frame {
+      aspect-ratio: 4 / 4.55;
+    }
+
+    .hero-floating-frame {
+      bottom: -24px;
+      right: auto;
+      left: -34px;
+      width: 158px;
+      border-width: 5px;
+      transform: rotate(-3deg);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 3.7vw, 3.6rem);
+    }
+
+    .hero-subtitle {
+      font-size: 1.04rem;
+      margin-top: 18px;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      gap: 14px;
+    }
+  }
+
+  /* ================= CRAFT RIBBON ================= */
+  .craft-ribbon {
+    border-block: 1px solid var(--rule);
+    background-color: var(--bg-ivory);
+    padding-block: 13px;
+    overflow: hidden;
+  }
+
+  .ribbon-track {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: max-content;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    animation: marquee 30s linear infinite;
+  }
+
+  .ribbon-sep {
+    color: var(--brass);
+    font-size: 0.68rem;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ================= SECTION HEADER ================= */
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: clamp(28px, 5vw, 48px);
+  }
+
+  .section-aside {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    max-width: 40ch;
+  }
+
+  @media (min-width: 820px) {
+    .section-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+    }
+  }
+
+  /* ================= 2. LOOKBOOK GRID ================= */
+  .lookbook-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .lookbook-tile {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--bg-sand);
+    aspect-ratio: 1 / 1;
+    text-align: left;
+  }
+
+  .lookbook-tile--tall {
+    aspect-ratio: 3 / 4;
+  }
+
+  .lookbook-tile--wide {
+    grid-column: span 2;
+    aspect-ratio: 16 / 10;
+  }
+
+  .lookbook-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-editorial);
+  }
+
+  .lookbook-tile:hover img {
+    transform: scale(1.05);
+  }
+
+  .lookbook-caption {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 28px 12px 11px;
+    background: linear-gradient(to top, rgba(20, 17, 15, 0.78), transparent);
+    color: var(--bg-ivory);
+    font-size: 0.76rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .lookbook-zoom {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: rgba(250, 247, 242, 0.22);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 820px) {
+    .lookbook-grid {
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .lookbook-tile {
+      grid-column: span 4;
+      aspect-ratio: 4 / 4.2;
+    }
+
+    .lookbook-tile:nth-child(1),
+    .lookbook-tile:nth-child(2) {
+      grid-column: span 6;
+      aspect-ratio: 4 / 3.4;
+    }
+
+    .lookbook-tile--wide {
+      grid-column: span 8;
+      aspect-ratio: 16 / 9.2;
+    }
+
+    .lookbook-tile:nth-child(4) {
+      grid-column: span 4;
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .lookbook-caption {
+      padding: 36px 16px 14px;
+      font-size: 0.84rem;
+    }
+  }
+
+  /* ================= 3. SERVICES CARDS ================= */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 820px) {
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-ivory);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    transition: transform 0.4s var(--ease-editorial), box-shadow 0.4s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .service-media {
+    position: relative;
+    aspect-ratio: 4 / 3.2;
+    overflow: hidden;
+    background-color: var(--bg-sand);
+  }
+
+  .service-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-editorial);
+  }
+
+  .service-card:hover .service-media img {
+    transform: scale(1.04);
+  }
+
+  .service-number {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(250, 247, 242, 0.92);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .service-body {
+    padding: 20px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .service-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  .service-title {
+    font-family: var(--font-serif);
+    font-size: 1.48rem;
+    font-weight: 600;
+    margin-top: 6px;
+    line-height: 1.2;
+  }
+
+  .service-summary {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    margin-top: 10px;
+    margin-bottom: 18px;
+    flex: 1;
+  }
+
+  .service-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+
+  /* ================= 4. SPOTLIGHT ELISE B2B ================= */
+  .spotlight-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  @media (min-width: 920px) {
+    .spotlight-layout {
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 56px;
+    }
+  }
+
+  .spotlight-collab {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+    margin-top: 14px;
+  }
+
+  .spotlight-desc {
+    margin-top: 16px;
+  }
+
+  .spotlight-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 26px;
+    padding-block: 20px;
+    border-block: 1px solid var(--rule-dark);
+  }
+
+  .spotlight-highlights strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--tx-sun);
+    margin-bottom: 4px;
+  }
+
+  .spotlight-highlights span {
+    font-size: 0.82rem;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.5;
+  }
+
+  .spotlight-actions {
+    margin-top: 26px;
+  }
+
+  .spotlight-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .spotlight-hero-img {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 4 / 3.4;
+    background-color: var(--bg-espresso-soft);
+  }
+
+  .spotlight-hero-img img,
+  .spotlight-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-editorial);
+  }
+
+  .spotlight-hero-img:hover img,
+  .spotlight-thumb:hover img {
+    transform: scale(1.04);
+  }
+
+  .spotlight-subgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .spotlight-thumb {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background-color: var(--bg-espresso-soft);
+  }
+
+  /* ================= 5. JOURNAL SWIPE RAIL ================= */
+  .journal-rail {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .journal-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .journal-card {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 760px) {
+    .journal-rail {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+    }
+
+    .journal-card {
+      flex: unset;
+    }
+  }
+
+  .journal-img {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: var(--bg-sand);
+  }
+
+  .journal-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-editorial);
+  }
+
+  .journal-card:hover .journal-img img {
+    transform: scale(1.04);
+  }
+
+  .journal-cat {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-top: 14px;
+  }
+
+  .journal-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 6px;
+    color: var(--ink);
+  }
+
+  /* ================= 6. MINI STORY ================= */
+  .story-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 4vw, 44px);
+    align-items: center;
+  }
+
+  @media (min-width: 860px) {
+    .story-card {
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 48px;
+    }
+  }
+
+  .story-media {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .story-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .story-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.32rem, 3.2vw, 1.95rem);
+    line-height: 1.42;
+    color: var(--ink);
+    margin-top: 14px;
+  }
+
+  .story-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-block: 26px;
+    padding-block: 20px;
+    border-block: 1px solid var(--rule);
+  }
+
+  .stat-item strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+    color: var(--terracotta);
+    line-height: 1.1;
+  }
+
+  .stat-item span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-top: 5px;
+  }
+
+  .story-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+  }
+
+  /* ================= LIGHTBOX ================= */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 800;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .lightbox.is-open {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(20, 17, 15, 0.88);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox-content {
+    position: relative;
+    max-width: min(92vw, 820px);
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lightbox-content img {
+    max-height: 76vh;
+    width: auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-float);
+  }
+
+  .lightbox-content figcaption {
+    color: var(--bg-ivory);
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -8px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--bg-ivory);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-float);
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById('lookbook-lightbox');
+  const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lbCap = document.getElementById('lightbox-caption');
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-lightbox-src]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const src = trigger.getAttribute('data-lightbox-src');
+      const cap = trigger.getAttribute('data-lightbox-caption') || '';
+      if (!lightbox || !lbImg || !src) return;
+      lbImg.src = src;
+      lbImg.alt = cap;
+      if (lbCap) lbCap.textContent = cap;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  document.querySelectorAll('[data-close-lightbox]').forEach((el) => {
+    el.addEventListener('click', closeLightbox);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
