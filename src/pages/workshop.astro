@@ -1,11 +1,338 @@
 ---
-import ComingSoonPage from '../components/ComingSoonPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import pages from '../data/pages.json';
+import { withBase } from '../utils/paths';
+
+const { upcoming, audience, learnings, gallery } = pages.workshop;
 ---
-<ComingSoonPage
+
+<BaseLayout
+  title="Workshop Cuối Tuần — TX's Handmade"
+  description="Workshop làm trang sức thủ công cuối tuần tại TP.HCM cùng hơn 40 loại vật liệu, mang về trọn bộ dây chuyền, vòng tay và bông tai."
   currentPath="/workshop"
-  eyebrow="Trải nghiệm cuối tuần"
-  title="Workshop Làm Trang Sức Thủ Công"
-  description="Trải nghiệm hơn 40 loại vật liệu tự nhiên và tự tay mang về trọn bộ dây chuyền, vòng tay, bông tai mang dấu ấn của riêng bạn."
-  stageNote="Trang chi tiết (Lịch Workshop sắp tới + Thư viện thành phẩm học viên theo tháng) sẽ được hoàn thiện đầy đủ ở Giai đoạn 2 ngay sau khi bạn duyệt giao diện Trang chủ."
-  previewImage="/images/workshop-flatlay.webp"
-/>
+  transparentHeader={true}
+>
+  <PageHero
+    eyebrow="Trải nghiệm cuối tuần tại TP.HCM"
+    titleLine1="Workshop"
+    titleItalic="làm trang sức thủ công"
+    description="Không gian ấm cúng như những người bạn để bạn gác lại nhịp sống vội vã, chạm vào hơn 40 loại vật liệu tự nhiên và tự tay hoàn thiện món quà của riêng mình."
+    image="/images/workshop-flatlay.webp"
+    imageAlt="Bàn chế tác Workshop TX's Handmade"
+  />
+
+  <!-- THẺ LỊCH WORKSHOP SẮP TỚI -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="schedule-card reveal">
+        <div class="schedule-head">
+          <span class="status-tag">{upcoming.status}</span>
+          <h2 class="editorial-heading schedule-title">{upcoming.title}</h2>
+          <p class="body-copy">{upcoming.note}</p>
+        </div>
+
+        <div class="schedule-meta">
+          <div class="meta-box">
+            <span>Thời gian</span>
+            <strong>{upcoming.schedule}</strong>
+          </div>
+          <div class="meta-box">
+            <span>Địa điểm</span>
+            <strong>{upcoming.location}</strong>
+          </div>
+          <div class="meta-box">
+            <span>Thành phẩm mang về</span>
+            <strong>{upcoming.takeHome}</strong>
+          </div>
+        </div>
+
+        <div class="schedule-actions">
+          <button type="button" class="btn-editorial" data-open-contact>
+            Nhắn TX giữ chỗ Workshop →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSHOP DÀNH CHO AI + BẠN NHẬN ĐƯỢC GÌ -->
+  <section class="section section--cream">
+    <div class="container ws-info-grid">
+      <div class="ws-audience reveal">
+        <h2 class="editorial-heading">Workshop này <em>dành cho bạn</em></h2>
+        <ul class="audience-list">
+          {audience.map((line) => (
+            <li>
+              <span class="bullet-dot" aria-hidden="true">✦</span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="ws-side-photo">
+          <img src={withBase('/images/drive/ws-hd-3.webp')} alt="Học viên trò chuyện và làm trang sức tại Workshop TX" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="ws-steps reveal">
+        <h2 class="editorial-heading">Bạn sẽ được <em>hướng dẫn từng bước</em></h2>
+        <div class="steps-stack">
+          {learnings.map((item) => (
+            <div class="step-card">
+              <span class="step-num">{item.step}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p class="body-copy">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THƯ VIỆN ẢNH HỌC VIÊN & KHÔNG GIAN WORKSHOP -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="ws-gal-head reveal">
+        <h2 class="editorial-heading">Thành phẩm & <em>khoảnh khắc học viên</em></h2>
+        <p class="body-copy">Mỗi bộ trang sức hoàn thiện tại workshop đều mang một câu chuyện và gu thẩm mỹ riêng biệt.</p>
+      </div>
+
+      <div class="ws-gallery-grid">
+        {gallery.map((img) => (
+          <figure class="ws-gal-tile reveal">
+            <div class="ws-gal-img">
+              <img src={withBase(img.src)} alt={img.caption} loading="lazy" decoding="async" />
+            </div>
+            <figcaption>{img.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="ws-b2b-nudge reveal">
+        <p class="body-copy">Bạn muốn tổ chức workshop riêng cho nhóm bạn đông người, doanh nghiệp hay sự kiện thương hiệu?</p>
+        <a href={withBase('/hop-tac-b2b')} class="btn-editorial">Khám phá Workshop Doanh Nghiệp (B2B) →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .schedule-card {
+    background-color: var(--bg-blush);
+    border: 1px solid var(--rule-soft);
+    border-radius: 26px;
+    padding: clamp(26px, 5vw, 48px);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .status-tag {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--amber);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .schedule-title {
+    font-size: clamp(1.85rem, 5vw, 2.75rem);
+    margin-bottom: 10px;
+  }
+
+  .schedule-meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 780px) {
+    .schedule-meta {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+
+  .meta-box {
+    background-color: var(--bg-milk);
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--rule);
+  }
+
+  .meta-box span {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose-clay);
+    margin-bottom: 6px;
+  }
+
+  .meta-box strong {
+    font-weight: 400;
+    font-size: 0.94rem;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .ws-info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+
+  @media (min-width: 880px) {
+    .ws-info-grid {
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 56px;
+    }
+  }
+
+  .audience-list {
+    list-style: none;
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .audience-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+    line-height: 1.7;
+  }
+
+  .bullet-dot {
+    color: var(--amber);
+    font-size: 0.75rem;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .ws-side-photo {
+    margin-top: 28px;
+    border-radius: 22px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .ws-side-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .steps-stack {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .step-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background-color: var(--bg-milk);
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1px solid var(--rule);
+  }
+
+  .step-num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.65rem;
+    line-height: 1;
+    color: var(--amber);
+    min-width: 30px;
+  }
+
+  .step-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .ws-gal-head {
+    text-align: center;
+    max-width: 580px;
+    margin-inline: auto;
+    margin-bottom: clamp(28px, 5vw, 44px);
+  }
+
+  .ws-gal-head .body-copy {
+    margin-top: 10px;
+  }
+
+  .ws-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  @media (min-width: 780px) {
+    .ws-gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+  }
+
+  .ws-gal-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ws-gal-img {
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.2;
+    background-color: var(--bg-petal);
+  }
+
+  .ws-gal-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-organic);
+  }
+
+  .ws-gal-tile:hover .ws-gal-img img {
+    transform: scale(1.04);
+  }
+
+  .ws-gal-tile figcaption {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+    padding-inline: 4px;
+  }
+
+  .ws-b2b-nudge {
+    margin-top: clamp(44px, 7vw, 68px);
+    padding: clamp(24px, 4vw, 38px);
+    border-radius: 22px;
+    background-color: var(--bg-blush);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+</style>

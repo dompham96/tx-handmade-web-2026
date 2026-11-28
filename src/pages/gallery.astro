@@ -1,11 +1,355 @@
 ---
-import ComingSoonPage from '../components/ComingSoonPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import pages from '../data/pages.json';
+import { withBase } from '../utils/paths';
+
+const { categories, items } = pages.gallery;
 ---
-<ComingSoonPage
+
+<BaseLayout
+  title="Bộ sưu tập Gallery — TX's Handmade"
+  description="Tuyển tập trang sức thủ công theo mùa từ đá tự nhiên, ngọc trai nước ngọt và vỏ sò mạ vàng của TX's Handmade."
   currentPath="/gallery"
-  eyebrow="Bộ sưu tập theo mùa"
-  title="Gallery TX's Handmade"
-  description="Tuyển tập các bộ sưu tập trang sức thủ công theo mùa từ đá tự nhiên, ngọc trai nước ngọt và vỏ sò mạ vàng bền màu."
-  stageNote="Trang Bộ sưu tập đầy đủ phân theo mùa & chất liệu sẽ được hoàn thiện chi tiết ở Giai đoạn 2 sau khi bạn chốt Trang chủ."
-  previewImage="/images/product-pearl-gold.webp"
-/>
+  transparentHeader={true}
+>
+  <PageHero
+    eyebrow="Bộ sưu tập theo mùa"
+    titleLine1="Gallery"
+    titleItalic="TX’s Handmade"
+    description="Mỗi thiết kế được chế tác thủ công số lượng nhỏ tại Sài Gòn, lưu giữ vẻ đẹp tự nhiên của vỏ sò, ngọc trai và từng viên đá độc bản."
+    image="/images/hero-editorial.webp"
+    imageAlt="Bộ sưu tập trang sức thủ công TX's Handmade"
+  />
+
+  <section class="section section--white gallery-page">
+    <div class="container">
+      <!-- Bộ lọc chủ đề mềm mại -->
+      <div class="filter-bar" role="tablist" aria-label="Lọc bộ sưu tập theo chất liệu">
+        {categories.map((cat, i) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            class:list={['filter-chip', { 'is-active': i === 0 }]}
+            data-filter={cat.id}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Lưới ảnh Lookbook hữu cơ -->
+      <div class="masonry-grid" id="gallery-grid">
+        {items.map((item) => (
+          <button
+            type="button"
+            class="gal-card"
+            data-cat={item.category}
+            data-lb-src={withBase(item.src)}
+            data-lb-title={item.title}
+            data-lb-season={item.season}
+            aria-label={`Xem phóng to ${item.title}`}
+          >
+            <div class="gal-img-wrap">
+              <img src={withBase(item.src)} alt={item.title} loading="lazy" decoding="async" />
+            </div>
+            <div class="gal-info">
+              <span class="gal-season">{item.season}</span>
+              <span class="gal-title">{item.title}</span>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <div class="gal-footer-note">
+        <p class="body-copy">
+          Bạn thích một thiết kế riêng theo bảng màu yêu thích hoặc muốn tự tay làm mẫu tương tự?
+        </p>
+        <div class="gal-footer-links">
+          <button type="button" class="btn-editorial" data-open-contact>Nhắn TX hỏi mẫu →</button>
+          <a href={withBase('/workshop')} class="gal-text-link">Hoặc tự tay làm tại Workshop cuối tuần →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox bo góc mềm -->
+  <div class="gal-lb" id="gal-lb" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="gal-lb-backdrop" data-close-lb></div>
+    <figure class="gal-lb-box">
+      <button type="button" class="gal-lb-close" data-close-lb aria-label="Đóng ảnh">✕</button>
+      <img
+        id="gal-lb-img"
+        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        alt=""
+      />
+      <figcaption>
+        <small id="gal-lb-season"></small>
+        <strong id="gal-lb-title"></strong>
+      </figcaption>
+    </figure>
+  </div>
+</BaseLayout>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.gal-card');
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const target = chip.getAttribute('data-filter') || 'all';
+      chips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle('is-active', active);
+        c.setAttribute('aria-selected', String(active));
+      });
+      cards.forEach((card) => {
+        const match = target === 'all' || card.getAttribute('data-cat') === target;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+
+  const lb = document.getElementById('gal-lb');
+  const lbImg = document.getElementById('gal-lb-img') as HTMLImageElement | null;
+  const lbTitle = document.getElementById('gal-lb-title');
+  const lbSeason = document.getElementById('gal-lb-season');
+
+  function closeLb() {
+    if (!lb) return;
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const src = card.getAttribute('data-lb-src');
+      if (!lb || !lbImg || !src) return;
+      lbImg.src = src;
+      lbImg.alt = card.getAttribute('data-lb-title') || '';
+      if (lbTitle) lbTitle.textContent = card.getAttribute('data-lb-title') || '';
+      if (lbSeason) lbSeason.textContent = card.getAttribute('data-lb-season') || '';
+      lb.classList.add('is-open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  document.querySelectorAll('[data-close-lb]').forEach((el) => el.addEventListener('click', closeLb));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+</script>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: clamp(28px, 5vw, 44px);
+    scrollbar-width: none;
+  }
+
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  @media (min-width: 720px) {
+    .filter-bar {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-blush);
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    transition: all 0.25s ease;
+  }
+
+  .filter-chip.is-active,
+  .filter-chip:hover {
+    background-color: var(--amber);
+    border-color: var(--amber);
+    color: #FFFFFF;
+  }
+
+  .masonry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  @media (min-width: 780px) {
+    .masonry-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+
+  .gal-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background-color: var(--bg-blush);
+    padding: 8px 8px 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(201, 123, 66, 0.14);
+    transition: transform 0.4s var(--ease-organic), box-shadow 0.4s ease;
+  }
+
+  .gal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .gal-img-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.6;
+    background-color: var(--bg-petal);
+  }
+
+  .gal-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease-organic);
+  }
+
+  .gal-card:hover .gal-img-wrap img {
+    transform: scale(1.045);
+  }
+
+  .gal-info {
+    padding: 12px 6px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gal-season {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose-clay);
+  }
+
+  .gal-title {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.28;
+  }
+
+  .gal-footer-note {
+    margin-top: clamp(44px, 7vw, 72px);
+    padding: clamp(26px, 4vw, 40px);
+    border-radius: 24px;
+    background-color: var(--bg-blush);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .gal-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 24px;
+  }
+
+  .gal-text-link {
+    font-size: 0.86rem;
+    color: var(--rose-clay);
+    border-bottom: 1px solid var(--rule-soft);
+    padding-bottom: 3px;
+  }
+
+  /* Lightbox */
+  .gal-lb {
+    position: fixed;
+    inset: 0;
+    z-index: 800;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .gal-lb.is-open {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .gal-lb-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(54, 38, 30, 0.78);
+    backdrop-filter: blur(6px);
+  }
+
+  .gal-lb-box {
+    position: relative;
+    background-color: var(--bg-milk);
+    padding: 14px;
+    border-radius: 22px;
+    max-width: min(92vw, 680px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gal-lb-box img {
+    max-height: 72vh;
+    width: auto;
+    border-radius: 14px;
+  }
+
+  .gal-lb-box figcaption {
+    text-align: center;
+    padding-bottom: 6px;
+  }
+
+  .gal-lb-box small {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose-clay);
+  }
+
+  .gal-lb-box strong {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--amber);
+  }
+
+  .gal-lb-close {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(253, 249, 245, 0.92);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+  }
+</style>

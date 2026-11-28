@@ -1,11 +1,193 @@
 ---
-import ComingSoonPage from '../components/ComingSoonPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import pages from '../data/pages.json';
+import site from '../data/site.json';
+import { withBase } from '../utils/paths';
+
+const { storyParagraphs, milestones } = pages.about;
 ---
-<ComingSoonPage
+
+<BaseLayout
+  title="Về TX's Handmade — Câu chuyện 10 năm từ 2015"
+  description="Hành trình 10 năm của TX's Handmade từ năm 2015 tại TP.HCM — nơi trang sức không chỉ để đeo, mà là để kể chuyện."
   currentPath="/ve-tx"
-  eyebrow="Từ năm 2015 tại TP.HCM"
-  title="Câu Chuyện 10 Năm TX's Handmade"
-  description="Từ những viên đá và sợi dây đầu tiên năm 2015 đến mạng lưới đối tác B2B, gần 10 cửa hàng dừng chân tại TP.HCM và hành trình truyền lửa thủ công."
-  stageNote="Trang câu chuyện thương hiệu đầy đủ và bản đồ hành trình 10 năm của TX's Handmade sẽ được hoàn thiện ở Giai đoạn 2."
-  previewImage="/images/studio-mentoring.webp"
-/>
+  transparentHeader={true}
+>
+  <PageHero
+    eyebrow="Sài Gòn · Từ năm 2015"
+    titleLine1="Chào bạn, tụi mình là"
+    titleItalic="TX’s Handmade"
+    description="Hơn một thập kỷ gắn bó cùng những viên đá tự nhiên, ngọc trai, vỏ sò và ước mơ trở thành người truyền lửa cho nghệ thuật chế tác thủ công."
+    image="/images/drive/about-studio.webp"
+    imageAlt="Không gian xưởng chế tác TX's Handmade tại TP.HCM"
+  />
+
+  <section class="section section--white">
+    <div class="container about-grid">
+      <div class="about-copy reveal">
+        <h2 class="editorial-heading">Trang sức không chỉ để đeo, <em>mà là để kể chuyện</em></h2>
+        <div class="story-stack">
+          {storyParagraphs.map((para) => (
+            <p class="body-copy">{para}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="about-photos reveal">
+        <div class="about-arch-main">
+          <img src={withBase('/images/drive/about-studio.webp')} alt="Góc bàn gỗ làm nghề tại TX's Handmade" loading="lazy" />
+        </div>
+        <div class="about-sub-pair">
+          <img src={withBase('/images/studio-mentoring.webp')} alt="Hướng dẫn học viên 1-1 tại TX" loading="lazy" />
+          <img src={withBase('/images/drive/about-hand.webp')} alt="Thành phẩm trang sức vỏ sò TX's Handmade" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 CỘT MỐC HÀNH TRÌNH -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="milestones-grid">
+        {milestones.map((m) => (
+          <div class="milestone-card reveal">
+            <strong>{m.value}</strong>
+            <span>{m.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="contact-banner reveal">
+        <div>
+          <h2 class="editorial-heading">Ghé thăm & <em>kết nối cùng TX</em></h2>
+          <p class="body-copy">
+            Hotline / Zalo: <strong>{site.contact.hotline}</strong> · {site.brand.city}
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href={site.contact.zaloUrl} target="_blank" rel="noopener noreferrer" class="btn-editorial">Nhắn Zalo TX →</a>
+          <a href={site.contact.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn-editorial">Instagram @tx.bracelet</a>
+          <a href={site.contact.tiktokUrl} target="_blank" rel="noopener noreferrer" class="btn-editorial">TikTok @tx_handmade</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  @media (min-width: 880px) {
+    .about-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+    }
+  }
+
+  .story-stack {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .about-arch-main {
+    border-radius: 999px 999px 22px 22px;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.2;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .about-arch-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-sub-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .about-sub-pair img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  @media (min-width: 780px) {
+    .milestones-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+  }
+
+  .milestone-card {
+    background-color: var(--bg-milk);
+    border-radius: 20px;
+    padding: 24px 18px;
+    text-align: center;
+    border: 1px solid var(--rule);
+  }
+
+  .milestone-card strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(1.85rem, 4vw, 2.4rem);
+    font-weight: 500;
+    color: var(--amber);
+    line-height: 1.1;
+  }
+
+  .milestone-card span {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .contact-banner {
+    margin-top: clamp(40px, 6vw, 64px);
+    padding: clamp(26px, 4.5vw, 44px);
+    border-radius: 26px;
+    background-color: var(--bg-milk);
+    border: 1px solid var(--rule-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .contact-banner .body-copy {
+    margin-top: 10px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>

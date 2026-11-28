@@ -1,0 +1,136 @@
+---
+import { withBase } from '../utils/paths';
+
+interface Props {
+  eyebrow: string;
+  titleLine1: string;
+  titleItalic: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { eyebrow, titleLine1, titleItalic, description, image, imageAlt = '' } = Astro.props;
+---
+
+<section class:list={['sub-hero', { 'sub-hero--with-photo': Boolean(image) }]}>
+  {image && (
+    <>
+      <img src={withBase(image)} alt={imageAlt} class="sub-hero-bg" loading="eager" fetchpriority="high" />
+      <div class="sub-hero-veil" aria-hidden="true"></div>
+    </>
+  )}
+
+  <div class="container sub-hero-inner">
+    <span class="sub-eyebrow">{eyebrow}</span>
+    <h1 class="sub-title">
+      {titleLine1} <em>{titleItalic}</em>
+    </h1>
+    <p class="sub-desc">{description}</p>
+  </div>
+
+  <svg class="sub-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,34 C300,72 620,2 960,40 C1180,64 1330,22 1440,32 L1440,64 L0,64 Z" fill="var(--bg-milk)" />
+  </svg>
+</section>
+
+<style>
+  .sub-hero {
+    position: relative;
+    padding-top: clamp(92px, 14vw, 138px);
+    padding-bottom: clamp(68px, 10vw, 108px);
+    background-color: var(--bg-blush);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .sub-hero--with-photo {
+    background-color: var(--bg-cocoa);
+    color: #FFFDF9;
+  }
+
+  .sub-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .sub-hero-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(48, 34, 24, 0.56) 0%,
+      rgba(48, 34, 24, 0.44) 55%,
+      rgba(48, 34, 24, 0.62) 100%
+    );
+  }
+
+  .sub-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sub-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose-clay);
+  }
+
+  .sub-hero--with-photo .sub-eyebrow {
+    color: rgba(255, 250, 242, 0.86);
+  }
+
+  .sub-title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 7.6vw, 4.1rem);
+    line-height: 1.08;
+    margin-top: 12px;
+    color: var(--amber);
+  }
+
+  .sub-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rose-clay);
+  }
+
+  .sub-hero--with-photo .sub-title,
+  .sub-hero--with-photo .sub-title em {
+    color: #FFFDF9;
+    text-shadow: 0 3px 26px rgba(32, 20, 14, 0.3);
+  }
+
+  .sub-desc {
+    margin-top: 16px;
+    font-size: clamp(0.9rem, 2.2vw, 1rem);
+    font-weight: 300;
+    color: var(--ink-secondary);
+    max-width: 54ch;
+    line-height: 1.8;
+  }
+
+  .sub-hero--with-photo .sub-desc {
+    color: rgba(255, 250, 244, 0.92);
+  }
+
+  .sub-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(26px, 4vw, 52px);
+    z-index: 3;
+    pointer-events: none;
+  }
+</style>

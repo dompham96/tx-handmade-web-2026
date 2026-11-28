@@ -1,11 +1,447 @@
 ---
-import ComingSoonPage from '../components/ComingSoonPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import pages from '../data/pages.json';
+import site from '../data/site.json';
+import { withBase } from '../utils/paths';
+
+const { solutions, caseStudy, webhookUrl } = pages.b2b;
 ---
-<ComingSoonPage
+
+<BaseLayout
+  title="Hợp tác Doanh nghiệp & Bán Sỉ B2B — TX's Handmade"
+  description="Workshop thủ công thiết kế riêng cho doanh nghiệp & sự kiện thương hiệu (như Elise Urban), cùng dịch vụ Bán Sỉ & Gia công trang sức độc quyền theo yêu cầu."
   currentPath="/hop-tac-b2b"
-  eyebrow="Branding Workshop · B2B"
-  title="Hợp Tác Sự Kiện & Thương Hiệu"
-  description="Tùy chỉnh linh hoạt concept trang sức theo phong cách từng nhãn hàng — như hành trình đồng hành cùng Elise Urban trong sự kiện ra mắt BST mới."
-  stageNote="Trang hồ sơ năng lực B2B đầy đủ (Case study Elise Urban chi tiết + Form gửi Brief tự động lưu về Google Sheet) sẽ được hoàn thiện ở Giai đoạn 2."
-  previewImage="/images/elise-overhead.webp"
-/>
+  transparentHeader={true}
+>
+  <PageHero
+    eyebrow="Giải pháp cho Thương hiệu & Doanh nghiệp"
+    titleLine1="Hợp tác"
+    titleItalic="Workshop & B2B"
+    description="Từ những buổi Branding Workshop giao thoa cùng thời trang cao cấp đến dịch vụ Bán Sỉ & Gia công trang sức độc quyền — mọi giải pháp đều được TX tùy chỉnh theo đúng tinh thần thương hiệu bạn."
+    image="/images/drive/b2b-hd-2.webp"
+    imageAlt="Workshop doanh nghiệp TX's Handmade đồng hành cùng Elise Urban"
+  />
+
+  <!-- 2 GIẢI PHÁP B2B CỐT LÕI -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="b2b-sol-grid">
+        {solutions.map((sol) => (
+          <div class="sol-card reveal">
+            <span class="sol-num">{sol.number}</span>
+            <h2 class="sol-title">{sol.title}</h2>
+            <p class="body-copy sol-desc">{sol.desc}</p>
+            <ul class="sol-list">
+              {sol.bullets.map((b) => (
+                <li><span aria-hidden="true">✦</span><span>{b}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY: TX'S HANDMADE x ELISE URBAN -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="case-head reveal">
+        <span class="case-label">Dự án tiêu biểu · {caseStudy.partner}</span>
+        <h2 class="editorial-heading">{caseStudy.title}</h2>
+        <p class="body-copy case-summary">{caseStudy.summary}</p>
+      </div>
+
+      <div class="case-gallery">
+        {caseStudy.photos.map((photo, idx) => (
+          <figure class:list={['case-photo-card', { 'is-wide': idx === 0 }, 'reveal']}>
+            <div class="case-img-wrap">
+              <img src={withBase(photo.src)} alt={photo.caption} loading="lazy" decoding="async" />
+            </div>
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM GỬI BRIEF HỢP TÁC B2B -->
+  <section class="section section--white" id="gui-brief">
+    <div class="container brief-layout">
+      <div class="brief-intro reveal">
+        <span class="case-label">Bắt đầu hợp tác</span>
+        <h2 class="editorial-heading">Gửi yêu cầu <em>Brief B2B</em></h2>
+        <p class="body-copy">
+          Chia sẻ nhanh nhu cầu sự kiện hoặc đặt hàng sỉ / gia công của thương hiệu bạn. TX sẽ phản hồi kèm đề xuất concept & báo giá phù hợp nhất trong vòng 24 giờ.
+        </p>
+
+        <div class="direct-box">
+          <span>Liên hệ trực tiếp nhanh</span>
+          <a href={site.contact.zaloUrl} target="_blank" rel="noopener noreferrer">
+            Hotline / Zalo: <strong>{site.contact.hotline}</strong> →
+          </a>
+        </div>
+      </div>
+
+      <form class="brief-form reveal" id="b2b-brief-form" data-webhook={webhookUrl} data-zalo={site.contact.zaloUrl}>
+        <div class="form-row">
+          <label for="bf-brand">Tên thương hiệu / Doanh nghiệp *</label>
+          <input id="bf-brand" name="brand" type="text" required placeholder="VD: Elise Urban, Studio ABC..." />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="bf-name">Người liên hệ *</label>
+            <input id="bf-name" name="contactName" type="text" required placeholder="Họ và tên của bạn" />
+          </div>
+          <div class="form-row">
+            <label for="bf-phone">SĐT / Zalo hoặc Email *</label>
+            <input id="bf-phone" name="contactInfo" type="text" required placeholder="09xx xxx xxx / email" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="bf-type">Nhu cầu hợp tác</label>
+            <select id="bf-type" name="serviceType">
+              <option value="Workshop Doanh Nghiệp / Sự kiện thương hiệu">Workshop Doanh Nghiệp / Sự kiện</option>
+              <option value="Bán Sỉ & Gia Công Thiết Kế Độc Quyền">Bán Sỉ & Gia Công Độc Quyền</option>
+              <option value="Cả hai (Workshop + Quà tặng sản phẩm)">Kết hợp Workshop & Quà tặng</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="bf-scale">Quy mô & Thời gian dự kiến</label>
+            <input id="bf-scale" name="scale" type="text" placeholder="VD: 40 khách · Tháng 12" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="bf-note">Mô tả concept / Ghi chú thêm</label>
+          <textarea id="bf-note" name="note" rows="4" placeholder="Bảng màu thương hiệu, chủ đề bộ sưu tập hoặc yêu cầu riêng..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-editorial btn-submit" id="bf-submit">
+            Gửi Brief cho TX’s Handmade →
+          </button>
+          <p class="form-feedback" id="bf-feedback" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('b2b-brief-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('bf-feedback');
+  const submitBtn = document.getElementById('bf-submit') as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !feedback) return;
+
+    const fd = new FormData(form);
+    const payload = {
+      brand: String(fd.get('brand') || ''),
+      contactName: String(fd.get('contactName') || ''),
+      contactInfo: String(fd.get('contactInfo') || ''),
+      serviceType: String(fd.get('serviceType') || ''),
+      scale: String(fd.get('scale') || ''),
+      note: String(fd.get('note') || ''),
+      submittedAt: new Date().toISOString(),
+    };
+
+    const summaryText = [
+      `[BRIEF B2B - TX'S HANDMADE]`,
+      `• Thương hiệu: ${payload.brand}`,
+      `• Người liên hệ: ${payload.contactName} (${payload.contactInfo})`,
+      `• Nhu cầu: ${payload.serviceType}`,
+      payload.scale ? `• Quy mô/Thời gian: ${payload.scale}` : '',
+      payload.note ? `• Ghi chú: ${payload.note}` : '',
+    ].filter(Boolean).join('\n');
+
+    const webhook = form.getAttribute('data-webhook') || '';
+    const zaloUrl = form.getAttribute('data-zalo') || 'https://zalo.me/0708504141';
+
+    if (webhook) {
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        await fetch(webhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        feedback.textContent = 'Cảm ơn bạn! Brief đã được gửi thành công tới TX’s Handmade. Tụi mình sẽ liên hệ lại sớm nhất.';
+        form.reset();
+      } catch {
+        feedback.textContent = 'Có lỗi kết nối tạm thời — nội dung Brief đã được sao chép để bạn dán thẳng vào Zalo TX nhé.';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      feedback.innerHTML = `Đã sao chép sẵn nội dung Brief! Bạn chỉ cần dán vào <a href="${zaloUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--amber)">Zalo 0708 504 141</a> để TX phản hồi ngay nhé.`;
+    } catch {
+      feedback.innerHTML = `Cảm ơn bạn! Hãy nhấn mở <a href="${zaloUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--amber)">Zalo 0708 504 141</a> để gửi yêu cầu trực tiếp cho TX nhé.`;
+    }
+  });
+</script>
+
+<style>
+  .b2b-sol-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 820px) {
+    .b2b-sol-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+  }
+
+  .sol-card {
+    background-color: var(--bg-blush);
+    border: 1px solid var(--rule-soft);
+    border-radius: 24px;
+    padding: clamp(24px, 4vw, 38px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sol-num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.8rem;
+    color: var(--rose-clay);
+    line-height: 1;
+  }
+
+  .sol-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3.6vw, 1.95rem);
+    font-weight: 500;
+    color: var(--amber);
+    line-height: 1.2;
+  }
+
+  .sol-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .sol-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .sol-list li span:first-child {
+    color: var(--amber);
+    font-size: 0.72rem;
+    margin-top: 4px;
+  }
+
+  .case-head {
+    max-width: 720px;
+    margin-bottom: clamp(28px, 5vw, 44px);
+  }
+
+  .case-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rose-clay);
+    margin-bottom: 10px;
+  }
+
+  .case-summary {
+    margin-top: 14px;
+  }
+
+  .case-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  @media (min-width: 780px) {
+    .case-gallery {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .case-photo-card.is-wide {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 779px) {
+    .case-photo-card.is-wide {
+      grid-column: span 2;
+    }
+  }
+
+  .case-photo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .case-img-wrap {
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3.4;
+    background-color: var(--bg-petal);
+  }
+
+  .case-photo-card.is-wide .case-img-wrap {
+    aspect-ratio: 16 / 9.8;
+  }
+
+  .case-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .case-photo-card figcaption {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+  }
+
+  /* Brief Form */
+  .brief-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (min-width: 860px) {
+    .brief-layout {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 52px;
+    }
+  }
+
+  .brief-intro .body-copy {
+    margin-top: 14px;
+  }
+
+  .direct-box {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background-color: var(--bg-blush);
+    border: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .direct-box span {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .direct-box a {
+    font-size: 0.96rem;
+    color: var(--amber);
+  }
+
+  .brief-form {
+    background-color: var(--bg-blush);
+    border-radius: 24px;
+    padding: clamp(22px, 4vw, 36px);
+    border: 1px solid var(--rule-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 580px) {
+    .form-grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-row label {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .form-row input,
+  .form-row select,
+  .form-row textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-milk);
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .form-row input:focus,
+  .form-row select:focus,
+  .form-row textarea:focus {
+    outline: none;
+    border-color: var(--amber);
+  }
+
+  .form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .btn-submit {
+    background-color: var(--amber);
+    border-color: var(--amber);
+    color: #FFFFFF;
+  }
+
+  .btn-submit:hover {
+    background-color: var(--rose-clay);
+    border-color: var(--rose-clay);
+  }
+
+  .form-feedback {
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+</style>
