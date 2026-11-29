@@ -5,52 +5,86 @@ import pages from '../data/pages.json';
 import { withBase } from '../utils/paths';
 
 const { posts, tiktokVideos, handbook } = pages.blog;
-const filterTabs = [
-  { id: 'all', label: 'Tất cả' },
-  { id: 'vat-lieu', label: 'Vật liệu' },
-  { id: 'dung-cu', label: 'Dụng cụ' },
-  { id: 'ky-thuat', label: 'Kỹ thuật' },
-];
+const materialPosts = posts.filter((p) => p.category === 'vat-lieu');
+const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
 ---
 
 <BaseLayout
-  title="Blog & Thư viện Tư liệu Handmade — TX's Handmade"
-  description="Chia sẻ kiến thức vật liệu, dụng cụ, kỹ thuật chế tác trang sức handmade và kho video hướng dẫn từ @tx_handmade."
+  title="Blog — Kiến thức vật liệu & Kỹ thuật chế tác trang sức — TX's Handmade"
+  description="Chuyên mục Kiến thức vật liệu (Ngọc trai, Xà cừ, Đá nhân tạo, Thủy tinh/Pha Lê) và Kỹ thuật chế tác trang sức cùng kho video thực hành từ @tx_handmade."
   currentPath="/blog"
   transparentHeader={true}
 >
   <PageHero
     eyebrow="Góc chia sẻ chuyện làm nghề"
     titleLine1="Blog &"
-    titleItalic="Thư viện Tư liệu"
-    description="Tổng hợp bài viết kinh nghiệm chọn đá tự nhiên, ngọc trai, bộ dụng cụ cơ bản cùng những video mẹo chế tác ngắn gọn từ xưởng TX."
+    titleItalic="Thư viện Kiến thức"
+    description="Hệ thống bài viết chuẩn chỉnh về 4 nhóm vật liệu cốt lõi (Ngọc trai · Xà cừ · Đá nhân tạo · Thủy tinh/Pha Lê) cùng hướng dẫn kỹ thuật chế tác và kho video ngắn từ xưởng TX."
     image="/images/drive/mat-beads.webp"
     imageAlt="Kho vật liệu chế tác trang sức handmade tại TX's Handmade"
   />
 
-  <!-- PHẦN 1: BÀI VIẾT BLOG CHIA SẺ -->
-  <section class="section section--white">
+  <!-- Thanh nhảy nhanh 2 chuyên mục lớn -->
+  <nav class="blog-subnav" aria-label="Chuyên mục Blog">
+    <div class="container blog-subnav-inner">
+      <a href="#vat-lieu" class="subnav-pill">a. Kiến thức vật liệu (4 nhóm)</a>
+      <a href="#ky-thuat" class="subnav-pill">b. Kỹ thuật chế tác trang sức</a>
+      <a href="#video-tiktok" class="subnav-pill">Video thực hành @tx_handmade</a>
+    </div>
+  </nav>
+
+  <!-- a. KIẾN THỨC VẬT LIỆU (i. Ngọc trai · ii. Xà cừ · iii. Đá nhân tạo · iv. Thủy tinh/Pha Lê) -->
+  <section class="section section--white" id="vat-lieu">
     <div class="container">
-      <div class="blog-head">
-        <h2 class="editorial-heading">Bài viết <em>chia sẻ gần đây</em></h2>
-        <div class="blog-filters" role="tablist" aria-label="Lọc theo chủ đề">
-          {filterTabs.map((t, i) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={i === 0 ? 'true' : 'false'}
-              class:list={['blog-chip', { 'is-active': i === 0 }]}
-              data-blog-filter={t.id}
-            >
-              {t.label}
-            </button>
-          ))}
+      <div class="blog-head reveal">
+        <div>
+          <span class="blog-badge">a. Kiến thức vật liệu</span>
+          <h2 class="editorial-heading" style="margin-top:10px">
+            Hiểu sâu 4 chất liệu <em>làm nên trang sức thủ công</em>
+          </h2>
+          <p class="body-copy" style="margin-top:8px">
+            Nhận biết đặc tính, cách phân biệt thật – giả và mẹo bảo quản bền đẹp cho từng nhóm chất liệu quen thuộc tại TX’s Handmade.
+          </p>
         </div>
       </div>
 
-      <div class="posts-grid">
-        {posts.map((post) => (
-          <a href={withBase(`/blog/${post.slug}`)} class="post-card reveal" data-blog-item={post.category}>
+      <div class="materials-grid">
+        {materialPosts.map((post, idx) => (
+          <a href={withBase(`/blog/${post.slug}`)} class="post-card reveal">
+            <div class="post-cover">
+              <img src={withBase(post.cover)} alt={post.title} loading="lazy" decoding="async" />
+              <span class="post-sub-pill">0{idx + 1} · {post.subCategory}</span>
+            </div>
+            <div class="post-body">
+              <span class="post-meta">{post.date} · {post.readTime}</span>
+              <h3 class="post-title">{post.title}</h3>
+              <p class="body-copy post-excerpt">{post.excerpt}</p>
+              <span class="post-read">Đọc chi tiết kiến thức →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- b. KỸ THUẬT CHẾ TÁC TRANG SỨC -->
+  <section class="section section--gelato" id="ky-thuat">
+    <div class="container">
+      <div class="blog-head reveal">
+        <div>
+          <span class="blog-badge blog-badge--deep">b. Kỹ thuật chế tác trang sức</span>
+          <h2 class="editorial-heading" style="margin-top:10px">
+            Hướng dẫn <em>dụng cụ & kỹ thuật thực chiến</em>
+          </h2>
+          <p class="body-copy" style="margin-top:8px">
+            Từ cách cầm 3 cây kềm nền tảng, làm đầu khóa gọn chắc đến bí quyết khoan vỏ sò không nứt và mạ vàng bề mặt.
+          </p>
+        </div>
+      </div>
+
+      <div class="tech-posts-grid">
+        {techniquePosts.map((post) => (
+          <a href={withBase(`/blog/${post.slug}`)} class="post-card post-card--horizontal reveal">
             <div class="post-cover">
               <img src={withBase(post.cover)} alt={post.title} loading="lazy" decoding="async" />
             </div>
@@ -58,50 +92,55 @@ const filterTabs = [
               <span class="post-meta">{post.categoryLabel} · {post.readTime}</span>
               <h3 class="post-title">{post.title}</h3>
               <p class="body-copy post-excerpt">{post.excerpt}</p>
-              <span class="post-read">Đọc bài viết →</span>
+              <span class="post-read">Đọc hướng dẫn →</span>
             </div>
           </a>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- PHẦN 2: KHO VIDEO NGẮN TIKTOK @TX_HANDMADE (CHUYỂN TỪ 3 MỤC TƯ LIỆU CŨ) -->
-  <section class="section section--cream">
-    <div class="container">
-      <div class="blog-head">
-        <div>
-          <h2 class="editorial-heading">Video hướng dẫn <em>@tx_handmade</em></h2>
-          <p class="body-copy" style="margin-top:8px">Chạm vào thẻ để mở trực tiếp clip ngắn chia sẻ mẹo thực tế trên TikTok — tối ưu tải siêu nhẹ cho điện thoại.</p>
+      <!-- KHO VIDEO NGẮN TIKTOK @TX_HANDMADE -->
+      <div class="tiktok-block" id="video-tiktok">
+        <div class="blog-head reveal">
+          <div>
+            <h3 class="tiktok-heading">Video hướng dẫn thực hành <em>@tx_handmade</em></h3>
+            <p class="body-copy" style="margin-top:6px">
+              15 clip ngắn quay trực tiếp tại bàn chế tác — chạm để mở nhanh trên TikTok.
+            </p>
+          </div>
+          <div class="blog-filters" role="tablist" aria-label="Lọc video theo chủ đề">
+            <button type="button" role="tab" aria-selected="true" class="blog-chip is-active" data-vid-filter="all">Tất cả (15)</button>
+            <button type="button" role="tab" aria-selected="false" class="blog-chip" data-vid-filter="vat-lieu">Vật liệu</button>
+            <button type="button" role="tab" aria-selected="false" class="blog-chip" data-vid-filter="ky-thuat">Kỹ thuật & Dụng cụ</button>
+          </div>
+        </div>
+
+        <div class="tiktok-grid">
+          {tiktokVideos.map((vid) => (
+            <a
+              href={vid.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="video-card reveal"
+              data-vid-item={vid.category}
+            >
+              <div class="video-thumb">
+                <img src={withBase(vid.thumb)} alt={vid.title} loading="lazy" decoding="async" />
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </div>
+              <div class="video-meta">
+                <span class="video-cat">
+                  {vid.category === 'vat-lieu' ? 'Vật liệu' : 'Kỹ thuật & Dụng cụ'} · TikTok
+                </span>
+                <h4>{vid.title}</h4>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
-
-      <div class="tiktok-grid">
-        {tiktokVideos.map((vid) => (
-          <a
-            href={vid.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="video-card reveal"
-            data-blog-item={vid.category}
-          >
-            <div class="video-thumb">
-              <img src={withBase(vid.thumb)} alt={vid.title} loading="lazy" decoding="async" />
-              <span class="play-badge" aria-hidden="true">▶</span>
-            </div>
-            <div class="video-meta">
-              <span class="video-cat">
-                {vid.category === 'vat-lieu' ? 'Vật liệu' : vid.category === 'dung-cu' ? 'Dụng cụ' : 'Kỹ thuật'} · TikTok
-              </span>
-              <h4>{vid.title}</h4>
-            </div>
-          </a>
-        ))}
-      </div>
     </div>
   </section>
 
-  <!-- PHẦN 3: BỘ TƯ LIỆU HANDMADE TỔNG HỢP -->
+  <!-- ẤN PHẨM SÁCH KIẾN THỨC HANDMADE -->
   <section class="section section--white">
     <div class="container">
       <div class="handbook-card reveal">
@@ -109,17 +148,22 @@ const filterTabs = [
           <img src={withBase(handbook.cover)} alt={handbook.title} loading="lazy" />
         </div>
         <div class="handbook-copy">
-          <span class="post-meta">Cẩm nang độc quyền từ TX</span>
-          <h2 class="editorial-heading" style="margin-top:8px">{handbook.title}</h2>
+          <span class="blog-badge">Ấn phẩm độc quyền từ TX</span>
+          <h2 class="editorial-heading" style="margin-top:10px">{handbook.title}</h2>
           <p class="body-copy" style="margin-top:12px">{handbook.subtitle}</p>
           <ul class="handbook-list">
             {handbook.bullets.map((b) => (
               <li><span aria-hidden="true">✦</span><span>{b}</span></li>
             ))}
           </ul>
-          <button type="button" class="btn-editorial" data-open-contact>
-            Nhắn TX đăng ký sở hữu bộ tư liệu →
-          </button>
+          <div class="handbook-actions">
+            <button type="button" class="btn-editorial" data-open-contact>
+              Nhắn TX đăng ký sở hữu sách →
+            </button>
+            <a href={withBase('/ve-tx#our-product')} class="btn-outline">
+              Xem thêm các Bộ KIT nhà TX
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -127,19 +171,19 @@ const filterTabs = [
 </BaseLayout>
 
 <script>
-  const chips = document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]');
-  const items = document.querySelectorAll<HTMLElement>('[data-blog-item]');
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-vid-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-vid-item]');
 
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      const target = chip.getAttribute('data-blog-filter') || 'all';
+      const target = chip.getAttribute('data-vid-filter') || 'all';
       chips.forEach((c) => {
         const active = c === chip;
         c.classList.toggle('is-active', active);
         c.setAttribute('aria-selected', String(active));
       });
       items.forEach((el) => {
-        const match = target === 'all' || el.getAttribute('data-blog-item') === target;
+        const match = target === 'all' || el.getAttribute('data-vid-item') === target;
         el.style.display = match ? '' : 'none';
       });
     });
@@ -147,11 +191,58 @@ const filterTabs = [
 </script>
 
 <style>
+  .blog-subnav {
+    background-color: var(--amalfi-deep);
+    border-bottom: 3px solid var(--citrus);
+    padding-block: 14px;
+  }
+
+  .blog-subnav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+  }
+
+  .subnav-pill {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background-color: rgba(255, 253, 246, 0.12);
+    border: 1px solid rgba(134, 197, 255, 0.35);
+    color: #FFFDF6;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .subnav-pill:hover {
+    background-color: var(--citrus);
+    border-color: var(--citrus);
+    color: var(--amalfi-deep);
+  }
+
+  .blog-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--amalfi);
+    color: #FFFDF6;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .blog-badge--deep {
+    background-color: var(--amalfi-deep);
+    color: var(--gelato);
+  }
+
   .blog-head {
     display: flex;
     flex-direction: column;
     gap: 18px;
-    margin-bottom: clamp(28px, 5vw, 42px);
+    margin-bottom: clamp(26px, 4.5vw, 40px);
   }
 
   @media (min-width: 820px) {
@@ -160,6 +251,133 @@ const filterTabs = [
       align-items: flex-end;
       justify-content: space-between;
     }
+  }
+
+  .materials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  @media (min-width: 680px) {
+    .materials-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+  }
+
+  .tech-posts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  @media (min-width: 820px) {
+    .tech-posts-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+  }
+
+  .post-card {
+    background-color: #FFFDF6;
+    border: 1.5px solid var(--rule-soft);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--amalfi);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .post-cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--bg-mist);
+  }
+
+  .post-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-organic);
+  }
+
+  .post-card:hover .post-cover img {
+    transform: scale(1.05);
+  }
+
+  .post-sub-pill {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--amalfi-deep);
+    color: var(--citrus);
+    font-size: 0.74rem;
+    font-weight: 700;
+    border: 1.5px solid #FFFDF6;
+  }
+
+  .post-body {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .post-meta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--citrus-deep);
+  }
+
+  .post-title {
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 600;
+    color: var(--amalfi-deep);
+    line-height: 1.32;
+  }
+
+  .post-excerpt {
+    font-size: 0.88rem;
+  }
+
+  .post-read {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--amalfi);
+  }
+
+  /* TikTok Section */
+  .tiktok-block {
+    margin-top: clamp(44px, 6vw, 68px);
+    padding-top: clamp(36px, 5vw, 52px);
+    border-top: 1.5px solid rgba(46, 90, 167, 0.2);
+  }
+
+  .tiktok-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+    font-weight: 600;
+    color: var(--amalfi-deep);
+  }
+
+  .tiktok-heading em {
+    color: var(--amalfi);
   }
 
   .blog-filters {
@@ -171,175 +389,99 @@ const filterTabs = [
   .blog-chip {
     padding: 8px 18px;
     border-radius: 999px;
-    border: 1px solid var(--rule);
-    background-color: var(--bg-blush);
-    font-size: 0.82rem;
-    color: var(--ink-secondary);
-    transition: all 0.25s ease;
+    border: 1.5px solid var(--amalfi);
+    background-color: #FFFDF6;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--amalfi-deep);
+    transition: all 0.22s ease;
   }
 
   .blog-chip.is-active,
   .blog-chip:hover {
-    background-color: var(--amber);
-    border-color: var(--amber);
-    color: #FFFFFF;
+    background-color: var(--amalfi);
+    color: #FFFDF6;
   }
 
-  .posts-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  @media (min-width: 780px) {
-    .posts-grid {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-    }
-  }
-
-  .post-card {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--bg-blush);
-    border-radius: 22px;
-    overflow: hidden;
-    border: 1px solid rgba(146, 159, 193, 0.24);
-    transition: transform 0.4s var(--ease-organic), box-shadow 0.4s ease;
-  }
-
-  .post-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .post-cover {
-    aspect-ratio: 16 / 10.5;
-    overflow: hidden;
-    background-color: var(--bg-petal);
-  }
-
-  .post-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.75s var(--ease-organic);
-  }
-
-  .post-card:hover .post-cover img {
-    transform: scale(1.04);
-  }
-
-  .post-body {
-    padding: 20px 20px 24px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  .post-meta {
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--rose-clay);
-  }
-
-  .post-title {
-    font-family: var(--font-serif);
-    font-size: 1.4rem;
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.25;
-    margin-top: 8px;
-  }
-
-  .post-excerpt {
-    font-size: 0.88rem;
-    margin-top: 10px;
-    margin-bottom: 16px;
-    flex: 1;
-  }
-
-  .post-read {
-    font-size: 0.84rem;
-    color: var(--amber);
-  }
-
-  /* TikTok Video Cards */
   .tiktok-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 14px;
   }
 
-  @media (min-width: 680px) {
-    .tiktok-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-  }
-
-  @media (min-width: 980px) {
+  @media (min-width: 780px) {
     .tiktok-grid {
       grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
   }
 
   .video-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background-color: var(--bg-milk);
-    padding: 10px 14px 10px 10px;
+    background-color: #FFFDF6;
     border-radius: 18px;
-    border: 1px solid var(--rule);
-    transition: transform 0.3s var(--ease-organic), border-color 0.25s ease;
+    overflow: hidden;
+    border: 1.5px solid var(--rule-soft);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
   .video-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--amber);
+    transform: translateY(-3px);
+    border-color: var(--amalfi);
   }
 
   .video-thumb {
     position: relative;
-    width: 78px;
-    height: 78px;
-    border-radius: 12px;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    flex-shrink: 0;
   }
 
   .video-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+
+  .video-card:hover .video-thumb img {
+    transform: scale(1.05);
   }
 
   .play-badge {
     position: absolute;
-    inset: 0;
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--citrus);
+    color: var(--amalfi-deep);
     display: grid;
     place-items: center;
-    background-color: rgba(54, 38, 30, 0.34);
-    color: #FFFFFF;
-    font-size: 0.9rem;
+    font-size: 0.78rem;
+    box-shadow: 0 6px 16px rgba(16, 37, 77, 0.35);
+  }
+
+  .video-meta {
+    padding: 14px 16px 16px;
   }
 
   .video-cat {
-    display: block;
     font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--rose-clay);
+    color: var(--amalfi);
   }
 
   .video-meta h4 {
-    font-size: 0.88rem;
-    font-weight: 400;
-    color: var(--ink);
-    line-height: 1.45;
-    margin-top: 3px;
+    margin-top: 4px;
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--amalfi-deep);
+    line-height: 1.4;
   }
 
   /* Handbook */
@@ -347,11 +489,11 @@ const filterTabs = [
     display: grid;
     grid-template-columns: 1fr;
     gap: 28px;
-    align-items: center;
-    background-color: var(--bg-blush);
-    border: 1px solid var(--rule-soft);
+    padding: clamp(24px, 4.5vw, 42px);
     border-radius: 26px;
-    padding: clamp(22px, 4.5vw, 44px);
+    background-color: var(--bg-mist);
+    border: 2px solid var(--amalfi);
+    align-items: center;
   }
 
   @media (min-width: 820px) {
@@ -364,14 +506,12 @@ const filterTabs = [
   .handbook-cover {
     border-radius: 18px;
     overflow: hidden;
-    max-width: 340px;
-    margin-inline: auto;
     box-shadow: var(--shadow-soft);
   }
 
   .handbook-list {
     list-style: none;
-    margin-block: 18px 24px;
+    margin: 18px 0 24px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -381,12 +521,16 @@ const filterTabs = [
     display: flex;
     gap: 10px;
     font-size: 0.9rem;
-    color: var(--ink-secondary);
+    color: var(--amalfi-deep);
   }
 
   .handbook-list li span:first-child {
-    color: var(--amber);
-    font-size: 0.72rem;
-    margin-top: 4px;
+    color: var(--citrus-deep);
+  }
+
+  .handbook-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 </style>

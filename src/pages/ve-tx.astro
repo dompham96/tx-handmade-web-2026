@@ -6,27 +6,45 @@ import site from '../data/site.json';
 import { withBase } from '../utils/paths';
 
 const { storyParagraphs, milestones } = pages.about;
+const { book, kits } = pages.gallery;
+const courses = pages.courses;
+const wsPosters = pages.workshop.posters;
+const productItems = [book, ...kits];
 ---
 
 <BaseLayout
-  title="Về TX's Handmade — Câu chuyện 10 năm từ 2015"
-  description="Hành trình 10 năm của TX's Handmade từ năm 2015 tại TP.HCM — nơi trang sức không chỉ để đeo, mà là để kể chuyện."
+  title="About TX — Câu chuyện, Khóa học, Workshop & Sản phẩm của TX's Handmade"
+  description="Hành trình hơn 10 năm của TX's Handmade từ năm 2015 tại TP.HCM cùng tổng quan khóa học 1-1, workshop định kỳ & doanh nghiệp, sách kiến thức handmade và các bộ kit DIY."
   currentPath="/ve-tx"
   transparentHeader={true}
 >
   <PageHero
     eyebrow="Sài Gòn · Từ năm 2015"
-    titleLine1="Chào bạn, tụi mình là"
+    titleLine1="About"
     titleItalic="TX’s Handmade"
-    description="Hơn một thập kỷ gắn bó cùng những viên đá tự nhiên, ngọc trai, vỏ sò và ước mơ trở thành người truyền lửa cho nghệ thuật chế tác thủ công."
+    description="Hơn một thập kỷ gắn bó cùng những viên đá tự nhiên, ngọc trai, vỏ sò và ước mơ trở thành người truyền lửa cho nghệ thuật chế tác trang sức thủ công."
     image="/images/drive/about-studio.webp"
     imageAlt="Không gian xưởng chế tác TX's Handmade tại TP.HCM"
   />
 
-  <section class="section section--white">
+  <!-- THANH MỤC LỤC NHANH 4 PHẦN ABOUT TX -->
+  <nav class="about-subnav" aria-label="Mục lục About TX">
+    <div class="container about-subnav-inner">
+      <a href="#cau-chuyen" class="subnav-pill">a. Câu chuyện của TX</a>
+      <a href="#our-course" class="subnav-pill">b. Our course</a>
+      <a href="#our-workshop" class="subnav-pill">c. Our workshop</a>
+      <a href="#our-product" class="subnav-pill">d. Our product</a>
+    </div>
+  </nav>
+
+  <!-- a. CÂU CHUYỆN CỦA TX -->
+  <section class="section section--white" id="cau-chuyen">
     <div class="container about-grid">
       <div class="about-copy reveal">
-        <h2 class="editorial-heading">Trang sức không chỉ để đeo, <em>mà là để kể chuyện</em></h2>
+        <span class="section-badge">a. Câu chuyện của TX</span>
+        <h2 class="editorial-heading" style="margin-top:12px">
+          Trang sức không chỉ để đeo, <em>mà là để kể chuyện</em>
+        </h2>
         <div class="story-stack">
           {storyParagraphs.map((para) => (
             <p class="body-copy">{para}</p>
@@ -44,20 +62,166 @@ const { storyParagraphs, milestones } = pages.about;
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- 4 CỘT MỐC HÀNH TRÌNH -->
-  <section class="section section--cream">
-    <div class="container">
+    <div class="container" style="margin-top:clamp(38px, 6vw, 60px)">
       <div class="milestones-grid">
         {milestones.map((m) => (
           <div class="milestone-card reveal">
-            <strong>{m.value}</strong>
+            <strong class="font-display">{m.value}</strong>
             <span>{m.label}</span>
           </div>
         ))}
       </div>
+    </div>
+  </section>
 
+  <!-- b. OUR COURSE -->
+  <section class="section section--gelato" id="our-course">
+    <div class="container">
+      <div class="split-showcase reveal">
+        <div>
+          <span class="section-badge">b. Our course</span>
+          <h2 class="editorial-heading" style="margin-top:12px">
+            Đào tạo chế tác <em>1-1 bài bản</em>
+          </h2>
+          <p class="body-copy" style="margin-top:12px">
+            Từ người mới lần đầu cầm kềm đến học viên muốn mở thương hiệu kinh doanh trang sức handmade — TX thiết kế 4 lộ trình học 1-1 trực tiếp, trọn gói vật liệu, có sẵn poster giáo trình và bộ KIT thực hành.
+          </p>
+
+          <div class="mini-course-list">
+            {courses.map((c) => (
+              <a href={withBase(`/khoa-hoc#${c.id}`)} class="mini-course-item">
+                <div>
+                  <strong>{c.name}</strong>
+                  <span>{c.duration}</span>
+                </div>
+                <span class="mini-course-price">{c.price.split('/')[0].trim()} →</span>
+              </a>
+            ))}
+          </div>
+
+          <div style="margin-top:24px">
+            <a href={withBase('/khoa-hoc')} class="btn-editorial">Xem toàn bộ chi tiết Khóa học →</a>
+          </div>
+        </div>
+
+        <a href={withBase('/khoa-hoc')} class="feature-poster-frame">
+          <img
+            src={withBase(pages.coursesOverviewPoster)}
+            alt="Poster tổng quan Khóa học TX's Handmade"
+            loading="lazy"
+          />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- c. OUR WORKSHOP -->
+  <section class="section section--white" id="our-workshop">
+    <div class="container">
+      <div class="section-intro reveal">
+        <span class="section-badge">c. Our workshop</span>
+        <h2 class="editorial-heading" style="margin-top:12px">
+          Không gian sáng tạo <em>định kỳ & doanh nghiệp</em>
+        </h2>
+        <p class="body-copy" style="margin-top:10px">
+          TX tổ chức cả hai hình thức: Workshop định kỳ cuối tuần ấm cúng cho cá nhân/nhóm bạn và Branding Workshop thiết kế riêng cho các sự kiện nhãn hàng, doanh nghiệp.
+        </p>
+      </div>
+
+      <div class="ws-duo-grid">
+        <a href={withBase('/workshop#dinh-ky')} class="ws-duo-card reveal">
+          <div class="ws-duo-img">
+            <img src={withBase('/images/workshop-flatlay.webp')} alt="Workshop định kỳ TX's Handmade" loading="lazy" />
+          </div>
+          <div class="ws-duo-body">
+            <span class="duo-tag">Workshop định kỳ</span>
+            <h3>Cuối tuần chạm vào hơn 100 loại vật liệu</h3>
+            <p class="body-copy">Tự tay chọn đá tự nhiên, ngọc trai, vỏ sò và mang về vòng tay, dây chuyền hoặc bag charm mang dấu ấn riêng.</p>
+            <span class="duo-link">Xem lịch & Poster Workshop →</span>
+          </div>
+        </a>
+
+        <a href={withBase('/hop-tac-b2b')} class="ws-duo-card ws-duo-card--dark reveal">
+          <div class="ws-duo-img">
+            <img src={withBase('/images/elise-overhead.webp')} alt="Workshop doanh nghiệp TX's Handmade x Elise Urban" loading="lazy" />
+          </div>
+          <div class="ws-duo-body">
+            <span class="duo-tag duo-tag--citrus">Workshop doanh nghiệp (B2B)</span>
+            <h3>Branding Workshop thiết kế riêng theo Concept</h3>
+            <p class="body-copy">Đồng hành cùng các thương hiệu như Elise Urban trong sự kiện ra mắt BST, tri ân khách VIP và hoạt động gắn kết nhân sự.</p>
+            <span class="duo-link">Xem hồ sơ Hợp tác B2B →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- d. OUR PRODUCT (i. Sách kiến thức về handmade · ii. Bộ kit làm khóa · iii. Bộ kit tổng hợp) -->
+  <section class="section section--cream" id="our-product">
+    <div class="container">
+      <div class="section-intro reveal">
+        <span class="section-badge">d. Our product</span>
+        <h2 class="editorial-heading" style="margin-top:12px">
+          Sách tư liệu & <em>Bộ KIT thủ công nhà TX</em>
+        </h2>
+        <p class="body-copy" style="margin-top:10px">
+          Bên cạnh trang sức hoàn thiện tại <a href={withBase('/gallery')} class="inline-accent-link">Lookbook Gallery</a>, TX chuẩn bị sẵn sách cẩm nang và các bộ KIT tự làm để bạn tiếp tục sáng tạo ngay tại nhà.
+        </p>
+      </div>
+
+      <div class="products-stack">
+        {productItems.map((prod, idx) => (
+          <article class:list={['product-card reveal', { 'product-card--reverse': idx % 2 === 1 }]} id={prod.id}>
+            <div class="product-gallery" data-prod-gallery>
+              <div class="product-main-img">
+                <img
+                  src={withBase(prod.images[0])}
+                  alt={prod.title}
+                  loading="lazy"
+                  decoding="async"
+                  data-prod-main
+                />
+              </div>
+              {prod.images.length > 1 && (
+                <div class="product-thumbs">
+                  {prod.images.map((src, i) => (
+                    <button
+                      type="button"
+                      class:list={['prod-thumb-btn', { 'is-active': i === 0 }]}
+                      data-prod-thumb={withBase(src)}
+                      aria-label={`Xem ảnh ${i + 1} của ${prod.title}`}
+                    >
+                      <img src={withBase(src)} alt={`${prod.title} ảnh ${i + 1}`} loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div class="product-info">
+              <span class="prod-tag">{prod.tag}</span>
+              <h3>{prod.title}</h3>
+              <p class="body-copy">{prod.subtitle}</p>
+              <ul class="prod-highlights">
+                {prod.highlights.map((h) => (
+                  <li>
+                    <span aria-hidden="true">✦</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="prod-actions">
+                <button type="button" class="btn-editorial" data-open-contact>
+                  Nhắn TX tư vấn & đặt mua →
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Khối liên hệ kết trang -->
       <div class="contact-banner reveal">
         <div>
           <h2 class="editorial-heading">Ghé thăm & <em>kết nối cùng TX</em></h2>
@@ -66,16 +230,85 @@ const { storyParagraphs, milestones } = pages.about;
           </p>
         </div>
         <div class="contact-links">
-          <a href={site.contact.zaloUrl} target="_blank" rel="noopener noreferrer" class="btn-editorial">Nhắn Zalo TX →</a>
-          <a href={site.contact.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn-editorial">Instagram @tx.bracelet</a>
-          <a href={site.contact.tiktokUrl} target="_blank" rel="noopener noreferrer" class="btn-editorial">TikTok @tx_handmade</a>
+          <a href={site.contact.zaloUrl} target="_blank" rel="noopener noreferrer" class="btn-editorial btn-custard">Nhắn Zalo TX →</a>
+          <a href={withBase('/gallery')} class="btn-outline btn-outline--light">Xem BST Trang sức Gallery</a>
+          <a href={site.contact.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn-outline btn-outline--light">Instagram @tx.bracelet</a>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-prod-gallery]').forEach((wrap) => {
+    const mainImg = wrap.querySelector<HTMLImageElement>('[data-prod-main]');
+    const thumbs = wrap.querySelectorAll<HTMLButtonElement>('[data-prod-thumb]');
+    thumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSrc = btn.getAttribute('data-prod-thumb');
+        if (!mainImg || !nextSrc) return;
+        mainImg.src = nextSrc;
+        thumbs.forEach((t) => t.classList.toggle('is-active', t === btn));
+      });
+    });
+  });
+</script>
+
 <style>
+  .about-subnav {
+    background-color: var(--amalfi-deep);
+    border-bottom: 3px solid var(--citrus);
+    padding-block: 14px;
+  }
+
+  .about-subnav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+  }
+
+  .subnav-pill {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background-color: rgba(255, 253, 246, 0.12);
+    border: 1px solid rgba(134, 197, 255, 0.35);
+    color: #FFFDF6;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .subnav-pill:hover {
+    background-color: var(--citrus);
+    border-color: var(--citrus);
+    color: var(--amalfi-deep);
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--amalfi);
+    color: #FFFDF6;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section-intro {
+    max-width: 66ch;
+    margin-bottom: clamp(28px, 4.5vw, 44px);
+  }
+
+  .inline-accent-link {
+    color: var(--amalfi);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .about-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -86,12 +319,12 @@ const { storyParagraphs, milestones } = pages.about;
   @media (min-width: 880px) {
     .about-grid {
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 56px;
+      gap: 54px;
     }
   }
 
   .story-stack {
-    margin-top: 22px;
+    margin-top: 20px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -106,7 +339,8 @@ const { storyParagraphs, milestones } = pages.about;
   .about-arch-main {
     border-radius: 999px 999px 22px 22px;
     overflow: hidden;
-    aspect-ratio: 4 / 4.2;
+    aspect-ratio: 4 / 4.1;
+    border: 3px solid var(--amalfi);
     box-shadow: var(--shadow-soft);
   }
 
@@ -126,7 +360,8 @@ const { storyParagraphs, milestones } = pages.about;
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 18px;
+    border: 1.5px solid var(--rule-soft);
   }
 
   .milestones-grid {
@@ -138,24 +373,24 @@ const { storyParagraphs, milestones } = pages.about;
   @media (min-width: 780px) {
     .milestones-grid {
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
   }
 
   .milestone-card {
-    background-color: var(--bg-milk);
+    background-color: var(--amalfi-deep);
+    color: #FFFDF6;
     border-radius: 20px;
     padding: 24px 18px;
     text-align: center;
-    border: 1px solid var(--rule);
+    border-bottom: 4px solid var(--citrus);
   }
 
   .milestone-card strong {
     display: block;
-    font-family: var(--font-serif);
-    font-size: clamp(1.85rem, 4vw, 2.4rem);
-    font-weight: 500;
-    color: var(--amber);
+    font-size: clamp(1.9rem, 4vw, 2.45rem);
+    font-weight: 600;
+    color: var(--citrus);
     line-height: 1.1;
   }
 
@@ -163,16 +398,312 @@ const { storyParagraphs, milestones } = pages.about;
     display: block;
     margin-top: 8px;
     font-size: 0.82rem;
-    color: var(--ink-secondary);
+    color: rgba(255, 253, 246, 0.86);
     line-height: 1.5;
   }
 
-  .contact-banner {
-    margin-top: clamp(40px, 6vw, 64px);
-    padding: clamp(26px, 4.5vw, 44px);
+  /* b. Our Course */
+  .split-showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  @media (min-width: 880px) {
+    .split-showcase {
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+    }
+  }
+
+  .mini-course-list {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mini-course-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background-color: #FFFDF6;
+    border: 1.5px solid var(--rule-soft);
+    transition: border-color 0.22s ease, transform 0.22s ease;
+  }
+
+  .mini-course-item:hover {
+    border-color: var(--amalfi);
+    transform: translateX(4px);
+  }
+
+  .mini-course-item strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--amalfi-deep);
+  }
+
+  .mini-course-item span {
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+  }
+
+  .mini-course-price {
+    font-weight: 700 !important;
+    color: var(--amalfi) !important;
+    white-space: nowrap;
+  }
+
+  .feature-poster-frame {
+    display: block;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 2px solid var(--amalfi);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease;
+  }
+
+  .feature-poster-frame:hover {
+    transform: translateY(-4px);
+  }
+
+  /* c. Our Workshop */
+  .ws-duo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 820px) {
+    .ws-duo-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+  }
+
+  .ws-duo-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 24px;
+    overflow: hidden;
+    background-color: var(--bg-mist);
+    border: 1.5px solid var(--rule-soft);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .ws-duo-card--dark {
+    background-color: var(--amalfi-deep);
+    color: #FFFDF6;
+    border-color: var(--amalfi-deep);
+  }
+
+  .ws-duo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .ws-duo-img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .ws-duo-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transition: transform 0.5s ease;
+  }
+
+  .ws-duo-card:hover .ws-duo-img img {
+    transform: scale(1.04);
+  }
+
+  .ws-duo-body {
+    padding: 24px 26px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .duo-tag {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: var(--amalfi);
+    color: #FFFDF6;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .duo-tag--citrus {
+    background-color: var(--citrus);
+    color: var(--amalfi-deep);
+  }
+
+  .ws-duo-body h3 {
+    font-family: var(--font-serif);
+    font-size: 1.38rem;
+    font-weight: 600;
+    color: var(--amalfi-deep);
+  }
+
+  .ws-duo-card--dark .ws-duo-body h3 {
+    color: #FFFDF6;
+  }
+
+  .ws-duo-card--dark .body-copy {
+    color: rgba(255, 253, 246, 0.85);
+  }
+
+  .duo-link {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--amalfi);
+  }
+
+  .ws-duo-card--dark .duo-link {
+    color: var(--citrus);
+  }
+
+  /* d. Our Product */
+  .products-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .product-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: clamp(22px, 4vw, 36px);
     border-radius: 26px;
-    background-color: var(--bg-milk);
-    border: 1px solid var(--rule-soft);
+    background-color: #FFFDF6;
+    border: 1.5px solid var(--rule-soft);
+    box-shadow: var(--shadow-soft);
+    align-items: center;
+  }
+
+  @media (min-width: 880px) {
+    .product-card {
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+    }
+
+    .product-card--reverse .product-gallery {
+      order: 2;
+    }
+  }
+
+  .product-main-img {
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3.4;
+    background-color: var(--bg-mist);
+    border: 1.5px solid var(--rule);
+  }
+
+  .product-main-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-thumbs {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .prod-thumb-btn {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border: 2px solid transparent;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+
+  .prod-thumb-btn.is-active,
+  .prod-thumb-btn:hover {
+    border-color: var(--amalfi);
+    opacity: 1;
+  }
+
+  .prod-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .prod-tag {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--bg-gelato-soft);
+    border: 1px solid var(--citrus);
+    color: var(--amalfi-deep);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .product-info h3 {
+    margin-top: 12px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+    font-weight: 600;
+    color: var(--amalfi-deep);
+    line-height: 1.22;
+  }
+
+  .product-info .body-copy {
+    margin-top: 10px;
+  }
+
+  .prod-highlights {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prod-highlights li {
+    display: flex;
+    gap: 10px;
+    font-size: 0.89rem;
+    color: var(--amalfi-deep);
+    line-height: 1.62;
+  }
+
+  .prod-highlights li span:first-child {
+    color: var(--citrus-deep);
+  }
+
+  .prod-actions {
+    margin-top: 22px;
+  }
+
+  /* Contact Banner */
+  .contact-banner {
+    margin-top: clamp(44px, 6vw, 68px);
+    padding: clamp(28px, 4.5vw, 46px);
+    border-radius: 26px;
+    background-color: var(--amalfi-deep);
+    color: #FFFDF6;
+    border-bottom: 5px solid var(--citrus);
     display: flex;
     flex-direction: column;
     gap: 22px;
@@ -180,8 +711,17 @@ const { storyParagraphs, milestones } = pages.about;
     align-items: center;
   }
 
+  .contact-banner .editorial-heading {
+    color: #FFFDF6;
+  }
+
+  .contact-banner .editorial-heading em {
+    color: var(--gelato);
+  }
+
   .contact-banner .body-copy {
-    margin-top: 10px;
+    margin-top: 8px;
+    color: rgba(255, 253, 246, 0.88);
   }
 
   .contact-links {
@@ -189,5 +729,16 @@ const { storyParagraphs, milestones } = pages.about;
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
+  }
+
+  .btn-outline--light {
+    border-color: var(--breeze);
+    color: #FFFDF6;
+  }
+
+  .btn-outline--light:hover {
+    background-color: var(--breeze);
+    border-color: var(--breeze);
+    color: var(--amalfi-deep);
   }
 </style>

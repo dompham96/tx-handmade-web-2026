@@ -8,6 +8,12 @@ interface Props {
 }
 
 const { currentPath = '/', transparent = false } = Astro.props;
+
+function isNavActive(href: string) {
+  if (href === '/workshop' && currentPath === '/hop-tac-b2b') return true;
+  if (href === '/blog' && currentPath.startsWith('/blog')) return true;
+  return currentPath === href;
+}
 ---
 
 <header class:list={['site-header', { 'is-transparent': transparent }]} id="site-header">
@@ -18,11 +24,41 @@ const { currentPath = '/', transparent = false } = Astro.props;
 
     <nav class="desktop-nav" aria-label="Điều hướng chính">
       {site.nav.map((item) => {
-        const isActive = currentPath === item.href;
+        const isActive = isNavActive(item.href);
         return (
-          <a href={withBase(item.href)} class:list={['nav-link', { 'is-active': isActive }]}>
-            {item.label}
-          </a>
+          <div class="nav-group">
+            <a href={withBase(item.href)} class:list={['nav-link', { 'is-active': isActive }]}>
+              <span>{item.label}</span>
+              {item.children && (
+                <svg class="nav-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M2.5 4.5L6 8l3.5-3.5" />
+                </svg>
+              )}
+            </a>
+
+            {item.children && (
+              <div class="nav-dropdown" role="menu">
+                <div class="nav-dropdown-inner">
+                  {item.children.map((child) => (
+                    <div class="drop-block">
+                      <a href={withBase(child.href)} class="drop-link" role="menuitem">
+                        {child.label}
+                      </a>
+                      {child.subItems && (
+                        <div class="drop-sublist">
+                          {child.subItems.map((sub) => (
+                            <a href={withBase(sub.href)} class="drop-sublink" role="menuitem">
+                              <span aria-hidden="true">·</span> {sub.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         );
       })}
     </nav>
@@ -37,38 +73,68 @@ const { currentPath = '/', transparent = false } = Astro.props;
     >
       <span class="menu-line"></span>
       <span class="menu-line"></span>
+      <span class="menu-line menu-line--short"></span>
     </button>
   </div>
 </header>
 
-<!-- Editorial Mobile Drawer -->
+<!-- Mobile Hierarchical Drawer -->
 <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
   <div class="drawer-backdrop" data-close-drawer></div>
   <div class="drawer-panel">
     <div class="drawer-top">
-      <span class="drawer-brand">TX’s <em>Handmade</em></span>
+      <a href={withBase('/')} class="drawer-brand" data-close-drawer>TX’s <em>Handmade</em></a>
       <button type="button" class="drawer-close" data-close-drawer aria-label="Đóng menu">
         ✕
       </button>
     </div>
 
     <nav class="drawer-nav" aria-label="Menu di động">
-      <a href={withBase('/')} class:list={['drawer-link', { 'is-active': currentPath === '/' }]}>
+      <a
+        href={withBase('/')}
+        class:list={['drawer-top-link', { 'is-active': currentPath === '/' }]}
+        data-close-drawer
+      >
         Trang chủ
       </a>
-      {site.nav.map((item) => (
-        <a
-          href={withBase(item.href)}
-          class:list={['drawer-link', { 'is-active': currentPath === item.href }]}
-        >
-          {item.label}
-        </a>
+
+      {site.nav.map((item, idx) => (
+        <details class="drawer-group" open={isNavActive(item.href) || idx === 2}>
+          <summary class:list={['drawer-summary', { 'is-active': isNavActive(item.href) }]}>
+            <a href={withBase(item.href)} class="drawer-parent-link" data-close-drawer>
+              {item.label}
+            </a>
+            <span class="drawer-plus" aria-hidden="true">+</span>
+          </summary>
+
+          {item.children && (
+            <div class="drawer-children">
+              {item.children.map((child) => (
+                <div class="drawer-child-block">
+                  <a href={withBase(child.href)} class="drawer-child-link" data-close-drawer>
+                    {child.label}
+                  </a>
+                  {child.subItems && (
+                    <div class="drawer-subitems">
+                      {child.subItems.map((sub) => (
+                        <a href={withBase(sub.href)} class="drawer-sublink" data-close-drawer>
+                          — {sub.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </details>
       ))}
     </nav>
 
     <div class="drawer-footer">
       <p class="drawer-note">{site.brand.tagline}</p>
       <div class="drawer-socials">
+        <a href={site.contact.zaloUrl} target="_blank" rel="noopener noreferrer">Zalo</a>
         <a href={site.contact.messengerUrl} target="_blank" rel="noopener noreferrer">Messenger</a>
         <a href={site.contact.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href={site.contact.tiktokUrl} target="_blank" rel="noopener noreferrer">TikTok</a>
@@ -83,11 +149,12 @@ const { currentPath = '/', transparent = false } = Astro.props;
     top: 0;
     z-index: 400;
     height: var(--header-h);
-    background-color: rgba(254, 254, 242, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--rule);
-    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+    background-color: rgba(255, 253, 246, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid var(--rule);
+    color: var(--amalfi-deep);
+    transition: background-color 0.32s ease, border-color 0.32s ease, color 0.32s ease;
   }
 
   .site-header.is-transparent {
@@ -98,15 +165,15 @@ const { currentPath = '/', transparent = false } = Astro.props;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-bottom-color: transparent;
-    color: #FEFEF2;
+    color: #FFFDF6;
   }
 
   .site-header.is-transparent.is-scrolled {
-    background-color: rgba(254, 254, 242, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom-color: var(--rule);
-    color: var(--ink);
+    background-color: rgba(23, 51, 105, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: rgba(134, 197, 255, 0.25);
+    color: #FFFDF6;
   }
 
   .header-inner {
@@ -114,13 +181,13 @@ const { currentPath = '/', transparent = false } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 24px;
   }
 
   .brand-wordmark {
     font-family: var(--font-display);
-    font-size: 1.38rem;
-    font-weight: 400;
+    font-size: 1.44rem;
+    font-weight: 500;
     letter-spacing: 0.03em;
     color: inherit;
     white-space: nowrap;
@@ -129,47 +196,159 @@ const { currentPath = '/', transparent = false } = Astro.props;
   .brand-wordmark em {
     font-style: italic;
     font-weight: 400;
+    color: var(--citrus);
   }
 
   .desktop-nav {
     display: none;
     align-items: center;
-    gap: 30px;
+    gap: 34px;
+    height: 100%;
+  }
+
+  .nav-group {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
   }
 
   .nav-link {
-    font-size: 0.72rem;
-    font-weight: 400;
-    letter-spacing: 0.16em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: inherit;
-    opacity: 0.85;
-    padding-bottom: 4px;
-    border-bottom: 1px solid transparent;
-    transition: opacity 0.2s ease, border-color 0.25s ease;
+    padding: 8px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.22s ease;
+  }
+
+  .nav-chevron {
+    transition: transform 0.24s ease;
+    opacity: 0.78;
+  }
+
+  .nav-group:hover .nav-chevron,
+  .nav-group:focus-within .nav-chevron {
+    transform: rotate(180deg);
   }
 
   .nav-link:hover,
   .nav-link.is-active {
+    border-bottom-color: var(--citrus);
+    color: var(--citrus);
+  }
+
+  .site-header:not(.is-transparent) .nav-link:hover,
+  .site-header:not(.is-transparent) .nav-link.is-active {
+    color: var(--amalfi);
+    border-bottom-color: var(--citrus);
+  }
+
+  /* Dropdown Menu đậm sắc Amalfi Coast */
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% - 2px);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    min-width: 268px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.24s var(--ease-organic), visibility 0.22s ease;
+    padding-top: 8px;
+  }
+
+  .nav-group:hover .nav-dropdown,
+  .nav-group:focus-within .nav-dropdown {
     opacity: 1;
-    border-bottom-color: currentColor;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .nav-dropdown-inner {
+    background-color: #FFFDF6;
+    color: var(--amalfi-deep);
+    border: 1.5px solid var(--amalfi);
+    border-top: 4px solid var(--citrus);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 22px 44px -14px rgba(23, 51, 105, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .drop-block {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drop-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--amalfi-deep);
+    padding: 6px 10px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .drop-link:hover {
+    background-color: var(--bg-mist);
+    color: var(--amalfi);
+  }
+
+  .drop-sublist {
+    display: flex;
+    flex-direction: column;
+    padding: 2px 0 4px 14px;
+    gap: 2px;
+    border-left: 2px solid var(--gelato);
+    margin-left: 12px;
+    margin-top: 2px;
+  }
+
+  .drop-sublink {
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .drop-sublink:hover {
+    background-color: var(--bg-gelato-soft);
+    color: var(--amalfi-deep);
   }
 
   .menu-toggle {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     display: inline-flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     color: inherit;
+    padding-inline: 8px;
   }
 
   .menu-line {
-    width: 22px;
-    height: 1px;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
     background-color: currentColor;
+  }
+
+  .menu-line--short {
+    width: 16px;
+    background-color: var(--citrus);
   }
 
   @media (min-width: 900px) {
@@ -193,14 +372,14 @@ const { currentPath = '/', transparent = false } = Astro.props;
     }
   }
 
-  /* Mobile Drawer */
+  /* Mobile Drawer đậm cá tính Amalfi */
   .mobile-drawer {
     position: fixed;
     inset: 0;
     z-index: 600;
     pointer-events: none;
     visibility: hidden;
-    transition: visibility 0.35s ease;
+    transition: visibility 0.32s ease;
   }
 
   .mobile-drawer.is-open {
@@ -211,10 +390,10 @@ const { currentPath = '/', transparent = false } = Astro.props;
   .drawer-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(54, 42, 34, 0.42);
+    background: rgba(16, 37, 77, 0.56);
     backdrop-filter: blur(4px);
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.32s ease;
   }
 
   .mobile-drawer.is-open .drawer-backdrop {
@@ -226,15 +405,16 @@ const { currentPath = '/', transparent = false } = Astro.props;
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(84vw, 340px);
-    background-color: var(--bg-cream);
-    color: var(--ink);
-    padding: 24px 28px 32px;
+    width: min(88vw, 360px);
+    background-color: var(--amalfi-deep);
+    color: #FFFDF6;
+    padding: 20px 24px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow-y: auto;
     transform: translateX(100%);
-    transition: transform 0.4s var(--ease-editorial);
+    transition: transform 0.36s var(--ease-organic);
   }
 
   .mobile-drawer.is-open .drawer-panel {
@@ -245,65 +425,152 @@ const { currentPath = '/', transparent = false } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--rule);
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(134, 197, 255, 0.25);
   }
 
   .drawer-brand {
-    font-family: var(--font-serif);
-    font-size: 1.3rem;
-    color: var(--amber);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: #FFFDF6;
+  }
+
+  .drawer-brand em {
+    color: var(--citrus);
+    font-style: italic;
   }
 
   .drawer-close {
     width: 36px;
     height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.12);
     display: grid;
     place-items: center;
     font-size: 0.95rem;
-    color: var(--ink-secondary);
+    color: #FFFDF6;
   }
 
   .drawer-nav {
     display: flex;
     flex-direction: column;
-    margin-block: 20px auto;
+    margin-block: 14px auto;
   }
 
-  .drawer-link {
+  .drawer-top-link {
     font-family: var(--font-serif);
-    font-size: 1.55rem;
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-size: 1.25rem;
+    font-weight: 500;
     padding: 12px 0;
-    border-bottom: 1px solid var(--rule);
-    color: var(--ink);
+    border-bottom: 1px solid rgba(134, 197, 255, 0.18);
+    color: #FFFDF6;
   }
 
-  .drawer-link.is-active {
-    font-style: italic;
-    color: var(--amber);
+  .drawer-top-link.is-active {
+    color: var(--citrus);
+  }
+
+  .drawer-group {
+    border-bottom: 1px solid rgba(134, 197, 255, 0.18);
+  }
+
+  .drawer-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    cursor: pointer;
+  }
+
+  .drawer-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .drawer-parent-link {
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 500;
+    color: #FFFDF6;
+  }
+
+  .drawer-summary.is-active .drawer-parent-link {
+    color: var(--citrus);
+  }
+
+  .drawer-plus {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    color: var(--gelato);
+    transition: transform 0.25s ease;
+  }
+
+  .drawer-group[open] .drawer-plus {
+    transform: rotate(45deg);
+    background-color: var(--citrus);
+    color: var(--amalfi-deep);
+  }
+
+  .drawer-children {
+    padding: 0 0 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 2px solid var(--citrus);
+    margin-left: 4px;
+    margin-bottom: 8px;
+  }
+
+  .drawer-child-link {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gelato);
+    padding: 3px 0;
+  }
+
+  .drawer-subitems {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 10px;
+    margin-top: 4px;
+  }
+
+  .drawer-sublink {
+    font-size: 0.82rem;
+    color: rgba(255, 253, 246, 0.82);
+    padding: 2px 0;
   }
 
   .drawer-footer {
-    padding-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(134, 197, 255, 0.22);
+    margin-top: 14px;
   }
 
   .drawer-note {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 0.98rem;
-    color: var(--ink-secondary);
-    margin-bottom: 14px;
+    font-size: 0.9rem;
+    color: rgba(255, 253, 246, 0.8);
+    margin-bottom: 12px;
   }
 
   .drawer-socials {
     display: flex;
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 14px;
     font-size: 0.72rem;
+    font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--amber-deep);
+    color: var(--citrus);
   }
 </style>
 

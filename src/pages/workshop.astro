@@ -4,60 +4,90 @@ import PageHero from '../components/PageHero.astro';
 import pages from '../data/pages.json';
 import { withBase } from '../utils/paths';
 
-const { upcoming, audience, learnings, gallery } = pages.workshop;
+const { upcoming, posters, audience, learnings, gallery } = pages.workshop;
 ---
 
 <BaseLayout
-  title="Workshop Cuối Tuần — TX's Handmade"
-  description="Workshop làm trang sức thủ công cuối tuần tại TP.HCM cùng hơn 40 loại vật liệu, mang về trọn bộ dây chuyền, vòng tay và bông tai."
+  title="Workshop Định Kỳ & Doanh Nghiệp — TX's Handmade"
+  description="Workshop làm trang sức thủ công định kỳ cuối tuần tại TP.HCM và Workshop doanh nghiệp thiết kế riêng. Xem poster lịch mới nhất, mức phí và thành phẩm học viên."
   currentPath="/workshop"
   transparentHeader={true}
 >
   <PageHero
-    eyebrow="Trải nghiệm cuối tuần tại TP.HCM"
+    eyebrow="Trải nghiệm thủ công tại TP.HCM"
     titleLine1="Workshop"
     titleItalic="làm trang sức thủ công"
-    description="Không gian ấm cúng như những người bạn để bạn gác lại nhịp sống vội vã, chạm vào hơn 40 loại vật liệu tự nhiên và tự tay hoàn thiện món quà của riêng mình."
+    description="Không gian ấm cúng như những người bạn để bạn gác lại nhịp sống vội vã, chạm vào hơn 100 loại vật liệu tự nhiên và tự tay hoàn thiện món quà của riêng mình."
     image="/images/workshop-flatlay.webp"
     imageAlt="Bàn chế tác Workshop TX's Handmade"
   />
 
-  <!-- THẺ LỊCH WORKSHOP SẮP TỚI -->
-  <section class="section section--white">
+  <!-- 1. WORKSHOP ĐỊNH KỲ: POSTER CHÍNH THỨC TỪ DRIVE + LỊCH MỚI NHẤT -->
+  <section class="section section--white" id="dinh-ky">
     <div class="container">
-      <div class="schedule-card reveal">
-        <div class="schedule-head">
-          <span class="status-tag">{upcoming.status}</span>
-          <h2 class="editorial-heading schedule-title">{upcoming.title}</h2>
-          <p class="body-copy">{upcoming.note}</p>
-        </div>
+      <div class="ws-section-head reveal">
+        <span class="ws-pill">a. Workshop định kỳ</span>
+        <h2 class="editorial-heading" style="margin-top:12px">
+          Poster & <em>Lịch Workshop mới nhất</em>
+        </h2>
+        <p class="body-copy" style="margin-top:10px">
+          Toàn bộ thông tin thời gian, địa điểm và các lựa chọn sản phẩm trong buổi Workshop đều được thể hiện trực quan qua các Poster chính thức dưới đây (chạm vào Poster để phóng to rõ nét).
+        </p>
+      </div>
 
+      <div class="poster-grid">
+        {posters.map((p, idx) => (
+          <article class:list={['ws-poster-card reveal', { 'ws-poster-card--featured': idx === 0 }]}>
+            <button
+              type="button"
+              class="ws-poster-btn"
+              data-zoom-img={withBase(p.src)}
+              data-zoom-caption={`${p.title} · ${p.date} · ${p.location}`}
+              aria-label={`Phóng to Poster ${p.title}`}
+            >
+              <img src={withBase(p.src)} alt={p.title} loading={idx === 0 ? 'eager' : 'lazy'} decoding="async" />
+              <span class="ws-zoom-pill">Phóng to Poster ⤢</span>
+            </button>
+
+            <div class="ws-poster-info">
+              <span class="ws-poster-badge">{p.badge}</span>
+              <h3>{p.title}</h3>
+              <ul class="ws-poster-meta">
+                <li><strong>Thời gian:</strong> {p.date}</li>
+                <li><strong>Địa điểm:</strong> {p.location}</li>
+                <li><strong>Chi phí:</strong> <span class="ws-price-text">{p.price}</span></li>
+              </ul>
+              <p class="body-copy">{p.note}</p>
+              <button type="button" class="btn-editorial ws-poster-cta" data-open-contact>
+                Nhắn TX giữ chỗ →
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Tóm tắt nhanh thông tin đăng ký -->
+      <div class="schedule-card reveal">
         <div class="schedule-meta">
           <div class="meta-box">
-            <span>Thời gian</span>
+            <span>Lịch định kỳ</span>
             <strong>{upcoming.schedule}</strong>
           </div>
           <div class="meta-box">
-            <span>Địa điểm</span>
+            <span>Địa điểm quen thuộc</span>
             <strong>{upcoming.location}</strong>
           </div>
           <div class="meta-box">
-            <span>Thành phẩm mang về</span>
+            <span>Tùy chọn thành phẩm</span>
             <strong>{upcoming.takeHome}</strong>
           </div>
-        </div>
-
-        <div class="schedule-actions">
-          <button type="button" class="btn-editorial" data-open-contact>
-            Nhắn TX giữ chỗ Workshop →
-          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- WORKSHOP DÀNH CHO AI + BẠN NHẬN ĐƯỢC GÌ -->
-  <section class="section section--cream">
+  <!-- 2. WORKSHOP DÀNH CHO AI + 4 BƯỚC HƯỚNG DẪN -->
+  <section class="section section--gelato">
     <div class="container ws-info-grid">
       <div class="ws-audience reveal">
         <h2 class="editorial-heading">Workshop này <em>dành cho bạn</em></h2>
@@ -92,7 +122,7 @@ const { upcoming, audience, learnings, gallery } = pages.workshop;
     </div>
   </section>
 
-  <!-- THƯ VIỆN ẢNH HỌC VIÊN & KHÔNG GIAN WORKSHOP -->
+  <!-- 3. THƯ VIỆN ẢNH HỌC VIÊN & KHÔNG GIAN WORKSHOP -->
   <section class="section section--white">
     <div class="container">
       <div class="ws-gal-head reveal">
@@ -103,48 +133,240 @@ const { upcoming, audience, learnings, gallery } = pages.workshop;
       <div class="ws-gallery-grid">
         {gallery.map((img) => (
           <figure class="ws-gal-tile reveal">
-            <div class="ws-gal-img">
+            <button
+              type="button"
+              class="ws-gal-img"
+              data-zoom-img={withBase(img.src)}
+              data-zoom-caption={img.caption}
+              aria-label={`Phóng to ảnh: ${img.caption}`}
+            >
               <img src={withBase(img.src)} alt={img.caption} loading="lazy" decoding="async" />
-            </div>
+            </button>
             <figcaption>{img.caption}</figcaption>
           </figure>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class="ws-b2b-nudge reveal">
-        <p class="body-copy">Bạn muốn tổ chức workshop riêng cho nhóm bạn đông người, doanh nghiệp hay sự kiện thương hiệu?</p>
-        <a href={withBase('/hop-tac-b2b')} class="btn-editorial">Khám phá Workshop Doanh Nghiệp (B2B) →</a>
+  <!-- 4. CHUYỂN TIẾP SANG WORKSHOP DOANH NGHIỆP (B2B) -->
+  <section class="section section--deep b2b-banner-section" id="doanh-nghiep">
+    <div class="container b2b-banner-grid reveal">
+      <div>
+        <span class="ws-pill ws-pill--citrus">b. Workshop doanh nghiệp</span>
+        <h2 class="editorial-heading" style="margin-top:12px">
+          Branding Workshop <em>thiết kế riêng cho thương hiệu</em>
+        </h2>
+        <p class="body-copy" style="margin-top:14px">
+          Từ sự kiện ra mắt bộ sưu tập như <strong>TX’s Handmade × Elise Urban</strong> đến tiệc tri ân khách VIP hay teambuilding gắn kết đội ngũ — tụi mình tùy biến 100% bảng màu vật liệu, charm và không gian bàn chế tác theo đúng dấu ấn doanh nghiệp của bạn.
+        </p>
+        <div class="b2b-banner-actions">
+          <a href={withBase('/hop-tac-b2b')} class="btn-editorial btn-custard">
+            Xem chi tiết Workshop Doanh Nghiệp (B2B) →
+          </a>
+        </div>
+      </div>
+      <div class="b2b-banner-photo">
+        <img src={withBase('/images/elise-overhead.webp')} alt="Workshop doanh nghiệp TX's Handmade kết hợp Elise Urban" loading="lazy" />
       </div>
     </div>
   </section>
+
+  <!-- Lightbox phóng to Poster & Ảnh -->
+  <div class="zoom-lightbox" id="ws-zoom-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="zoom-backdrop" data-close-ws-zoom></div>
+    <div class="zoom-dialog">
+      <button type="button" class="zoom-close" data-close-ws-zoom aria-label="Đóng ảnh phóng to">✕</button>
+      <img
+        id="ws-zoom-img"
+        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        alt=""
+      />
+      <p id="ws-zoom-caption" class="zoom-caption"></p>
+    </div>
+  </div>
 </BaseLayout>
 
-<style>
-  .schedule-card {
-    background-color: var(--bg-blush);
-    border: 1px solid var(--rule-soft);
-    border-radius: 26px;
-    padding: clamp(26px, 5vw, 48px);
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+<script>
+  const lb = document.getElementById('ws-zoom-lightbox');
+  const lbImg = document.getElementById('ws-zoom-img') as HTMLImageElement | null;
+  const lbCap = document.getElementById('ws-zoom-caption');
+  const closers = document.querySelectorAll('[data-close-ws-zoom]');
+
+  document.querySelectorAll<HTMLElement>('[data-zoom-img]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-zoom-img');
+      const cap = btn.getAttribute('data-zoom-caption') || '';
+      if (!lb || !lbImg || !src) return;
+      lbImg.src = src;
+      lbImg.alt = cap;
+      if (lbCap) lbCap.textContent = cap;
+      lb.classList.add('is-open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeWsLb() {
+    if (!lb) return;
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
   }
 
-  .status-tag {
+  closers.forEach((el) => el.addEventListener('click', closeWsLb));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeWsLb();
+  });
+</script>
+
+<style>
+  .ws-pill {
     display: inline-block;
     padding: 5px 14px;
     border-radius: 999px;
-    background-color: var(--amber);
-    color: #FFFFFF;
+    background-color: var(--amalfi);
+    color: #FFFDF6;
     font-size: 0.72rem;
-    letter-spacing: 0.1em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    margin-bottom: 12px;
   }
 
-  .schedule-title {
-    font-size: clamp(1.85rem, 5vw, 2.75rem);
-    margin-bottom: 10px;
+  .ws-pill--citrus {
+    background-color: var(--citrus);
+    color: var(--amalfi-deep);
+  }
+
+  .ws-section-head {
+    max-width: 68ch;
+    margin-bottom: clamp(28px, 4.5vw, 44px);
+  }
+
+  .poster-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 900px) {
+    .poster-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+  }
+
+  .ws-poster-card {
+    background-color: var(--bg-mist);
+    border: 1.5px solid var(--rule-soft);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .ws-poster-card--featured {
+    border: 2px solid var(--amalfi);
+    box-shadow: 0 22px 44px -18px rgba(46, 90, 167, 0.32);
+  }
+
+  .ws-poster-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .ws-poster-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background-color: #FFFDF6;
+  }
+
+  .ws-poster-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.45s var(--ease-organic);
+  }
+
+  .ws-poster-card:hover .ws-poster-btn img {
+    transform: scale(1.02);
+  }
+
+  .ws-zoom-pill {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: rgba(23, 51, 105, 0.9);
+    color: var(--gelato);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .ws-poster-info {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ws-poster-badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: var(--citrus);
+    color: var(--amalfi-deep);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ws-poster-info h3 {
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 600;
+    color: var(--amalfi-deep);
+    line-height: 1.3;
+  }
+
+  .ws-poster-meta {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    padding: 12px 14px;
+    border-radius: 14px;
+    background-color: #FFFDF6;
+    border: 1px solid var(--rule);
+  }
+
+  .ws-poster-meta strong {
+    color: var(--amalfi-deep);
+  }
+
+  .ws-price-text {
+    color: var(--amalfi);
+    font-weight: 700;
+  }
+
+  .ws-poster-cta {
+    margin-top: 6px;
+    width: 100%;
+  }
+
+  .schedule-card {
+    margin-top: 32px;
+    background-color: var(--amalfi-deep);
+    border-radius: 24px;
+    padding: clamp(20px, 3.5vw, 30px);
+    border-bottom: 4px solid var(--citrus);
   }
 
   .schedule-meta {
@@ -156,44 +378,45 @@ const { upcoming, audience, learnings, gallery } = pages.workshop;
   @media (min-width: 780px) {
     .schedule-meta {
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
   }
 
   .meta-box {
-    background-color: var(--bg-milk);
+    background-color: rgba(255, 253, 246, 0.1);
     border-radius: 16px;
-    padding: 18px 20px;
-    border: 1px solid var(--rule);
+    padding: 16px 18px;
+    border: 1px solid rgba(134, 197, 255, 0.25);
   }
 
   .meta-box span {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
+    font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--rose-clay);
+    color: var(--citrus);
     margin-bottom: 6px;
   }
 
   .meta-box strong {
-    font-weight: 400;
-    font-size: 0.94rem;
-    color: var(--ink);
-    line-height: 1.5;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #FFFDF6;
+    line-height: 1.55;
   }
 
   .ws-info-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 40px;
     align-items: start;
   }
 
   @media (min-width: 880px) {
     .ws-info-grid {
       grid-template-columns: 0.95fr 1.05fr;
-      gap: 56px;
+      gap: 54px;
     }
   }
 
@@ -207,25 +430,24 @@ const { upcoming, audience, learnings, gallery } = pages.workshop;
 
   .audience-list li {
     display: flex;
-    align-items: flex-start;
     gap: 12px;
     font-size: 0.94rem;
-    color: var(--ink-secondary);
-    line-height: 1.7;
+    color: var(--amalfi-deep);
+    line-height: 1.72;
   }
 
   .bullet-dot {
-    color: var(--amber);
-    font-size: 0.75rem;
-    margin-top: 6px;
+    color: var(--amalfi);
+    font-weight: 700;
     flex-shrink: 0;
   }
 
   .ws-side-photo {
-    margin-top: 28px;
-    border-radius: 22px;
+    margin-top: 24px;
+    border-radius: 999px 999px 22px 22px;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3.8;
+    border: 3px solid #FFFDF6;
     box-shadow: var(--shadow-soft);
   }
 
@@ -246,34 +468,37 @@ const { upcoming, audience, learnings, gallery } = pages.workshop;
     display: flex;
     gap: 16px;
     align-items: flex-start;
-    background-color: var(--bg-milk);
     padding: 18px 20px;
     border-radius: 18px;
-    border: 1px solid var(--rule);
+    background-color: #FFFDF6;
+    border: 1.5px solid var(--rule-soft);
   }
 
   .step-num {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.65rem;
-    line-height: 1;
-    color: var(--amber);
-    min-width: 30px;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--amalfi);
+    color: var(--gelato);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
   }
 
   .step-card h3 {
     font-family: var(--font-serif);
-    font-size: 1.28rem;
-    font-weight: 500;
-    color: var(--ink);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--amalfi-deep);
     margin-bottom: 4px;
   }
 
   .ws-gal-head {
-    text-align: center;
-    max-width: 580px;
-    margin-inline: auto;
-    margin-bottom: clamp(28px, 5vw, 44px);
+    max-width: 60ch;
+    margin-bottom: clamp(26px, 4vw, 40px);
   }
 
   .ws-gal-head .body-copy {
@@ -289,7 +514,7 @@ const { upcoming, audience, learnings, gallery } = pages.workshop;
   @media (min-width: 780px) {
     .ws-gallery-grid {
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 20px;
     }
   }
 
@@ -300,39 +525,127 @@ const { upcoming, audience, learnings, gallery } = pages.workshop;
   }
 
   .ws-gal-img {
-    border-radius: 16px;
+    width: 100%;
+    border-radius: 18px;
     overflow: hidden;
-    aspect-ratio: 4 / 4.2;
-    background-color: var(--bg-petal);
+    aspect-ratio: 4 / 3.6;
+    border: 1.5px solid var(--rule);
   }
 
   .ws-gal-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s var(--ease-organic);
+    transition: transform 0.5s var(--ease-organic);
   }
 
   .ws-gal-tile:hover .ws-gal-img img {
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
 
   .ws-gal-tile figcaption {
     font-size: 0.82rem;
     color: var(--ink-secondary);
     line-height: 1.5;
-    padding-inline: 4px;
   }
 
-  .ws-b2b-nudge {
-    margin-top: clamp(44px, 7vw, 68px);
-    padding: clamp(24px, 4vw, 38px);
-    border-radius: 22px;
-    background-color: var(--bg-blush);
-    text-align: center;
+  .b2b-banner-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  @media (min-width: 880px) {
+    .b2b-banner-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+    }
+  }
+
+  .b2b-banner-actions {
+    margin-top: 24px;
+  }
+
+  .b2b-banner-photo {
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 3px solid var(--citrus);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+  }
+
+  .b2b-banner-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Zoom Lightbox */
+  .zoom-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .zoom-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .zoom-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(16, 37, 77, 0.86);
+    backdrop-filter: blur(6px);
+  }
+
+  .zoom-dialog {
+    position: relative;
+    z-index: 2;
+    max-width: min(94vw, 880px);
+    max-height: 92dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
+  }
+
+  .zoom-dialog img {
+    max-width: 100%;
+    max-height: 80dvh;
+    width: auto;
+    height: auto;
+    border-radius: 16px;
+    background-color: #FFFDF6;
+  }
+
+  .zoom-caption {
+    color: var(--gelato);
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  .zoom-close {
+    position: absolute;
+    top: -12px;
+    right: -8px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--citrus);
+    color: var(--amalfi-deep);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
   }
 </style>

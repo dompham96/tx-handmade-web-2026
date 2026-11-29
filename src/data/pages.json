@@ -20,7 +20,7 @@
       { "src": "/images/product-coral-stones.webp", "title": "Đá san hô đỏ & Ngọc lam", "category": "stones", "season": "Earth & Stone" },
       { "src": "/images/products/tx-product-4.webp", "title": "Phối hạt Đá tự nhiên Độc bản", "category": "stones", "season": "Earth & Stone" },
       { "src": "/images/hero-duo.webp", "title": "Bông tai đá tự nhiên đa sắc", "category": "stones", "season": "Earth & Stone" },
-      { "src": "/images/products/tx-product-5.webp", "title": "Trang sức Đá màu Thủ công", "category": "stones", "season": "Soft Pastel" },
+      { "src": "/images/products/tx-product-5.webp", "title": "Trang sức Đá màu Thủ công", "category": "stones", "season": "Amalfi Edit" },
       { "src": "/images/drive/course-dn-4.webp", "title": "Dây chuyền đá đỏ dáng dài", "category": "stones", "season": "Earth & Stone" },
       { "src": "/images/products/tx-product-6.webp", "title": "Bộ sưu tập Theo mùa TX’s", "category": "coastal", "season": "Seasonal Edit" },
       { "src": "/images/drive/course-nc-1.webp", "title": "Vòng tay charm sò & đá xanh biển", "category": "coastal", "season": "Summer Breeze" },
@@ -30,16 +30,33 @@
       { "src": "/images/product-sketch.webp", "title": "Bản phác thảo vòng cổ vỏ ốc", "category": "atelier", "season": "TX's Atelier" },
       { "src": "/images/drive/course-dn-3.webp", "title": "Từ nét vẽ chì đến vòng tay ngọc trai", "category": "atelier", "season": "TX's Atelier" }
     ],
+    "book": {
+      "id": "sach-handmade",
+      "tag": "i. Sách kiến thức về handmade",
+      "title": "Tư Liệu Tổng Hợp — Thiết Kế Trang Sức Handmade",
+      "subtitle": "Cuốn cẩm nang biên soạn độc quyền từ hơn 10 năm làm nghề của TX’s Handmade, hệ thống hóa bài bản từ vật liệu, dụng cụ đến kỹ thuật lắp ráp nền tảng.",
+      "highlights": [
+        "Tổng hợp chi tiết hơn 100 nhóm vật liệu (đá tự nhiên, ngọc trai, vỏ sò, xà cừ, pha lê, kim loại...)",
+        "Phân loại rõ các nhóm kềm, dây, thông số kích thước tiêu chuẩn để sản phẩm bền đẹp",
+        "Trình bày trực quan kèm hình ảnh minh họa thật từ bàn chế tác nhà TX — dễ tự thực hành tại nhà",
+        "Bản in màu gáy lò xo tiện mở phẳng trên bàn làm việc (tặng kèm trong Khóa Dạy Nghề hoặc đặt riêng)"
+      ],
+      "images": [
+        "/images/posters/book-handmade.webp",
+        "/images/courses/dn-kit-04.webp",
+        "/images/handbook-cover.webp"
+      ]
+    },
     "kits": [
       {
         "id": "kit-lam-khoa",
-        "tag": "Our Products · DIY Kit",
+        "tag": "ii. Bộ kit làm khóa",
         "title": "Bộ Kit Làm Khóa Trang Sức",
-        "subtitle": "Gọn gàng đủ mọi phụ kiện khóa cài, khoen, bi chặn & hướng dẫn thao tác chuẩn kỹ thuật tại nhà.",
+        "subtitle": "Gọn gàng đủ mọi phụ kiện khóa cài, khoen nối, bi chặn, đầu chụp sò & hướng dẫn thao tác chuẩn kỹ thuật tại nhà.",
         "highlights": [
-          "Đầy đủ các nhóm đầu khóa, khoen nối và phụ kiện kim loại bền màu",
-          "Phù hợp cho người mới tập hoàn thiện vòng tay & dây chuyền tại nhà",
-          "Đóng hộp phân ngăn ngăn nắp, dễ bảo quản và mang theo"
+          "Đầy đủ 2 tông màu vàng & bạc gồm khóa càng cua, đầu chụp sò, bi chặn, khoen tròn và xích nối",
+          "Phù hợp cho người mới tập hoàn thiện hoặc tự sửa chữa vòng tay & dây chuyền tại nhà",
+          "Đóng hộp 10 ngăn phân loại gọn gàng, chắc chắn, dễ bảo quản và mang theo"
         ],
         "images": [
           "/images/products/kit-khoa-1.webp",
@@ -50,13 +67,13 @@
       },
       {
         "id": "kit-tong-hop",
-        "tag": "Our Products · Full DIY Box",
+        "tag": "iii. Bộ kit tổng hợp",
         "title": "Bộ Kit Chế Tác Tổng Hợp",
         "subtitle": "Trọn bộ hạt đá tự nhiên, ngọc trai, charm vỏ sò cùng phụ kiện cơ bản để bạn tự do sáng tạo nhiều kiểu trang sức ngay tại nhà.",
         "highlights": [
-          "Tuyển chọn đa dạng bảng màu đá, ngọc trai & charm biển hài hòa",
-          "Thích hợp làm quà tặng sáng tạo hoặc thực hành sau khi đi Workshop",
-          "Nhắn TX để được tư vấn phiên bản màu sắc phù hợp với gu của bạn"
+          "Tuyển chọn đa dạng bảng màu đá tự nhiên, ngọc trai & charm biển hài hòa sẵn theo concept",
+          "Thích hợp làm quà tặng thủ công ý nghĩa hoặc thực hành thêm sau khi tham gia Workshop",
+          "Nhắn TX để được tư vấn bảng màu & phiên bản phù hợp với gu thẩm mỹ của riêng bạn"
         ],
         "images": [
           "/images/products/kit-tonghop-1.webp",
@@ -70,25 +87,54 @@
   "workshop": {
     "upcoming": {
       "status": "Đang mở đăng ký",
-      "title": "Workshop Cuối Tuần — Tự Tay Chế Tác Bộ Trang Sức 3 Món",
-      "schedule": "Thứ 7 & Chủ nhật hằng tuần (nhắn TX chọn khung giờ)",
-      "location": "Studio TX’s Handmade, TP. Hồ Chí Minh",
-      "takeHome": "01 bộ trang sức hoàn chỉnh (Dây chuyền · Vòng tay · Bông tai)",
-      "note": "Bao gồm toàn bộ hơn 40 loại vật liệu, dụng cụ kềm và hướng dẫn tận tay."
+      "title": "Workshop Định Kỳ — Tự Tay Chế Tác Trang Sức Thủ Công",
+      "schedule": "Thứ 7 & Chủ nhật hằng tuần · Các phiên theo chủ đề mùa (xem Poster bên dưới)",
+      "location": "Vun Cà Phê (582 Trường Sa, Phú Nhuận) & Gieo Hạt Studio (241A/1 Huỳnh Văn Bánh)",
+      "takeHome": "Tùy chọn Vòng tay (390k) · Dây chuyền (490k) · Combo Vòng tay + Dây chuyền (650k) · Bag Charm (280k)",
+      "note": "Bao gồm toàn bộ hơn 100 loại vật liệu, dụng cụ kềm chuyên dụng và hướng dẫn tận tay từng bước."
     },
+    "posters": [
+      {
+        "src": "/images/posters/poster-workshop-main.webp",
+        "badge": "Chủ đề nổi bật",
+        "title": "Handmade Jewelry Workshop — 3 Option linh hoạt",
+        "date": "12/12/2026 · 9:00 – 11:00 AM",
+        "location": "Vun Cà Phê · 582 Trường Sa, Phú Nhuận",
+        "price": "Option 1 Vòng tay: 390k · Option 2 Dây chuyền: 490k · Option 3 Combo: 650k",
+        "note": "Tìm hiểu hơn 100 loại vật liệu, sử dụng thành thạo dụng cụ cơ bản và tự tay hoàn thiện sản phẩm mang về."
+      },
+      {
+        "src": "/images/posters/poster-workshop-2.webp",
+        "badge": "Summer Special",
+        "title": "Bag Charm Workshop",
+        "date": "26/07/2026 · Thời lượng 2 giờ",
+        "location": "Gieo Hạt Studio · 241A/1 Huỳnh Văn Bánh",
+        "price": "280.000 VNĐ / khách",
+        "note": "Tự phối đá tự nhiên, dây da lộn và charm biển để sáng tạo móc khóa treo túi xách cực cá tính."
+      },
+      {
+        "src": "/images/posters/poster-workshop-3.webp",
+        "badge": "Workshop cuối tuần",
+        "title": "TX’s Handmade Jewelry Workshop",
+        "date": "Cuối tuần · 8:30 – 11:30 AM",
+        "location": "Gieo Hạt · 241A/1 Huỳnh Văn Bánh, Phú Nhuận",
+        "price": "Nhắn TX nhận lịch mở lớp mới nhất",
+        "note": "Không gian sáng tạo ấm cúng cùng hơn 40–100 loại hạt đá, ngọc trai, vỏ sò và charm."
+      }
+    ],
     "audience": [
-      "Bạn muốn tìm một buổi cuối tuần chậm rãi, chạm vào nghệ thuật thủ công mới mẻ.",
-      "Bạn muốn tự tay làm một món quà thật ý nghĩa cho bản thân hoặc người thương.",
-      "Bạn đang ấp ủ ý định kinh doanh trang sức handmade nhưng chưa biết bắt đầu từ đâu."
+      "Bạn muốn tìm một buổi cuối tuần chậm rãi, chạm vào một bộ môn nghệ thuật thủ công mới mẻ.",
+      "Bạn muốn tự tay làm một món quà thật ý nghĩa dành tặng bản thân hoặc người “thương”.",
+      "Bạn đang muốn kinh doanh mặt hàng trang sức handmade nhưng chưa biết bắt đầu từ đâu."
     ],
     "learnings": [
-      { "step": "01", "title": "Khám phá hơn 40 loại vật liệu", "desc": "Phân biệt đá tự nhiên, ngọc trai, vỏ sò, charm sứ, pha lê và các loại khoen khóa kim loại." },
-      { "step": "02", "title": "Thực hành dùng kềm & tạo khóa", "desc": "Nắm vững kỹ thuật dùng kềm tạo đầu khóa chắc chắn, xoắn kẽm và tạo khoen gắn charm." },
-      { "step": "03", "title": "Mẹo chọn mua vật liệu chất lượng", "desc": "Chia sẻ kinh nghiệm chọn nguyên liệu bền đẹp khi mua online hoặc đi chợ phụ kiện." },
-      { "step": "04", "title": "Mang về trọn bộ 3 món", "desc": "Tự thiết kế và hoàn thiện 01 bộ trang sức đồng điệu gồm Dây chuyền, Vòng tay và Bông tai." }
+      { "step": "01", "title": "Tìm hiểu hơn 40 – 100 loại vật liệu", "desc": "Phân biệt đặc tính đá tự nhiên, ngọc trai, vỏ sò, charm sứ, pha lê và các loại khoen khóa kim loại." },
+      { "step": "02", "title": "Kỹ thuật dùng kềm tạo khóa & xoắn kẽm", "desc": "Hướng dẫn tận tay từng thao tác cầm kềm, đóng đầu khóa chắc chắn, tạo khoen gắn charm gọn đẹp." },
+      { "step": "03", "title": "Mẹo chọn vật liệu chất lượng", "desc": "Chia sẻ kinh nghiệm nhận biết và chọn mua vật liệu bền đẹp khi đặt online hoặc mua trực tiếp tại chợ phụ kiện." },
+      { "step": "04", "title": "Tự tay hoàn thiện sản phẩm mang về", "desc": "Hoàn thiện trọn bộ trang sức đồng điệu (Dây chuyền · Vòng tay · Bông tai) hoặc Bag Charm mang đậm dấu ấn cá nhân." }
     ],
     "gallery": [
-      { "src": "/images/workshop-flatlay.webp", "caption": "Bàn chế tác sẵn sàng đầy đủ bảng gỗ, kềm và hơn 40 loại hạt" },
+      { "src": "/images/workshop-flatlay.webp", "caption": "Bàn chế tác sẵn sàng đầy đủ bảng gỗ, kềm và hơn 100 loại hạt" },
       { "src": "/images/drive/ws-hd-3.webp", "caption": "Không gian workshop thân tình như những người bạn" },
       { "src": "/images/drive/ws-hd-1.webp", "caption": "Khay đá tự nhiên, ngọc trai và charm đa sắc" },
       { "src": "/images/drive/ws-hd-2.webp", "caption": "Thành phẩm dây chuyền ngọc trai & bông tai vỏ sò của học viên" },
@@ -99,112 +145,520 @@
       { "src": "/images/workshop-student-3.webp", "caption": "Dấu ấn thủ công mang đậm cá tính từng học viên" }
     ]
   },
+  "coursesOverviewPoster": "/images/posters/poster-khoahoc-overview.webp",
   "courses": [
     {
       "id": "co-ban",
-      "name": "Khóa Cơ Bản",
+      "shortLabel": "a. Khóa cơ bản",
+      "name": "Khóa học cơ bản",
       "subtitle": "Nền tảng thiết kế trang sức Handmade",
       "duration": "1 buổi · Hình thức 1-1",
       "price": "1.100.000 VNĐ",
-      "audience": "Người mới bắt đầu, yêu thích handmade, chưa có hoặc có rất ít kiến thức về trang sức.",
+      "poster": "/images/posters/poster-co-ban.webp",
+      "audience": "Người mới bắt đầu, người yêu thích handmade, chưa có hoặc có rất ít kiến thức về trang sức.",
       "highlights": [
-        "Đã bao gồm tài liệu & toàn bộ chi phí vật liệu trong suốt buổi học",
-        "Mang về trọn bộ sản phẩm thực hiện: Dây chuyền · Vòng tay · Bông tai",
-        "Kèm 1-1 trực tiếp theo đúng nhịp độ và phong cách cá nhân"
+        "Học phí đã bao gồm toàn bộ tài liệu & chi phí vật liệu trong suốt thời gian học (không phụ thu)",
+        "Học viên được mang toàn bộ sản phẩm thực hiện trong khóa học về nhà",
+        "Hoàn thiện trọn bộ 1 set trang sức theo cùng phong cách: Dây chuyền · Vòng tay · Bông tai",
+        "Hình thức kèm 1-1 trực tiếp, điều chỉnh nhịp độ chậm rãi theo tay của học viên"
       ],
-      "modules": [
-        { "code": "a", "title": "Tìm hiểu hơn 100 loại vật liệu tự nhiên & thủ công", "desc": "Đặc tính, ưu – nhược điểm của đá tự nhiên, ngọc trai, charm sứ, pha lê, hạt châu, thủy tinh..." },
-        { "code": "b", "title": "Vật liệu kim loại & dụng cụ kềm thông dụng", "desc": "Cách dùng các loại kềm chuẩn kỹ thuật; tính chất khoen, khóa, dây xích, bi chặn, đinh dẹt, đinh tròn." },
-        { "code": "c", "title": "Nguyên lý thiết kế & bảng thiết kế trang sức", "desc": "Cách sử dụng bảng gỗ thiết kế, căn tỷ lệ và phối hợp chất liệu hài hòa." },
-        { "code": "d", "title": "Kỹ thuật làm đầu khóa chắc chắn", "desc": "Hoàn thiện đầu khóa bắt đầu và kết thúc cho dây chuyền và vòng tay đúng kỹ thuật." },
-        { "code": "e", "title": "Kỹ thuật tạo khoen & gắn charm", "desc": "Tạo khoen tròn đều đẹp ứng dụng làm bông tai và gắn charm trang trí." },
-        { "code": "f", "title": "Hoàn thiện trọn bộ sản phẩm", "desc": "Thực hành làm hoàn chỉnh 01 bộ sản phẩm theo cùng phong cách (Dây chuyền · Vòng tay · Bông tai)." }
+      "techniques": [
+        {
+          "num": "01",
+          "title": "Tìm hiểu về vật liệu đá, ngọc trai, gốm, pha lê...",
+          "note": "Giới thiệu đặc tính, ưu – nhược điểm và cách ứng dụng hơn 100 loại vật liệu: đá tự nhiên, ngọc trai, charm sứ, hạt pha lê, hạt châu, hạt thủy tinh...",
+          "thumb": "/images/courses/cb-tech-01.webp"
+        },
+        {
+          "num": "02",
+          "title": "Tìm hiểu về vật liệu kim loại & dụng cụ kềm",
+          "note": "Tìm hiểu và sử dụng thành thạo các loại kềm thông dụng trong trang sức handmade; nắm rõ tính chất khoen, khóa, dây xích, bi chặn, đinh dẹt, đinh tròn...",
+          "thumb": "/images/courses/cb-tech-02.webp"
+        },
+        {
+          "num": "03",
+          "title": "Cách thiết kế sản phẩm trên bảng thiết kế",
+          "note": "Cách sử dụng bảng gỗ thiết kế trang sức handmade, căn chỉnh thông số kỹ thuật chuẩn và nguyên lý kết hợp vật liệu để sản phẩm cân đối, hài hòa.",
+          "thumb": "/images/courses/cb-tech-03.webp"
+        },
+        {
+          "num": "04",
+          "title": "Kỹ thuật làm đầu khóa",
+          "note": "Hướng dẫn chi tiết cách làm đầu khóa bắt đầu và đầu khóa kết thúc chắc chắn, tinh gọn cho sản phẩm dây chuyền và vòng tay.",
+          "thumb": "/images/courses/cb-tech-04.webp"
+        },
+        {
+          "num": "05",
+          "title": "Kỹ thuật tạo khoen",
+          "note": "Kỹ thuật uốn khoen tròn đều đẹp để tạo lỗ gắn charm, ứng dụng làm bông tai và liên kết mặt dây chuyền, vòng tay bền đẹp.",
+          "thumb": "/images/courses/cb-tech-05.webp"
+        },
+        {
+          "num": "06",
+          "title": "Hoàn thiện trọn bộ sản phẩm",
+          "note": "Thực hành áp dụng toàn bộ thông số & kỹ thuật đã học để hoàn thiện 01 bộ trang sức đồng điệu gồm Dây chuyền, Vòng tay và Bông tai.",
+          "thumb": "/images/courses/cb-tech-06.webp"
+        }
       ],
-      "outcome": "Học viên nắm vững nền tảng vật liệu & kỹ thuật lắp ráp để tự tin tự làm các mẫu trang sức cơ bản bền đẹp.",
-      "gallery": [
-        "/images/studio-table.webp",
-        "/images/drive/ws-hd-2.webp",
-        "/images/workshop-student-3.webp"
+      "kitSection": {
+        "title": "Vật liệu, Tài liệu & Quyền lợi trong Khóa Cơ Bản",
+        "subtitle": "Bạn chỉ cần đến với tâm thế thoải mái — toàn bộ dụng cụ kềm, khay hơn 100 loại vật liệu và tài liệu ghi chép đã được TX chuẩn bị sẵn trên bàn học.",
+        "benefits": [
+          "Trọn gói toàn bộ vật liệu đá tự nhiên, ngọc trai, charm & phụ kiện kim loại để thực hành tại lớp",
+          "Kèm tài liệu nền tảng phân loại vật liệu & thông số kích thước trang sức",
+          "Được mang trọn bộ 03 sản phẩm hoàn thiện (Dây chuyền · Vòng tay · Bông tai) về nhà",
+          "Có thể đăng ký mua thêm Bộ Kit Làm Khóa hoặc Bộ Kit Tổng Hợp của TX để tự làm tiếp tại nhà"
+        ],
+        "items": [
+          {
+            "thumb": "/images/courses/cb-tech-01.webp",
+            "title": "Khay 100+ vật liệu thực hành",
+            "note": "Đá tự nhiên, ngọc trai nước ngọt, vỏ sò, hạt pha lê & gốm sứ sẵn sàng trên bàn."
+          },
+          {
+            "thumb": "/images/courses/dn-kit-01.webp",
+            "title": "Bộ phụ kiện khóa & khoen chuẩn",
+            "note": "Khóa càng cua, đầu chụp sò, bi chặn, khoen tròn & dây xích đủ 2 tông vàng – bạc."
+          },
+          {
+            "thumb": "/images/courses/dn-kit-04.webp",
+            "title": "Tài liệu kiến thức nền tảng",
+            "note": "Hệ thống thông số kỹ thuật dây chuyền, vòng tay & cách chọn nhóm vật liệu."
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "label": "Kết quả đạt được",
+          "desc": "Học viên có thể tự làm các mẫu trang sức handmade cơ bản, nắm vững vật liệu và kỹ thuật nền tảng. Hoàn thiện trọn bộ trang sức: Dây chuyền – Vòng tay – Bông tai."
+        }
+      ],
+      "studentGallery": [
+        "/images/courses/cb-stu-01.webp",
+        "/images/courses/cb-stu-02.webp",
+        "/images/courses/cb-stu-03.webp",
+        "/images/courses/cb-stu-04.webp"
       ]
     },
     {
       "id": "nang-cao",
-      "name": "Khóa Nâng Cao",
+      "shortLabel": "b. Khóa nâng cao",
+      "name": "Khóa học nâng cao",
       "subtitle": "Kỹ thuật chế tác & xử lý chất liệu chuyên sâu",
       "duration": "2 buổi · Hình thức 1-1 (4 giờ / buổi)",
       "price": "1.900.000 VNĐ",
-      "audience": "Học viên muốn làm chủ các kỹ thuật chế tác phức tạp, xử lý vật liệu tự nhiên và tạo sản phẩm tinh xảo mang dấu ấn riêng.",
+      "poster": "/images/posters/poster-nang-cao.webp",
+      "audience": "Học viên muốn làm chủ trọn vẹn 10 kỹ thuật từ nền tảng đến chuyên sâu (tạo đầu xoắn phức tạp, đục/khoan lỗ thủ công, dát/mạ vàng, phủ bóng, dây sáp) để nâng tầm độ tinh xảo sản phẩm.",
       "highlights": [
-        "Bao gồm toàn bộ kiến thức Khóa Cơ Bản + kỹ thuật nâng cao chuyên sâu",
-        "Đã bao gồm tài liệu & chi phí vật liệu trong suốt 2 buổi học",
-        "Mang về trọn bộ sản phẩm & các sample xử lý chất liệu thực hiện trong khóa"
+        "Bao gồm toàn bộ 6 kỹ thuật của Khóa Cơ Bản + 4 nhóm kỹ thuật & chất liệu nâng cao chuyên sâu",
+        "Học phí đã bao gồm toàn bộ tài liệu & chi phí làm sản phẩm trong suốt 2 buổi học (8 giờ thực hành 1-1)",
+        "Hoàn thiện bộ sản phẩm 3 món (Dây chuyền · Vòng tay · Bông tai) + các mẫu sample xử lý vỏ sò/chất liệu khó",
+        "Phát triển tư duy kỹ thuật, nắm rõ ưu nhược điểm từng nhóm chất liệu cao cấp cho thương hiệu riêng"
       ],
-      "modules": [
-        { "code": "a", "title": "Trọn bộ nền tảng Khóa Cơ Bản", "desc": "Vật liệu cơ bản, bảng thiết kế, khóa con sò, cable chain và hoàn thiện 1 bộ 3 món chuẩn lý thuyết." },
-        { "code": "b", "title": "Vật liệu cao cấp & dụng cụ bổ trợ", "desc": "Phân biệt hợp kim, thép không gỉ, xi mạ; sử dụng kẹp cố định và dụng cụ chuyên dụng." },
-        { "code": "c", "title": "Tạo đầu xoắn phức tạp & khóa chữ T", "desc": "Uốn dây kim loại tạo mối nối chắc chắn, tính thẩm mỹ cao và ứng dụng phối nhiều kỹ thuật." },
-        { "code": "d", "title": "Kỹ thuật khoan lỗ / đục lỗ thủ công", "desc": "Chọn mũi khoan và điều chỉnh tốc độ máy để khoan vỏ sò, ốc sắc nét không nứt vỡ." },
-        { "code": "e", "title": "Dát vàng / mạ vàng, phủ bóng & làm quen Resin", "desc": "Quy trình phủ bóng bảo vệ bề mặt vật liệu tự nhiên và tạo hiệu ứng ánh kim bền đẹp." },
-        { "code": "f", "title": "Trang sức dây sáp cơ bản", "desc": "Các kiểu thắt nút nền tảng kết hợp dây sáp cùng đá tự nhiên tạo chất mộc mạc." }
+      "techniques": [
+        {
+          "num": "01",
+          "title": "Tìm hiểu về vật liệu đá, ngọc trai, gốm, pha lê...",
+          "note": "Giới thiệu đặc tính các loại đá tự nhiên, ngọc trai, charm sứ, hạt pha lê, hạt châu, hạt thủy tinh và cách phối chất liệu hài hòa.",
+          "thumb": "/images/courses/nc-tech-01.webp"
+        },
+        {
+          "num": "02",
+          "title": "Tìm hiểu về vật liệu kim loại & dụng cụ",
+          "note": "Thành thạo các loại kềm thông dụng và tính chất khoen, khóa, dây xích, bi chặn, đinh dẹt, đinh tròn.",
+          "thumb": "/images/courses/nc-tech-02.webp"
+        },
+        {
+          "num": "03",
+          "title": "Cách thiết kế sản phẩm",
+          "note": "Sử dụng bảng thiết kế trang sức handmade và ứng dụng nguyên lý kết hợp vật liệu để lên bố cục chuẩn thẩm mỹ.",
+          "thumb": "/images/courses/nc-tech-03.webp"
+        },
+        {
+          "num": "04",
+          "title": "Kỹ thuật làm đầu khóa",
+          "note": "Thực hành đầu khóa con sò, khóa chữ T và đầu khóa bắt đầu – kết thúc chắc chắn ứng dụng trên nhiều loại dây và cable chain.",
+          "thumb": "/images/courses/nc-tech-04.webp"
+        },
+        {
+          "num": "05",
+          "title": "Kỹ thuật tạo khoen",
+          "note": "Tạo khoen gắn charm chuẩn tròn, ứng dụng chế tác bông tai, mặt dây chuyền và chi tiết treo mảnh.",
+          "thumb": "/images/courses/nc-tech-05.webp"
+        },
+        {
+          "num": "06",
+          "title": "Hoàn thiện bộ sản phẩm đồng điệu",
+          "note": "Hoàn thiện trọn bộ 3 món theo cùng phong cách (Dây chuyền · Vòng tay · Bông tai) đạt chuẩn độ chắc và cân đối.",
+          "thumb": "/images/courses/nc-tech-06.webp"
+        },
+        {
+          "num": "07",
+          "title": "Tìm hiểu về vật liệu nâng cao",
+          "note": "Các loại phụ kiện kim loại cao cấp ít phổ biến trong handmade đại trà (charm vỏ sò, sao biển mạ vàng bền màu); phân biệt hợp kim, thép không gỉ, xi mạ...",
+          "thumb": "/images/courses/nc-tech-07.webp"
+        },
+        {
+          "num": "08",
+          "title": "Các loại dụng cụ bổ trợ khi chế tác",
+          "note": "Làm quen bộ dụng cụ chuyên dụng như kẹp cố định, máy khoan/đục lỗ cầm tay, dụng cụ hỗ trợ xử lý bề mặt & bảng thiết kế hạt.",
+          "thumb": "/images/courses/nc-tech-08.webp"
+        },
+        {
+          "num": "09",
+          "title": "Kỹ thuật tạo đầu xoắn phức tạp & xử lý bề mặt",
+          "note": "Uốn dây kim loại tạo đầu xoắn mối nối chắc chắn và nghệ thuật; kết hợp thực hành đục lỗ thủ công, dát/mạ vàng, phủ bóng và làm quen với Resin.",
+          "thumb": "/images/courses/nc-tech-09.webp"
+        },
+        {
+          "num": "10",
+          "title": "Kỹ thuật làm trang sức với dây sáp cơ bản",
+          "note": "Hướng dẫn các nút thắt cơ bản, kết hợp dây sáp với đá tự nhiên, vỏ sò và phụ kiện khác để tạo nên sản phẩm mộc mạc, phóng khoáng.",
+          "thumb": "/images/courses/nc-tech-10.webp"
+        }
       ],
-      "outcome": "Chủ động xử lý nhiều chất liệu khó (vỏ sò, đá thô, dây kim loại), tạo sản phẩm tinh xảo và có chiều sâu kỹ thuật cho thương hiệu riêng.",
-      "gallery": [
-        "/images/drive/course-nc-1.webp",
-        "/images/drive/course-nc-2.webp",
-        "/images/drive/course-nc-3.webp",
-        "/images/drive/course-nc-4.webp"
+      "kitSection": {
+        "title": "Vật liệu nâng cao, Dụng cụ & Thành phẩm trong Khóa Nâng Cao",
+        "subtitle": "Bao gồm đầy đủ vật liệu cao cấp, vỏ sò/ốc xử lý thực tế, dụng cụ khoan – dát vàng – phủ bóng và tài liệu chuyên sâu suốt 2 buổi học.",
+        "benefits": [
+          "Toàn bộ vật liệu cơ bản & cao cấp (vỏ sò tự nhiên, charm mạ vàng, dây sáp, đá tự nhiên) không phụ thu",
+          "Thực hành trực tiếp trên bộ dụng cụ chuyên dụng của xưởng (máy khoan cầm tay, kẹp cố định, sơn phủ, Resin)",
+          "Mang về trọn bộ sản phẩm 3 món + toàn bộ các sample vỏ sò/chất liệu khó đã tự tay xử lý",
+          "Tài liệu hướng dẫn phân biệt nhóm vật liệu nâng cao để tự tin lựa chọn cho thương hiệu riêng"
+        ],
+        "items": [
+          {
+            "thumb": "/images/courses/nc-tech-07.webp",
+            "title": "Vật liệu & Charm mạ cao cấp",
+            "note": "Phân biệt và thực hành trực tiếp trên thép không gỉ, đồng xi mạ và charm biển bền màu."
+          },
+          {
+            "thumb": "/images/courses/nc-tech-08.webp",
+            "title": "Bộ dụng cụ bổ trợ chuyên sâu",
+            "note": "Thực hành với kẹp cố định, mũi khoan thủ công & phụ kiện xử lý vật liệu tự nhiên."
+          },
+          {
+            "thumb": "/images/product-conch-gold.webp",
+            "title": "Mẫu Sample xử lý bề mặt",
+            "note": "Trải nghiệm khoan lỗ vỏ sò không nứt, phủ bóng bảo vệ và tạo hiệu ứng mạ vàng óng ánh."
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "label": "Basic Technique",
+          "desc": "Vững kỹ thuật làm đầu khóa con sò và ứng dụng chế tác tinh gọn với dây cable chain."
+        },
+        {
+          "label": "Mix & Match Skill",
+          "desc": "Ứng dụng khóa chữ T, đầu xoắn phức tạp & kết hợp đa dạng nhiều kỹ thuật chế tác trên cùng một thiết kế."
+        },
+        {
+          "label": "Application",
+          "desc": "Hiểu sâu nguyên lý tạo nên một set trang sức chuẩn lý thuyết thiết kế và chủ động xử lý nhiều chất liệu phức tạp."
+        }
+      ],
+      "studentGallery": [
+        "/images/courses/nc-stu-01.webp",
+        "/images/courses/nc-stu-02.webp",
+        "/images/courses/nc-stu-03.webp",
+        "/images/courses/nc-stu-04.webp"
       ]
     },
     {
       "id": "day-nghe",
-      "name": "Khóa Dạy Nghề",
-      "subtitle": "Chuyên sâu chế tác & khởi nghiệp thương hiệu",
+      "shortLabel": "c. Khóa dạy nghề",
+      "name": "Khóa học dạy nghề",
+      "subtitle": "Chuyên sâu chế tác & khởi nghiệp thương hiệu Handmade",
       "duration": "5 buổi · Hình thức 1-1 (4 giờ / buổi)",
       "price": "10.000.000 VNĐ",
-      "audience": "Người muốn theo nghề lâu dài, mở thương hiệu trang sức handmade riêng, nhận đơn đặt hàng hoặc giảng dạy.",
+      "poster": "/images/posters/poster-day-nghe.webp",
+      "audience": "Người muốn theo nghề lâu dài, mở thương hiệu trang sức handmade riêng, nhận đơn đặt hàng gia công/thiết kế hoặc giảng dạy workshop.",
       "highlights": [
-        "Không phụ thu chi phí vật liệu xuyên suốt 5 buổi học",
-        "Mang về toàn bộ thành phẩm (~5 set gồm khoảng 15 sản phẩm hoàn chỉnh)",
-        "Tặng kèm Bộ tài liệu chuyên sâu + Bộ kềm & Bộ kit làm sản phẩm"
+        "Trọn vẹn 14 học phần từ kỹ thuật Cơ bản, Nâng cao đến Tư duy thiết kế thương hiệu & Kinh nghiệm kinh doanh 10 năm",
+        "Không phụ thu bất kỳ chi phí vật liệu nào xuyên suốt 5 buổi học (20 giờ kèm 1-1)",
+        "Được mang toàn bộ thành phẩm thực hiện trong khóa về nhà (~5 set sản phẩm gồm khoảng 15 món hoàn chỉnh)",
+        "Tặng kèm Bộ tài liệu chuyên sâu in màu + Bộ kềm chế tác & Bộ KIT làm sản phẩm mang về"
       ],
-      "modules": [
-        { "code": "a", "title": "Toàn bộ kỹ thuật Cơ Bản & Nâng Cao", "desc": "Làm chủ từ lắp ráp chuẩn, uốn xoắn phức tạp đến khoan lỗ, sơn bóng và mạ vàng đa chất liệu." },
-        { "code": "b", "title": "Bí quyết chọn vật liệu & phân biệt thật – giả", "desc": "Nhận biết chất lượng vật liệu, tối ưu chi phí mà vẫn giữ độ bền và giá trị thẩm mỹ cao." },
-        { "code": "c", "title": "Kỹ thuật trang sức dây sáp & len", "desc": "Ứng dụng linh hoạt nút thắt dây sáp và đa dạng kỹ thuật để mở rộng dòng sản phẩm." },
-        { "code": "d", "title": "Chuyển thể ý tưởng & bản phác thảo thành bộ sưu tập", "desc": "Định hình phong cách thương hiệu, chuyển bản vẽ hoặc yêu cầu khách hàng thành mẫu vật lý hoàn chỉnh." },
-        { "code": "e", "title": "Chia sẻ kinh nghiệm kinh doanh thực tế từ 10 năm làm nghề", "desc": "Nguồn nhập vật liệu online/offline uy tín theo phân khúc giá và kinh nghiệm tháo gỡ khó khăn khi vận hành." }
+      "techniques": [
+        {
+          "num": "01",
+          "title": "Tìm hiểu về vật liệu đá, ngọc trai, gốm, pha lê...",
+          "note": "Nắm trọn đặc tính, độ bền và cách phân nhóm hơn 100 loại đá tự nhiên, ngọc trai, charm sứ, pha lê, hạt châu, thủy tinh.",
+          "thumb": "/images/courses/dn-tech-01.webp"
+        },
+        {
+          "num": "02",
+          "title": "Tìm hiểu về vật liệu kim loại & dụng cụ",
+          "note": "Sử dụng thuần thục toàn bộ hệ kềm và nắm rõ tính chất các loại khoen, khóa, dây xích, bi chặn, đinh dẹt, đinh tròn.",
+          "thumb": "/images/courses/dn-tech-02.webp"
+        },
+        {
+          "num": "03",
+          "title": "Cách thiết kế sản phẩm",
+          "note": "Sử dụng bảng thiết kế chuyên nghiệp và vận dụng nguyên lý màu sắc – tỷ lệ để cân bằng sản phẩm thương mại.",
+          "thumb": "/images/courses/dn-tech-03.webp"
+        },
+        {
+          "num": "04",
+          "title": "Kỹ thuật làm đầu khóa",
+          "note": "Hoàn thiện nhiều dạng đầu khóa bắt đầu & kết thúc chắc chắn, thẩm mỹ cao cho từng dòng dây chuyền và vòng tay.",
+          "thumb": "/images/courses/dn-tech-04.webp"
+        },
+        {
+          "num": "05",
+          "title": "Kỹ thuật tạo khoen",
+          "note": "Tạo khoen tròn đều, khít mối nối, ứng dụng linh hoạt trong làm bông tai và gắn charm nhiều tầng.",
+          "thumb": "/images/courses/dn-tech-05.webp"
+        },
+        {
+          "num": "06",
+          "title": "Hoàn thiện bộ sản phẩm chuẩn set",
+          "note": "Thực hành chế tác hoàn chỉnh các set đồng bộ (Dây chuyền · Vòng tay · Bông tai) chuẩn chỉnh như sản phẩm bán ra thị trường.",
+          "thumb": "/images/courses/dn-tech-06.webp"
+        },
+        {
+          "num": "07",
+          "title": "Tìm hiểu về vật liệu nâng cao",
+          "note": "Phân biệt rành mạch hợp kim, thép không gỉ, đồng xi mạ cao cấp, charm vỏ sò/sao biển mạ vàng và nhóm vật liệu hiếm.",
+          "thumb": "/images/courses/dn-tech-07.webp"
+        },
+        {
+          "num": "08",
+          "title": "Các loại dụng cụ bổ trợ khi chế tác",
+          "note": "Thành thạo bộ công cụ bổ trợ giúp tăng tốc độ làm hàng và nâng độ đồng đều khi sản xuất số lượng lớn.",
+          "thumb": "/images/courses/dn-tech-08.webp"
+        },
+        {
+          "num": "09",
+          "title": "Kỹ thuật tạo đầu xoắn phức tạp",
+          "note": "Uốn dây kim loại tạo các mối nối xoắn phức tạp chắc chắn và mang tính nghệ thuật cao cho thiết kế signature.",
+          "thumb": "/images/courses/dn-tech-09.webp"
+        },
+        {
+          "num": "10",
+          "title": "Cách chuyển thể ý tưởng thành sản phẩm thực",
+          "note": "Học cách hiện thực hóa từ bản phác thảo vẽ tay hoặc yêu cầu đặt riêng của khách hàng thành mẫu vật lý hoàn chỉnh.",
+          "thumb": "/images/courses/dn-tech-10.webp"
+        },
+        {
+          "num": "11",
+          "title": "Kỹ thuật làm trang sức với dây sáp & len",
+          "note": "Thắt nút dây sáp, phối dây sáp & len với đá tự nhiên/vỏ sò để mở rộng thêm dòng sản phẩm đặc trưng cho brand.",
+          "thumb": "/images/courses/dn-tech-11.webp"
+        },
+        {
+          "num": "12",
+          "title": "Định hình phong cách sản phẩm theo thương hiệu",
+          "note": "Xây dựng dấu ấn thẩm mỹ riêng, linh hoạt ứng dụng đa dạng vật liệu cho từng tệp khách hàng mục tiêu của bạn.",
+          "thumb": "/images/courses/dn-tech-12.webp"
+        },
+        {
+          "num": "13",
+          "title": "Bí quyết lựa chọn vật liệu & phân biệt thật – giả",
+          "note": "Cách phân biệt vật liệu chất lượng cao và kém chất lượng, nhận biết vật liệu thật – giả giúp tối ưu chi phí mà vẫn giữ độ bền và giá trị.",
+          "thumb": "/images/courses/dn-tech-13.webp"
+        },
+        {
+          "num": "14",
+          "title": "Chia sẻ kinh nghiệm kinh doanh thực tế",
+          "note": "Chia sẻ danh sách nguồn mua vật liệu (online/offline) đáng tin cậy theo nhiều phân khúc giá và kinh nghiệm vượt qua khó khăn thực tế từ 10 năm làm nghề của TX.",
+          "thumb": "/images/courses/dn-tech-14.webp"
+        }
       ],
-      "outcome": "Vững tay nghề chế tác đa chất liệu, sở hữu bộ sưu tập đầu tay (~15 sản phẩm) cùng bản đồ nguồn hàng và tư duy kinh doanh thực chiến.",
-      "gallery": [
-        "/images/drive/course-dn-1.webp",
-        "/images/drive/course-dn-2.webp",
-        "/images/drive/course-dn-3.webp",
-        "/images/drive/course-dn-4.webp"
+      "kitSection": {
+        "title": "Bộ KIT Tặng Kèm & Bạn Được Gì Từ Khóa Dạy Nghề",
+        "subtitle": "Đây là bộ hành trang thực chiến TX chuẩn bị riêng và tặng mang về cho mỗi học viên Khóa Dạy Nghề để bạn có thể bắt tay vào chế tác ngay sau buổi học.",
+        "benefits": [
+          "Được mang toàn bộ sản phẩm làm từ khóa học: khoảng 5 set sản phẩm (gồm ~15 món trang sức hoàn chỉnh)",
+          "Không phụ thu chi phí vật liệu xuyên suốt cả 5 buổi học (20 giờ thực hành)",
+          "Tặng kèm Bộ tài liệu chuyên sâu in màu gáy lò xo “Tư Liệu Tổng Hợp Thiết Kế Trang Sức Handmade”",
+          "Tặng kèm trọn Bộ kềm chế tác chuyên dụng, cuộn dây cước & Bộ KIT hộp phụ kiện khóa 10 ngăn"
+        ],
+        "items": [
+          {
+            "thumb": "/images/courses/dn-kit-01.webp",
+            "title": "Hộp phụ kiện làm khóa 10 ngăn",
+            "note": "Đầy đủ khóa càng cua, đầu chụp sò, bi chặn, khoen nối và dây xích cả 2 tông màu vàng – bạc."
+          },
+          {
+            "thumb": "/images/courses/dn-kit-02.webp",
+            "title": "Bộ kềm chế tác chuyên dụng",
+            "note": "Bộ kềm mũi tròn, kềm mũi dẹt và kềm cắt sắc bén giúp thao tác nhẹ tay và chuẩn kỹ thuật."
+          },
+          {
+            "thumb": "/images/courses/dn-kit-03.webp",
+            "title": "Trọn hộp KIT thực hành tại nhà",
+            "note": "Gồm kềm, cuộn dây cước chuyên dụng, hộp phụ kiện và vật liệu đóng gói sẵn sàng làm hàng."
+          },
+          {
+            "thumb": "/images/courses/dn-kit-04.webp",
+            "title": "Cuốn sách Tư Liệu Tổng Hợp",
+            "note": "Ấn phẩm gáy lò xo in màu độc quyền của TX tổng hợp đầy đủ vật liệu, thông số & kỹ thuật."
+          },
+          {
+            "thumb": "/images/courses/dn-kit-05.webp",
+            "title": "Hộp quà hành trang TX’s Handmade",
+            "note": "Đóng gói chỉn chu trao tận tay học viên ngay khi bắt đầu khóa học."
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "label": "Thành phẩm mang về",
+          "desc": "Sở hữu ngay bộ sưu tập đầu tay khoảng 5 set (~15 sản phẩm hoàn chỉnh) để chụp lookbook hoặc làm mẫu trưng bày."
+        },
+        {
+          "label": "Bản đồ nguồn hàng & Vận hành",
+          "desc": "Nắm rõ cách kiểm định nguyên liệu thật – giả, danh sách nhà cung cấp uy tín theo phân khúc giá và kinh nghiệm vận hành thực tế."
+        }
+      ],
+      "studentGallery": [
+        "/images/courses/dn-stu-01.webp",
+        "/images/courses/dn-stu-02.webp",
+        "/images/courses/dn-stu-03.webp",
+        "/images/courses/dn-stu-04.webp"
       ]
     },
     {
       "id": "ca-nhan-hoa",
-      "name": "Khóa Cá Nhân Hóa",
-      "subtitle": "Chọn riêng Module kỹ thuật bạn cần",
-      "duration": "Linh hoạt theo module · Hình thức 1-1",
-      "price": "Nhắn TX tư vấn theo module",
-      "audience": "Bạn đã có nền tảng cơ bản hoặc chỉ muốn tập trung học đúng 1–2 kỹ thuật đặc thù theo dự án riêng.",
+      "shortLabel": "d. Khóa cá nhân hóa",
+      "name": "Khóa cá nhân hóa",
+      "subtitle": "Chuyên đề 1-1 theo đúng kỹ thuật & chất liệu bạn yêu thích",
+      "duration": "Linh hoạt 1–2 buổi (6,5h – 7,5h) · Hình thức 1-1",
+      "price": "1.900.000 VNĐ / chuyên đề 2 buổi",
+      "poster": "/images/posters/poster-ca-nhan-hoa.webp",
+      "audience": "Bạn muốn tập trung học sâu đúng một dòng sản phẩm hoặc một kỹ thuật đặc thù (Vòng phong thủy, Ngọc trai, Xử lý vỏ ốc, Hoa Daisy, Vòng Macrame) mà không cần học lan man.",
       "highlights": [
-        "Tự do chọn nhóm kỹ thuật cần học — không học lan man",
-        "Thiết kế buổi học bám sát mẫu sản phẩm bạn đang muốn phát triển",
-        "Nhắn TX để được tư vấn số buổi và mức phí phù hợp nhất"
+        "Học phí đã bao gồm toàn bộ tài liệu & chi phí làm sản phẩm trong suốt thời gian học",
+        "Học viên được mang toàn bộ sản phẩm thực hiện trong khóa học về nhà",
+        "5 chuyên đề riêng biệt — có thể chọn học từng chuyên đề hoặc kết hợp theo dự án cá nhân",
+        "Kèm 1-1 trực tiếp, sửa từng nút thắt và kỹ thuật xử lý vật liệu ngay tại bàn"
       ],
-      "modules": [
-        { "code": "a", "title": "Module Đan dây & Vòng Friendship", "desc": "Nút thắt cơ bản (nút dẹt, nút xoắn, điều tiết lực tay), nút thắt nâng cao không dùng keo và đan tạo hình hoa văn." },
-        { "code": "b", "title": "Module Khoan lỗ vật liệu tự nhiên", "desc": "Chọn mũi khoan, điều chỉnh tốc độ máy để tạo đường khoan sắc nét trên vỏ sò, ốc, hạt tự nhiên." },
-        { "code": "c", "title": "Module Sơn bóng bảo vệ bề mặt", "desc": "Cách phủ bóng giúp vật liệu tự nhiên tươi mới, chống trầy xước và tăng hiệu ứng thị giác." },
-        { "code": "d", "title": "Module Mạ vàng (Gold Plating)", "desc": "Quy trình mạ vàng tạo lớp vỏ óng ánh sang trọng, ứng dụng linh hoạt trên nhiều chất liệu." }
+      "subCourses": [
+        {
+          "id": "cnh-phong-thuy",
+          "code": "i.",
+          "title": "Làm vòng phong thủy",
+          "duration": "6,5h – 7,5h (2 buổi · 1-1)",
+          "price": "1.900.000 VNĐ",
+          "prereq": "Ghi chú: Học viên nên nắm trước kỹ thuật cơ bản 1 (hoặc được TX bổ trợ đầu buổi).",
+          "skills": [
+            "Kỹ thuật cột dây cước co giãn giấu mối cực gọn chắc cho vòng tay đá phong thủy",
+            "Kỹ thuật đan dây cơ bản kết hợp hạt đá phong thủy thiên nhiên",
+            "Cách phối charm bạc/mạ vàng và cân đối kích thước hạt chuẩn cổ tay"
+          ],
+          "images": [
+            "/images/courses/cnh-phongthuy-1.webp",
+            "/images/courses/cnh-phongthuy-2.webp"
+          ]
+        },
+        {
+          "id": "cnh-ngoc-trai",
+          "code": "ii.",
+          "title": "Làm trang sức ngọc trai",
+          "duration": "1–2 buổi · Hình thức 1-1",
+          "price": "Nhắn TX báo giá theo lộ trình",
+          "prereq": "Phù hợp cho cả người mới yêu thích dòng trang sức ngọc trai thanh lịch.",
+          "skills": [
+            "Phân biệt các dáng ngọc trai nước ngọt (hạt gạo, khoai tây, baroque, tròn) và cách chọn ánh xà cừ đẹp",
+            "Kỹ thuật xỏ dây cáp/dây chỉ chuyên dụng cho ngọc trai hạn chế trầy xước lớp xà cừ",
+            "Hoàn thiện bộ dây chuyền, vòng tay & bông tai ngọc trai phối khóa thanh lịch"
+          ],
+          "images": [
+            "/images/courses/cnh-ngoctrai-1.webp",
+            "/images/courses/cnh-ngoctrai-2.webp"
+          ]
+        },
+        {
+          "id": "cnh-vo-oc",
+          "code": "iii.",
+          "title": "Xử lý chất liệu vỏ ốc",
+          "duration": "1–2 buổi · Hình thức 1-1",
+          "price": "Nhắn TX báo giá theo lộ trình",
+          "prereq": "Dành cho học viên yêu thích dòng trang sức Coastal / vỏ sò vỏ ốc độc bản.",
+          "skills": [
+            "Kỹ thuật chọn mũi khoan, điều chỉnh tốc độ máy và khoan lỗ vỏ sò – vỏ ốc không nứt vỡ",
+            "Kỹ thuật uốn khoen treo trực tiếp lên vỏ ốc và gắn kết chắc chắn vào dây chuyền/bông tai",
+            "Kỹ thuật phủ bóng bảo vệ bề mặt tự nhiên và mạ vàng / dát vàng viền vỏ ốc sang trọng"
+          ],
+          "images": [
+            "/images/courses/cnh-voso-1.webp",
+            "/images/courses/cnh-voso-2.webp"
+          ]
+        },
+        {
+          "id": "cnh-hoa-daisy",
+          "code": "iv.",
+          "title": "Làm hoa Daisy",
+          "duration": "6,5h – 7,5h (2 buổi · 1-1)",
+          "price": "1.900.000 VNĐ",
+          "prereq": "Phù hợp mọi trình độ — mang về 2–3 sản phẩm hoàn chỉnh ngay trong khóa.",
+          "skills": [
+            "Kỹ thuật kết hạt tạo hình hoa cúc Daisy sắc nét với dây cước",
+            "Kỹ thuật tạo hình hoa Daisy kết hợp dây sáp mềm mại, bền chắc",
+            "Hoàn thiện 2–3 sản phẩm (vòng tay, vòng cổ choker, nhẫn hoa Daisy) phối màu tươi sáng"
+          ],
+          "images": [
+            "/images/posters/poster-ca-nhan-hoa.webp",
+            "/images/courses/cb-stu-04.webp"
+          ]
+        },
+        {
+          "id": "cnh-macrame",
+          "code": "v.",
+          "title": "Làm vòng Macrame",
+          "duration": "6,5h – 7,5h (2 buổi · 1-1)",
+          "price": "1.900.000 VNĐ",
+          "prereq": "Ghi chú: Học viên cần nắm trước kỹ thuật cơ bản 1 (thắt nút nền tảng).",
+          "skills": [
+            "Kỹ thuật đan lưới bọc đá thô cho vòng tay chắc chắn không dùng keo",
+            "Kỹ thuật bọc đá tạo mặt vòng cổ Macrame tinh xảo và điều chỉnh độ dài dây rút",
+            "Hoàn thiện 01 sản phẩm vòng tay/vòng cổ Macrame hoa văn nghệ thuật mang về"
+          ],
+          "images": [
+            "/images/courses/nc-tech-10.webp",
+            "/images/courses/dn-tech-11.webp"
+          ]
+        }
       ],
-      "outcome": "Giải quyết đúng điểm bạn đang cần nâng cấp trong quy trình chế tác chỉ trong thời gian ngắn gọn nhất.",
-      "gallery": [
-        "/images/product-sketch.webp",
-        "/images/product-sketch-hands.webp",
-        "/images/product-conch-gold.webp"
+      "kitSection": {
+        "title": "Vật liệu & Quyền lợi trong Khóa Cá Nhân Hóa",
+        "subtitle": "Tất cả vật liệu chuyên biệt theo từng chuyên đề (đá phong thủy, ngọc trai nước ngọt, vỏ ốc tự nhiên, hạt cườm hoa Daisy, dây sáp Macrame) đều được TX chuẩn bị trọn gói.",
+        "benefits": [
+          "Đã bao gồm đầy đủ tài liệu chuyên đề & chi phí vật liệu trong suốt thời gian học",
+          "Mang toàn bộ sản phẩm thực hiện về nhà ngay sau buổi học",
+          "Thực hành 1-1 trực tiếp với toàn bộ dụng cụ chuyên dụng tại xưởng TX"
+        ],
+        "items": [
+          {
+            "thumb": "/images/courses/cnh-phongthuy-1.webp",
+            "title": "Đá phong thủy & dây đan",
+            "note": "Tuyển chọn hạt đá tự nhiên, charm & dây cước/dây sáp đúng chuẩn chuyên đề."
+          },
+          {
+            "thumb": "/images/courses/cnh-ngoctrai-1.webp",
+            "title": "Ngọc trai & Vỏ ốc tự nhiên",
+            "note": "Ngọc trai nước ngọt nhiều dáng cùng vỏ sò, vỏ ốc chọn lọc để thực hành xử lý."
+          },
+          {
+            "thumb": "/images/courses/dn-kit-02.webp",
+            "title": "Bộ dụng cụ chuyên dụng tại lớp",
+            "note": "Kềm, bảng đan Macrame, máy khoan vỏ ốc & sơn phủ bảo vệ đầy đủ tại xưởng."
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "label": "Học đúng thứ bạn cần",
+          "desc": "Giải quyết triệt để đúng kỹ thuật hoặc dòng sản phẩm bạn muốn bổ sung cho gu cá nhân hay bộ sưu tập kinh doanh của mình."
+        }
+      ],
+      "studentGallery": [
+        "/images/courses/cnh-phongthuy-1.webp",
+        "/images/courses/cnh-ngoctrai-1.webp",
+        "/images/courses/cnh-voso-1.webp",
+        "/images/courses/cnh-voso-2.webp"
       ]
     }
   ],
@@ -261,42 +715,119 @@
   "blog": {
     "posts": [
       {
-        "slug": "phan-biet-vat-lieu-co-ban-cho-nguoi-moi",
+        "slug": "kien-thuc-ngoc-trai",
         "category": "vat-lieu",
-        "categoryLabel": "Vật liệu",
-        "date": "Cẩm nang cơ bản",
+        "subCategory": "Ngọc trai",
+        "categoryLabel": "Kiến thức vật liệu · Ngọc trai",
+        "date": "Vật liệu 01",
         "readTime": "4 phút đọc",
-        "title": "Làm quen 4 nhóm vật liệu cơ bản khi bắt đầu làm trang sức handmade",
-        "excerpt": "Đá tự nhiên, ngọc trai nước ngọt, vỏ sò – ốc và phụ kiện kim loại: cách nhận biết đặc tính để chiếc vòng đầu tay vừa đẹp vừa bền màu.",
+        "title": "Ngọc trai nước ngọt: Cách phân biệt dáng hạt, ánh xà cừ & bảo quản bền đẹp",
+        "excerpt": "Từ ngọc trai hạt gạo, khoai tây đến baroque tự nhiên — hiểu đúng đặc tính lớp xà cừ giúp bạn chọn hạt chuẩn đẹp và giữ độ bóng dài lâu.",
+        "cover": "/images/product-pearl-gold.webp",
+        "sections": [
+          {
+            "heading": "1. Các dáng ngọc trai nước ngọt phổ biến trong trang sức handmade",
+            "body": "Khác với hạt nhựa phủ sơn tròn đều tăm tắp, ngọc trai nước ngọt thật luôn mang nét hữu cơ dịu dàng: ngọc trai hạt gạo thanh mảnh dễ làm dây chuyền layer, hạt khoai tây tròn đầy dễ đeo hằng ngày, và ngọc trai Baroque dáng tự do độc bản làm điểm nhấn mặt dây chuyền hoặc bông tai cực kỳ ấn tượng."
+          },
+          {
+            "heading": "2. Mẹo nhận biết ngọc trai thật – giả & đánh giá ánh xà cừ",
+            "body": "Khi quan sát kỹ dưới ánh sáng tự nhiên, ngọc trai thật có chiều sâu ánh xà cừ dịu mắt, bề mặt thường có những vết sinh trưởng li ti tự nhiên và cảm giác mát lạnh khi chạm vào da. Độ dày lớp xà cừ quyết định độ bền ánh bóng của viên ngọc theo năm tháng."
+          },
+          {
+            "heading": "3. Lưu ý khi chế tác và bảo quản trang sức ngọc trai",
+            "body": "Vì lớp xà cừ tự nhiên khá nhạy cảm với hóa chất (nước hoa, keo xịt tóc, mồ hôi nhiều axit), bạn nên đeo trang sức ngọc trai sau cùng khi trang điểm và lau nhẹ bằng khăn mềm sau mỗi lần sử dụng. Khi xỏ dây, ưu tiên dây cáp bọc lụa hoặc chỉ lụa thắt nút giữa các hạt để tránh cọ xát làm trầy bề mặt ngọc."
+          }
+        ]
+      },
+      {
+        "slug": "kien-thuc-xa-cu",
+        "category": "vat-lieu",
+        "subCategory": "Xà cừ",
+        "categoryLabel": "Kiến thức vật liệu · Xà cừ",
+        "date": "Vật liệu 02",
+        "readTime": "3 phút đọc",
+        "title": "Xà cừ & Vỏ sò tự nhiên: Vẻ đẹp óng ánh từ đại dương và cách xử lý bền màu",
+        "excerpt": "Lớp ánh ngũ sắc kỳ diệu của xà cừ mang lại nét nhẹ nhàng, phóng khoáng — tìm hiểu cách chọn phôi đẹp, khoan lỗ an toàn và bảo vệ bề mặt.",
+        "cover": "/images/courses/cnh-voso-1.webp",
+        "sections": [
+          {
+            "heading": "1. Xà cừ là gì và vì sao được yêu thích trong trang sức thủ công?",
+            "body": "Xà cừ (Mother of Pearl) là lớp óng ánh nằm bên trong vỏ các loài trai, sò và ốc biển tự nhiên. Xà cừ sở hữu trọng lượng nhẹ, sắc trắng ngà chuyển ánh hồng – xanh dịu dưới nắng, giúp những mẫu bông tai dáng dài hay dây chuyền mùa hè luôn thanh thoát mà không gây nặng tai."
+          },
+          {
+            "heading": "2. Phân biệt xà cừ tự nhiên và hạt giả xà cừ",
+            "body": "Xà cừ thật có các đường vân chuyển sắc không lặp lại giữa các viên, mặt sau đôi khi còn giữ lớp vỏ tự nhiên mịn. Khi xoay nhẹ dưới đèn, ánh ngũ sắc dịch chuyển mềm mại thay vì chói gắt như nhựa phủ nhũ."
+          },
+          {
+            "heading": "3. Cách kết hợp & xử lý bề mặt vỏ ốc, xà cừ tại TX’s Handmade",
+            "body": "Khi chế tác với xà cừ hoặc vỏ sò mỏng, luôn chọn kềm và mũi khoan nhỏ, đi nhịp chậm đều tay để tránh mẻ cạnh. Có thể phủ thêm một lớp bảo vệ bề mặt hoặc viền mạ vàng tinh tế để tăng độ bền và tạo nét tương phản sang trọng cùng đá tự nhiên."
+          }
+        ]
+      },
+      {
+        "slug": "kien-thuc-da-nhan-tao",
+        "category": "vat-lieu",
+        "subCategory": "Đá nhân tạo",
+        "categoryLabel": "Kiến thức vật liệu · Đá nhân tạo",
+        "date": "Vật liệu 03",
+        "readTime": "4 phút đọc",
+        "title": "Đá nhân tạo & Đá tự nhiên: Phân biệt nhanh để tối ưu ngân sách và gu thiết kế",
+        "excerpt": "Khi nào nên dùng đá tự nhiên, khi nào đá nhân tạo lại là lựa chọn thông minh về màu sắc và chi phí? Góc nhìn thực tế từ bàn chế tác TX.",
         "cover": "/images/drive/mat-stones.webp",
         "sections": [
           {
-            "heading": "1. Đá tự nhiên & hạt thủy tinh / pha lê",
-            "body": "Đá tự nhiên mang lại cảm giác mát tay, độ nặng vừa phải và vân màu độc bản không viên nào giống viên nào. Khi mới bắt đầu, bạn có thể kết hợp đá vụn tự nhiên (như san hô, ngọc lam, thạch anh) cùng hạt pha lê hoặc hạt sứ để tạo nhịp điệu màu sắc hài hòa mà vẫn tối ưu chi phí."
+            "heading": "1. Hiểu đúng về đá nhân tạo trong ngành phụ kiện thủ công",
+            "body": "Đá nhân tạo (bao gồm đá ép bột tự nhiên, đá nhuộm màu từ khoáng chất gốc, hoặc đá tổng hợp) ra đời nhằm mang lại dải màu sắc rực rỡ, độ đồng đều cao và mức giá dễ tiếp cận hơn so với đá quý/bán quý khai thác tự nhiên 100%."
           },
           {
-            "heading": "2. Ngọc trai nước ngọt & vỏ sò, vỏ ốc",
-            "body": "Đây là chất liệu đặc trưng tạo nên hơi thở đại dương dịu dàng tại TX’s Handmade. Ngọc trai dáng tự nhiên (hạt gạo, hạt khoai tây) mang lại nét organic mềm mại hơn hẳn hạt nhựa tròn đều; còn vỏ sò, vỏ ốc khi được khoan đúng kỹ thuật và phủ bóng hoặc mạ vàng sẽ trở thành điểm nhấn cực kỳ cá tính."
+            "heading": "2. Cách phân biệt nhanh đá tự nhiên và đá nhân tạo",
+            "body": "Đá tự nhiên thường nặng tay, mát khi áp lên má và có vân mây/tạp chất li ti không viên nào giống viên nào. Trong khi đó, đá nhân tạo thường có sắc màu đồng đều hơn, ít rạn nứt bên trong; riêng đá nhuộm màu cần kiểm tra kỹ phần lỗ khoan xem có đọng màu đậm bất thường hay không."
           },
           {
-            "heading": "3. Phụ kiện kim loại liên kết (Findings)",
-            "body": "Một món trang sức bền hay không nằm rất nhiều ở khoen tròn, đầu khóa, dây xích, bi chặn và đinh dẹt/đinh tròn. Hãy chú ý phân biệt hợp kim thường, thép không gỉ (inox/titan) và đồng xi mạ cao cấp để chọn đúng chất liệu phù hợp với ngân sách và độ bền màu mong muốn."
+            "heading": "3. Mẹo phối hợp thông minh giúp tối ưu chi phí mà vẫn sang",
+            "body": "Trong các thiết kế thời trang, bạn hoàn toàn có thể dùng đá tự nhiên hoặc ngọc trai thật ở những vị trí trung tâm (focal point), kết hợp khéo léo với hạt đá nhân tạo đồng tông màu để đảm bảo độ bền, độ nhẹ và mức giá bán lẻ hợp lý cho khách hàng."
+          }
+        ]
+      },
+      {
+        "slug": "kien-thuc-thuy-tinh-pha-le",
+        "category": "vat-lieu",
+        "subCategory": "Thủy tinh / Pha Lê",
+        "categoryLabel": "Kiến thức vật liệu · Thủy tinh / Pha Lê",
+        "date": "Vật liệu 04",
+        "readTime": "3 phút đọc",
+        "title": "Hạt Thủy tinh & Pha Lê: Bí quyết tạo hiệu ứng bắt sáng long lanh cho trang sức",
+        "excerpt": "Từ hạt cườm thủy tinh Nhật, thủy tinh thổi thủ công đến hạt pha lê cắt giác — cách chọn kích thước và phối nhịp bắt sáng tinh tế.",
+        "cover": "/images/drive/mat-beads.webp",
+        "sections": [
+          {
+            "heading": "1. Sự khác nhau giữa hạt thủy tinh và hạt pha lê",
+            "body": "Hạt thủy tinh (Glass Beads) nổi bật với bảng màu cực kỳ phong phú — từ trong suốt, lì mờ (matte) đến hiệu ứng vân biển Murano — mang lại nét trẻ trung, nghệ thuật. Hạt pha lê (Crystal) lại có chiết suất cao và được cắt giác sắc nét, tạo độ phản chiếu ánh sáng lấp lánh rõ rệt khi cử động."
+          },
+          {
+            "heading": "2. Chọn loại hạt phù hợp với từng kỹ thuật",
+            "body": "Khi kết vòng hoa Daisy hoặc phối viền xen kẽ ngọc trai, hạt cườm thủy tinh đều size (như cườm Nhật 2mm – 3mm) sẽ giúp dáng hoa tròn đều, không bị xô lệch. Với dây chuyền tiệc tối hoặc vòng tay thanh mảnh, pha lê cắt giác 3mm – 4mm xen giữa các viên đá mờ tạo độ tương phản bắt mắt cực kỳ tinh tế."
+          },
+          {
+            "heading": "3. Lưu ý độ sắc của lỗ khoan khi xỏ dây",
+            "body": "Lỗ khoan của hạt pha lê cắt giác đôi khi khá sắc cạnh — nếu dùng dây cước mảnh rất dễ bị cứa đứt sau thời gian đeo. Nên ưu tiên dây cáp thép bọc nhựa (Tiger Tail) hoặc dùng bi chặn bảo vệ đúng kỹ thuật để tăng tuổi thọ cho sản phẩm."
           }
         ]
       },
       {
         "slug": "bo-dung-cu-co-ban-tren-ban-che-tac",
-        "category": "dung-cu",
-        "categoryLabel": "Dụng cụ",
-        "date": "Góc đồ nghề",
+        "category": "ky-thuat",
+        "subCategory": "Kỹ thuật & Dụng cụ",
+        "categoryLabel": "Kỹ thuật chế tác trang sức",
+        "date": "Kỹ thuật 01",
         "readTime": "3 phút đọc",
-        "title": "Cần bao nhiêu dụng cụ để bắt đầu bàn chế tác trang sức tại nhà?",
-        "excerpt": "Không cần mua sắm quá nhiều ngay từ đầu — chỉ với 3 cây kềm nền tảng và bảng thiết kế gỗ, bạn đã có thể hoàn thiện trọn bộ vòng tay, dây chuyền, bông tai.",
+        "title": "Bộ dụng cụ cốt lõi trên bàn chế tác & nguyên tắc cầm kềm chuẩn kỹ thuật",
+        "excerpt": "Không cần mua sắm dàn trải — chỉ với bộ 3 cây kềm nền tảng và bảng thiết kế gỗ, bạn đã có thể hoàn thiện trọn bộ vòng tay, dây chuyền, bông tai chắc chắn.",
         "cover": "/images/drive/mat-board.webp",
         "sections": [
           {
-            "heading": "1. Bộ 3 cây kềm cốt lõi",
-            "body": "Ba trợ thủ đắc lực nhất trên bàn chế tác gồm: Kềm mũi tròn (dùng uốn khoen tròn và xoắn đầu kẽm), Kềm mũi nhọn dẹt (dùng giữ chặt, mở/đóng khoen và bóp bi chặn), và Kềm cắt dây sắc gọn. Chọn kềm vừa tay, lò xo êm sẽ giúp bạn làm lâu mà không bị mỏi cổ tay."
+            "heading": "1. Bộ 3 cây kềm cốt lõi không thể thiếu",
+            "body": "Ba trợ thủ đắc lực nhất trên bàn chế tác gồm: Kềm mũi tròn (dùng uốn khoen tròn và xoắn đầu kẽm), Kềm mũi nhọn dẹt (dùng giữ chặt, mở/đóng khoen chuẩn ngang không bị méo vòng và bóp bi chặn), và Kềm cắt dây sắc gọn. Chọn kềm vừa tay, lò xo êm sẽ giúp bạn làm lâu mà không mỏi cổ tay."
           },
           {
             "heading": "2. Bảng thiết kế hạt (Beading Board)",
@@ -311,23 +842,24 @@
       {
         "slug": "bi-quyet-xu-ly-vo-so-khoan-lo-va-ma-vang",
         "category": "ky-thuat",
-        "categoryLabel": "Kỹ thuật",
-        "date": "Kỹ thuật chế tác",
+        "subCategory": "Kỹ thuật xử lý",
+        "categoryLabel": "Kỹ thuật chế tác trang sức",
+        "date": "Kỹ thuật 02",
         "readTime": "4 phút đọc",
-        "title": "Bí quyết khoan vỏ sò không nứt & giữ độ bóng ánh kim bền đẹp",
-        "excerpt": "Vỏ sò và vỏ ốc tự nhiên khá giòn nhưng nếu nắm đúng cách chọn mũi khoan, giữ nhịp tay và phủ bảo vệ, bạn sẽ biến chúng thành món trang sức độc bản.",
+        "title": "Kỹ thuật khoan vỏ sò không nứt, làm đầu khóa & giữ lớp mạ vàng bền đẹp",
+        "excerpt": "Vỏ sò và vỏ ốc tự nhiên khá giòn nhưng nếu nắm đúng cách chọn mũi khoan, nhịp tay đều và phủ bảo vệ, bạn sẽ biến chúng thành món trang sức độc bản.",
         "cover": "/images/drive/mat-gold.webp",
         "sections": [
           {
-            "heading": "1. Chọn vị trí & mũi khoan phù hợp",
+            "heading": "1. Chọn vị trí & mũi khoan phù hợp cho vỏ sò, vỏ ốc",
             "body": "Luôn kiểm tra độ dày thành vỏ trước khi đánh dấu điểm khoan. Dùng mũi khoan nhỏ chuyên dụng, giữ tốc độ máy ổn định và khoan nhẹ tay từng nhịp thay vì đè mạnh để tránh làm rạn đường viền vỏ."
           },
           {
-            "heading": "2. Tạo khoen nối mềm mại & chắc chắn",
-            "body": "Sau khi khoan lỗ, sử dụng kẽm có độ dày phù hợp (không quá mỏng dễ bung, không quá cứng làm cấn miệng lỗ) để tạo vòng khoen treo vào dây chuyền hoặc bông tai."
+            "heading": "2. Tạo đầu khóa & khoen nối mềm mại, chắc chắn",
+            "body": "Sau khi khoan lỗ, sử dụng kẽm có độ dày phù hợp (không quá mỏng dễ bung, không quá cứng làm cấn miệng lỗ) để tạo vòng khoen xoắn treo vào dây chuyền hoặc bông tai. Với đầu khóa vòng tay/dây chuyền, cần kẹp bi chặn chắc tay và đóng đầu chụp sò kín gọn."
           },
           {
-            "heading": "3. Phủ bóng & mạ vàng tạo điểm nhấn",
+            "heading": "3. Phủ bóng & mạ vàng tạo điểm nhấn cao cấp",
             "body": "Lớp sơn bóng giúp bảo vệ bề mặt vỏ tự nhiên luôn tươi màu và hạn chế trầy xước; trong khi kỹ thuật mạ vàng (gold plating) sẽ nâng tầm chiếc vỏ ốc bình dị thành mặt dây chuyền óng ánh sang trọng."
           }
         ]
@@ -337,12 +869,12 @@
       { "category": "vat-lieu", "title": "Cần bao nhiêu dụng cụ, vật liệu khi làm trang sức handmade?", "url": "https://www.tiktok.com/@tx_handmade/video/7604450545453075719", "thumb": "/images/drive/mat-beads.webp" },
       { "category": "vat-lieu", "title": "Đập hộp vỏ sò, ốc tự nhiên tại xưởng TX", "url": "https://www.tiktok.com/@tx_handmade/video/7603783580434566408", "thumb": "/images/product-shells-card.webp" },
       { "category": "vat-lieu", "title": "Ngọc trai, đá tự nhiên & âm thanh chế tác", "url": "https://www.tiktok.com/@tx_handmade/video/7547296192711937287", "thumb": "/images/drive/mat-stones.webp" },
-      { "category": "dung-cu", "title": "Kềm tạo lỗ dùng thế nào cho chuẩn?", "url": "https://www.tiktok.com/@tx_handmade/video/7504092387661237511", "thumb": "/images/drive/mat-findings.webp" },
-      { "category": "dung-cu", "title": "Máy khoan, sơn bóng nhà TX đang dùng", "url": "https://www.tiktok.com/@tx_handmade/video/7529921325004115218", "thumb": "/images/drive/mat-board.webp" },
-      { "category": "dung-cu", "title": "Bộ dụng cụ cơ bản — Đồ chơi của tụi tui", "url": "https://www.tiktok.com/@tx_handmade/video/7561108282568461575", "thumb": "/images/workshop-flatlay.webp" },
-      { "category": "dung-cu", "title": "Tool hỗ trợ gắn charm cực tiện (Phần 1)", "url": "https://www.tiktok.com/@tx_handmade/video/7605624814845316359", "thumb": "/images/drive/mat-gold.webp" },
-      { "category": "dung-cu", "title": "Công dụng kềm mũi tròn trong trang sức", "url": "https://www.tiktok.com/@tx_handmade/video/7589545161349172488", "thumb": "/images/studio-table.webp" },
-      { "category": "dung-cu", "title": "Phân biệt độ dày các loại kẽm trong trang sức handmade", "url": "https://www.tiktok.com/@tx_handmade/video/7527843607777266951", "thumb": "/images/drive/mat-findings.webp" },
+      { "category": "ky-thuat", "title": "Kềm tạo lỗ dùng thế nào cho chuẩn?", "url": "https://www.tiktok.com/@tx_handmade/video/7504092387661237511", "thumb": "/images/drive/mat-findings.webp" },
+      { "category": "ky-thuat", "title": "Máy khoan, sơn bóng nhà TX đang dùng", "url": "https://www.tiktok.com/@tx_handmade/video/7529921325004115218", "thumb": "/images/drive/mat-board.webp" },
+      { "category": "ky-thuat", "title": "Bộ dụng cụ cơ bản — Đồ chơi của tụi tui", "url": "https://www.tiktok.com/@tx_handmade/video/7561108282568461575", "thumb": "/images/workshop-flatlay.webp" },
+      { "category": "ky-thuat", "title": "Tool hỗ trợ gắn charm cực tiện (Phần 1)", "url": "https://www.tiktok.com/@tx_handmade/video/7605624814845316359", "thumb": "/images/drive/mat-gold.webp" },
+      { "category": "ky-thuat", "title": "Công dụng kềm mũi tròn trong trang sức", "url": "https://www.tiktok.com/@tx_handmade/video/7589545161349172488", "thumb": "/images/studio-table.webp" },
+      { "category": "ky-thuat", "title": "Phân biệt độ dày các loại kẽm trong trang sức handmade", "url": "https://www.tiktok.com/@tx_handmade/video/7527843607777266951", "thumb": "/images/drive/mat-findings.webp" },
       { "category": "ky-thuat", "title": "Cách dùng kềm tạo lỗ đúng kỹ thuật", "url": "https://www.tiktok.com/@tx_handmade/video/7594135494246534407", "thumb": "/images/drive/mat-gold.webp" },
       { "category": "ky-thuat", "title": "Cách làm đầu khóa (Phần 1) — Phân biệt khóa vàng & khóa trắng", "url": "https://www.tiktok.com/@tx_handmade/video/7535885032406273287", "thumb": "/images/product-gold-charms.webp" },
       { "category": "ky-thuat", "title": "Cách làm đầu khóa khi kết thúc vòng (Phần 2)", "url": "https://www.tiktok.com/@tx_handmade/video/7562193953089424647", "thumb": "/images/product-pearl-gold.webp" },
@@ -351,9 +883,9 @@
       { "category": "ky-thuat", "title": "Kỹ thuật mạ vàng vỏ ốc óng ánh tại TX", "url": "https://www.tiktok.com/@tx_handmade/video/7557400083684232456", "thumb": "/images/product-conch-gold.webp" }
     ],
     "handbook": {
-      "title": "Bộ Tư Liệu Handmade Tổng Hợp",
+      "title": "Tư Liệu Tổng Hợp — Thiết Kế Trang Sức Handmade",
       "subtitle": "Cẩm nang tổng quan kiến thức thiết kế & chế tác trang sức dành cho người mới bắt đầu.",
-      "cover": "/images/handbook-cover.webp",
+      "cover": "/images/posters/book-handmade.webp",
       "bullets": [
         "Hệ thống hóa rõ ràng các nhóm vật liệu, dụng cụ và kích thước tiêu chuẩn",
         "Minh họa trực quan từng bước lắp ráp cơ bản dễ tự thực hành tại nhà",

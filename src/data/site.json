@@ -18,12 +18,69 @@
     "location": "TP. Hồ Chí Minh"
   },
   "nav": [
-    { "label": "Gallery", "href": "/gallery" },
-    { "label": "Workshop", "href": "/workshop" },
-    { "label": "Khóa học", "href": "/khoa-hoc" },
-    { "label": "Hợp tác B2B", "href": "/hop-tac-b2b" },
-    { "label": "Blog", "href": "/blog" },
-    { "label": "Về TX", "href": "/ve-tx" }
+    {
+      "label": "About TX",
+      "href": "/ve-tx",
+      "children": [
+        { "label": "Câu chuyện của TX", "href": "/ve-tx#cau-chuyen" },
+        { "label": "Our course", "href": "/ve-tx#our-course" },
+        { "label": "Our workshop", "href": "/ve-tx#our-workshop" },
+        {
+          "label": "Our product",
+          "href": "/ve-tx#our-product",
+          "subItems": [
+            { "label": "Sách kiến thức về handmade", "href": "/ve-tx#sach-handmade" },
+            { "label": "Bộ kit làm khóa", "href": "/ve-tx#kit-lam-khoa" },
+            { "label": "Bộ kit tổng hợp", "href": "/ve-tx#kit-tong-hop" }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Workshop",
+      "href": "/workshop",
+      "children": [
+        { "label": "Workshop định kỳ", "href": "/workshop#dinh-ky" },
+        { "label": "Workshop doanh nghiệp", "href": "/hop-tac-b2b" }
+      ]
+    },
+    {
+      "label": "Khóa học",
+      "href": "/khoa-hoc",
+      "children": [
+        { "label": "Khóa học cơ bản", "href": "/khoa-hoc#co-ban" },
+        { "label": "Khóa học nâng cao", "href": "/khoa-hoc#nang-cao" },
+        { "label": "Khóa học dạy nghề", "href": "/khoa-hoc#day-nghe" },
+        {
+          "label": "Khóa cá nhân hóa",
+          "href": "/khoa-hoc#ca-nhan-hoa",
+          "subItems": [
+            { "label": "Làm vòng phong thủy", "href": "/khoa-hoc#cnh-phong-thuy" },
+            { "label": "Làm trang sức ngọc trai", "href": "/khoa-hoc#cnh-ngoc-trai" },
+            { "label": "Xử lý chất liệu vỏ ốc", "href": "/khoa-hoc#cnh-vo-oc" },
+            { "label": "Làm hoa Daisy", "href": "/khoa-hoc#cnh-hoa-daisy" },
+            { "label": "Làm vòng Macrame", "href": "/khoa-hoc#cnh-macrame" }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blog",
+      "href": "/blog",
+      "children": [
+        {
+          "label": "Kiến thức vật liệu",
+          "href": "/blog#vat-lieu",
+          "subItems": [
+            { "label": "Ngọc trai", "href": "/blog/kien-thuc-ngoc-trai" },
+            { "label": "Xà cừ", "href": "/blog/kien-thuc-xa-cu" },
+            { "label": "Đá nhân tạo", "href": "/blog/kien-thuc-da-nhan-tao" },
+            { "label": "Thủy tinh / Pha Lê", "href": "/blog/kien-thuc-thuy-tinh-pha-le" }
+          ]
+        },
+        { "label": "Kỹ thuật chế tác trang sức", "href": "/blog#ky-thuat" }
+      ]
+    }
   ],
   "home": {
     "hero": {

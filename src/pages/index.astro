@@ -87,7 +87,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   </section>
 
   <!-- 3. GALLERY — CÁC Ô CỬA SỔ KÍCH THƯỚC BẰNG NHAU TỰ TRƯỢT NGANG (HOVER TO NHẸ / MOBILE GIỮA MÀN HÌNH TỰ TO NHẸ) -->
-  <section id="gallery" class="section section--cream gallery-marquee-section">
+  <section id="gallery" class="section section--gelato gallery-marquee-section">
     <div class="container center-head reveal">
       <h2 class="editorial-heading">
         {galleryGroup.titleLine1}<br /><em>{galleryGroup.titleLine2}</em>
@@ -122,10 +122,10 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     </div>
   </section>
 
-  <!-- 4. KHOẢNG NGHỈ THỊ GIÁC NGAY TRƯỚC PHẦN WORKSHOP (SÓNG TRÊN NỐI GALLERY KEM ĐÀO, SÓNG DƯỚI MỞ XUỐNG WORKSHOP KEM SỮA) -->
+  <!-- 4. KHOẢNG NGHỈ THỊ GIÁC NGAY TRƯỚC PHẦN WORKSHOP -->
   <section class="interlude-band" aria-label="Không gian thủ công TX's Handmade">
     <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,0 L1440,0 L1440,34 C1180,74 880,6 560,44 C300,74 120,26 0,42 Z" fill="var(--bg-blush)" />
+      <path d="M0,0 L1440,0 L1440,34 C1180,74 880,6 560,44 C300,74 120,26 0,42 Z" fill="var(--bg-gelato-soft)" />
     </svg>
 
     <img
@@ -236,7 +236,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   <!-- 7. HỢP TÁC B2B — 1 HÌNH LỚN CHẠY SLIDE GIỐNG ẢNH BÌA, TITLE THAY ĐỔI THEO TỪNG HÌNH -->
   <section id="b2b" class="b2b-hero-band" aria-label="Hợp tác sự kiện B2B">
     <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,0 L1440,0 L1440,36 C1160,72 880,6 540,42 C280,70 110,24 0,40 Z" fill="var(--bg-blush)" />
+      <path d="M0,0 L1440,0 L1440,36 C1160,72 880,6 540,42 C280,70 110,24 0,40 Z" fill="var(--bg-mist)" />
     </svg>
 
     <div class="b2b-slides" id="b2b-slides">
@@ -291,7 +291,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     </div>
 
     <svg class="wave-bottom" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,38 C300,78 600,6 920,44 C1160,72 1320,24 1440,36 L1440,72 L0,72 Z" fill="var(--bg-milk)" />
+      <path d="M0,38 C300,78 600,6 920,44 C1160,72 1320,24 1440,36 L1440,72 L0,72 Z" fill="var(--amalfi-deep)" />
     </svg>
   </section>
 
@@ -815,17 +815,17 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     display: block;
     width: 100%;
     padding: 7px;
-    border: 1px solid rgba(146, 159, 193, 0.48);
+    border: 2px solid var(--amalfi);
     border-radius: 999px 999px 24px 24px;
     background-color: var(--bg-pure);
     box-shadow: var(--shadow-soft);
-    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
   }
 
   .window-item:hover .window-outer,
   .window-item.is-center .window-outer {
-    border-color: var(--serenity-deep);
-    box-shadow: 0 20px 44px -16px rgba(92, 109, 151, 0.28);
+    border-color: var(--citrus);
+    box-shadow: 0 22px 46px -14px rgba(46, 90, 167, 0.36);
   }
 
   .window-inner {
@@ -852,8 +852,9 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   .window-label {
     font-family: var(--font-serif);
     font-style: italic;
+    font-weight: 600;
     font-size: 1.12rem;
-    color: var(--ink);
+    color: var(--amalfi-deep);
   }
 
   /* ================= 4. KHOẢNG NGHỈ THỊ GIÁC TRƯỚC WORKSHOP ================= */
@@ -864,7 +865,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     display: grid;
     place-items: center;
     overflow: hidden;
-    background-color: var(--bg-cocoa);
+    background-color: var(--amalfi-deep);
   }
 
   .interlude-bg {
@@ -879,7 +880,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   .interlude-veil {
     position: absolute;
     inset: 0;
-    background: rgba(34, 42, 62, 0.46);
+    background: rgba(23, 51, 105, 0.54);
   }
 
   .interlude-content {
@@ -897,16 +898,17 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     font-size: clamp(1.5rem, 4.4vw, 2.4rem);
     font-weight: 400;
     line-height: 1.35;
-    text-shadow: 0 3px 24px rgba(24, 30, 48, 0.32);
+    text-shadow: 0 3px 24px rgba(16, 37, 77, 0.42);
   }
 
   .interlude-caption {
     display: inline-block;
     margin-top: 16px;
-    font-size: 0.74rem;
+    font-size: 0.76rem;
+    font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--custard);
+    color: var(--citrus);
   }
 
   /* ================= 5. WORKSHOP: 3 THẺ VÒM MỘC MẠC ================= */
@@ -932,10 +934,10 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     display: flex;
     flex-direction: column;
     text-align: center;
-    border-radius: 999px 999px 20px 20px;
+    border-radius: 999px 999px 22px 22px;
     overflow: hidden;
     background-color: var(--bg-mist);
-    border: 1px solid rgba(146, 159, 193, 0.28);
+    border: 1.5px solid var(--amalfi);
     transition: transform 0.45s var(--ease-organic), box-shadow 0.45s ease;
   }
 
@@ -987,13 +989,13 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   .ws-card-title {
     font-family: var(--font-serif);
     font-size: 1.32rem;
-    font-weight: 500;
-    color: var(--ink);
+    font-weight: 600;
+    color: var(--amalfi-deep);
     line-height: 1.25;
   }
 
   .ws-card-caption {
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     color: var(--ink-secondary);
     line-height: 1.65;
   }
@@ -1021,10 +1023,12 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   }
 
   .courses-outline-box {
-    border: 1px solid rgba(146, 159, 193, 0.42);
+    border: 2px solid var(--amalfi);
+    border-left: 6px solid var(--citrus);
     border-radius: 22px 120px 22px 22px;
     padding: clamp(26px, 4.5vw, 42px) clamp(24px, 4vw, 38px);
     background-color: var(--bg-pure);
+    box-shadow: var(--shadow-soft);
   }
 
   .courses-heading {
