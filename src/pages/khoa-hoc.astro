@@ -124,6 +124,35 @@ const courses = pages.courses;
       </div>
     </div>
   </section>
+
+  <!-- CÂU HỎI THƯỜNG GẶP (POPULAR QUESTIONS — CẢM HỨNG TỪ TRANG THAM KHẢO) -->
+  <section class="section section--cream faq-section">
+    <div class="container faq-wrap">
+      <div class="faq-head reveal">
+        <span class="faq-eyebrow font-display">Popular Questions</span>
+        <h2 class="editorial-heading">Giải đáp nhanh <em>trước khi đăng ký</em></h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item" open>
+          <summary>Chưa từng làm đồ thủ công hay không khéo tay có học được không?</summary>
+          <p class="body-copy">Hoàn toàn được ạ! Toàn bộ khóa học tại TX đều theo hình thức 1-1 nên tụi mình sẽ điều chỉnh tốc độ chậm rãi theo tay của bạn, hướng dẫn chi tiết từ cách cầm kềm đến khi bạn tự hoàn thiện trọn bộ sản phẩm.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Học phí đã bao gồm vật liệu và có được mang sản phẩm về không?</summary>
+          <p class="body-copy">Tất cả khóa học (Cơ Bản, Nâng Cao, Dạy Nghề) đều đã bao gồm toàn bộ chi phí vật liệu & tài liệu trong suốt thời gian học — không phụ thu thêm, và bạn được mang toàn bộ thành phẩm mình làm về nhà.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Lịch học 1-1 được sắp xếp như thế nào?</summary>
+          <p class="body-copy">Vì là lớp 1-1 nên lịch học rất linh hoạt theo thời gian rảnh của bạn (trong tuần hoặc cuối tuần). Bạn chỉ cần nhắn Zalo 0708 504 141 hoặc Messenger để tụi mình chốt khung giờ phù hợp nhất nhé.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Mình muốn học để mở thương hiệu bán hàng thì nên chọn khóa nào?</summary>
+          <p class="body-copy">Khóa Dạy Nghề (5 buổi · 1-1) được thiết kế riêng cho mục tiêu này: bao gồm trọn bộ kỹ thuật Cơ bản & Nâng cao, bí quyết phân biệt nguồn nguyên liệu thật – giả, tặng bộ kềm/kit, bộ tài liệu chuyên sâu và chia sẻ kinh nghiệm vận hành thực tế suốt 10 năm làm nghề của TX.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <script>
@@ -331,7 +360,7 @@ const courses = pages.courses;
     padding: 16px 18px;
     border-radius: 16px;
     background-color: var(--bg-blush);
-    border: 1px solid rgba(201, 123, 66, 0.14);
+    border: 1px solid rgba(146, 159, 193, 0.24);
   }
 
   .module-code {
@@ -415,5 +444,76 @@ const courses = pages.courses;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Popular Questions / FAQ Accordion */
+  .faq-wrap {
+    max-width: 780px;
+  }
+
+  .faq-head {
+    text-align: center;
+    margin-bottom: clamp(28px, 5vw, 44px);
+  }
+
+  .faq-eyebrow {
+    display: block;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--serenity-deep);
+    margin-bottom: 6px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background-color: var(--bg-pure);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 18px 22px;
+    transition: border-color 0.25s ease;
+  }
+
+  .faq-item[open] {
+    border-color: var(--serenity);
+  }
+
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    color: var(--serenity-deep);
+    transition: transform 0.25s ease;
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
   }
 </style>

@@ -1,41 +1,53 @@
 :root {
-  /* Bảng màu hữu cơ (organic), ấm áp & nữ tính — kem sữa, đào phấn, hổ phách mật ong, hồng đất dịu */
-  --bg-milk: #FDF9F5;
-  --bg-blush: #F7ECE2;
-  --bg-petal: #EFE0D3;
-  --bg-cocoa: #46352C;
+  /* Bảng màu chính thức mới của TX's Handmade: Serenity Blue · Golden Custard · Pure Light */
+  --bg-pure: #FEFEF2;
+  --bg-mist: #EEF1F8;
+  --bg-petal: #E1E6F2;
+  --bg-butter: #FBF4D3;
+  --bg-cocoa: #2B344B;
 
-  /* Alias tương thích đồng bộ toàn bộ component */
-  --bg-white: var(--bg-milk);
-  --bg-cream: var(--bg-blush);
+  /* Alias đồng bộ toàn bộ component & trang phụ */
+  --bg-milk: var(--bg-pure);
+  --bg-blush: var(--bg-mist);
+  --bg-white: var(--bg-pure);
+  --bg-cream: var(--bg-mist);
   --bg-sand: var(--bg-petal);
   --bg-espresso: var(--bg-cocoa);
 
-  --ink: #47362D;
-  --ink-secondary: #755F52;
-  --ink-muted: #9E887B;
+  /* Sắc nhấn thương hiệu */
+  --serenity: #929FC1;
+  --serenity-deep: #5C6D97;
+  --custard: #F2D965;
+  --custard-deep: #D9BC3B;
 
-  --amber: #C97B42;
-  --amber-deep: #B56A36;
-  --amber-soft: #DA9360;
-  --rose-clay: #C27B6A;
-  --tx-sun: #FCE38A;
+  /* Alias tương thích cho các trang đã xây */
+  --amber: var(--serenity-deep);
+  --amber-deep: #46557D;
+  --amber-soft: var(--serenity);
+  --rose-clay: var(--serenity);
+  --tx-sun: var(--custard);
 
-  --rule: rgba(71, 54, 45, 0.1);
-  --rule-soft: rgba(201, 123, 66, 0.34);
+  /* Hệ màu chữ xanh chàm dịu mắt, tương phản chuẩn WCAG */
+  --ink: #2C354C;
+  --ink-secondary: #55607B;
+  --ink-muted: #848FA8;
+
+  --rule: rgba(44, 53, 76, 0.11);
+  --rule-soft: rgba(146, 159, 193, 0.42);
   --rule-amber: var(--rule-soft);
 
-  /* Duy nhất 1 cặp font thanh thoát, mềm mại */
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Hệ Typography chính thức: Temeraire (Brand/Latin) + Lora (Serif Tiếng Việt đồng điệu) + Montserrat (Body) */
+  --font-display: 'Temeraire', 'Lora', Georgia, serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --container-max: 1120px;
+  --container-max: 1140px;
   --gutter: clamp(20px, 5vw, 48px);
   --section-space: clamp(64px, 9vw, 112px);
   --header-h: 64px;
 
-  --shadow-soft: 0 18px 42px -18px rgba(71, 54, 45, 0.15);
-  --shadow-float: 0 12px 28px -8px rgba(154, 88, 52, 0.28);
+  --shadow-soft: 0 18px 42px -18px rgba(44, 53, 76, 0.14);
+  --shadow-float: 0 12px 28px -8px rgba(44, 53, 76, 0.22);
 
   --ease-organic: cubic-bezier(0.25, 0.8, 0.25, 1);
   --ease-editorial: var(--ease-organic);

@@ -4,42 +4,44 @@ import PageHero from '../components/PageHero.astro';
 import pages from '../data/pages.json';
 import { withBase } from '../utils/paths';
 
-const { categories, items } = pages.gallery;
+const { categories, items, kits } = pages.gallery;
 ---
 
 <BaseLayout
-  title="Bộ sưu tập Gallery — TX's Handmade"
-  description="Tuyển tập trang sức thủ công theo mùa từ đá tự nhiên, ngọc trai nước ngọt và vỏ sò mạ vàng của TX's Handmade."
+  title="Bộ sưu tập & Sản phẩm TX — TX's Handmade"
+  description="Tuyển tập trang sức thủ công theo mùa từ đá tự nhiên, ngọc trai, vỏ sò mạ vàng cùng Bộ Kit làm khóa và Bộ Kit chế tác tổng hợp tại nhà."
   currentPath="/gallery"
   transparentHeader={true}
 >
   <PageHero
-    eyebrow="Bộ sưu tập theo mùa"
-    titleLine1="Gallery"
-    titleItalic="TX’s Handmade"
+    eyebrow="Our Products · Bộ sưu tập theo mùa"
+    titleLine1="Gallery &"
+    titleItalic="Sản phẩm TX’s"
     description="Mỗi thiết kế được chế tác thủ công số lượng nhỏ tại Sài Gòn, lưu giữ vẻ đẹp tự nhiên của vỏ sò, ngọc trai và từng viên đá độc bản."
     image="/images/hero-editorial.webp"
     imageAlt="Bộ sưu tập trang sức thủ công TX's Handmade"
   />
 
+  <!-- 1. BỘ SƯU TẬP TRANG SỨC VỚI DANH MỤC TRÒN TRỰC QUAN -->
   <section class="section section--white gallery-page">
     <div class="container">
-      <!-- Bộ lọc chủ đề mềm mại -->
-      <div class="filter-bar" role="tablist" aria-label="Lọc bộ sưu tập theo chất liệu">
+      <div class="circle-filter-bar" role="tablist" aria-label="Lọc bộ sưu tập theo chất liệu">
         {categories.map((cat, i) => (
           <button
             type="button"
             role="tab"
             aria-selected={i === 0 ? 'true' : 'false'}
-            class:list={['filter-chip', { 'is-active': i === 0 }]}
+            class:list={['circle-cat', { 'is-active': i === 0 }]}
             data-filter={cat.id}
           >
-            {cat.label}
+            <span class="circle-thumb">
+              <img src={withBase(cat.thumb)} alt={cat.label} loading="eager" />
+            </span>
+            <span class="circle-label">{cat.label}</span>
           </button>
         ))}
       </div>
 
-      <!-- Lưới ảnh Lookbook hữu cơ -->
       <div class="masonry-grid" id="gallery-grid">
         {items.map((item) => (
           <button
@@ -61,15 +63,59 @@ const { categories, items } = pages.gallery;
           </button>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class="gal-footer-note">
-        <p class="body-copy">
-          Bạn thích một thiết kế riêng theo bảng màu yêu thích hoặc muốn tự tay làm mẫu tương tự?
-        </p>
-        <div class="gal-footer-links">
-          <button type="button" class="btn-editorial" data-open-contact>Nhắn TX hỏi mẫu →</button>
-          <a href={withBase('/workshop')} class="gal-text-link">Hoặc tự tay làm tại Workshop cuối tuần →</a>
-        </div>
+  <!-- 2. BỘ KIT TỰ CHẾ TÁC TẠI NHÀ (TỪ 05_Our product) — PHONG CÁCH PRODUCT SHOWCASE TỐI GIẢN -->
+  <section class="section section--cream kits-section" id="bo-kit">
+    <div class="container">
+      <div class="kits-head reveal">
+        <span class="kits-eyebrow font-display">Our Products</span>
+        <h2 class="editorial-heading">Bộ Kit <em>tự chế tác tại nhà</em></h2>
+        <p class="body-copy">Dành cho những ngày bạn muốn tự tay thư giãn kết vòng ngay tại góc bàn nhỏ của riêng mình — nhắn TX để chọn phiên bản phù hợp nhé.</p>
+      </div>
+
+      <div class="kits-stack">
+        {kits.map((kit, kIdx) => (
+          <article class:list={['kit-showcase', { 'is-reversed': kIdx % 2 === 1 }, 'reveal']} data-kit-box={kit.id}>
+            <div class="kit-media">
+              <div class="kit-main-frame">
+                <img
+                  src={withBase(kit.images[0])}
+                  alt={kit.title}
+                  class="kit-main-img"
+                  loading="lazy"
+                />
+              </div>
+              <div class="kit-thumbs">
+                {kit.images.map((src, tIdx) => (
+                  <button
+                    type="button"
+                    class:list={['kit-thumb-btn', { 'is-active': tIdx === 0 }]}
+                    data-kit-thumb={withBase(src)}
+                    aria-label={`Xem góc chụp ${tIdx + 1} của ${kit.title}`}
+                  >
+                    <img src={withBase(src)} alt={`${kit.title} ${tIdx + 1}`} loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="kit-copy">
+              <span class="kit-tag">{kit.tag}</span>
+              <h3 class="editorial-heading kit-title">{kit.title}</h3>
+              <p class="body-copy kit-sub">{kit.subtitle}</p>
+              <ul class="kit-list">
+                {kit.highlights.map((h) => (
+                  <li><span aria-hidden="true">✦</span><span>{h}</span></li>
+                ))}
+              </ul>
+              <button type="button" class="btn-editorial btn-custard" data-open-contact>
+                Nhắn TX hỏi về {kit.title} →
+              </button>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -93,6 +139,7 @@ const { categories, items } = pages.gallery;
 </BaseLayout>
 
 <script>
+  // Bộ lọc danh mục tròn
   const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const cards = document.querySelectorAll<HTMLElement>('.gal-card');
 
@@ -111,6 +158,20 @@ const { categories, items } = pages.gallery;
     });
   });
 
+  // Đổi ảnh thumbnail Bộ Kit
+  document.querySelectorAll<HTMLElement>('[data-kit-box]').forEach((box) => {
+    const mainImg = box.querySelector<HTMLImageElement>('.kit-main-img');
+    const thumbBtns = box.querySelectorAll<HTMLButtonElement>('[data-kit-thumb]');
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-kit-thumb');
+        if (mainImg && src) mainImg.src = src;
+        thumbBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+  });
+
+  // Lightbox
   const lb = document.getElementById('gal-lb');
   const lbImg = document.getElementById('gal-lb-img') as HTMLImageElement | null;
   const lbTitle = document.getElementById('gal-lb-title');
@@ -142,41 +203,69 @@ const { categories, items } = pages.gallery;
 </script>
 
 <style>
-  .filter-bar {
+  /* Danh mục tròn trực quan giống trang tham khảo */
+  .circle-filter-bar {
     display: flex;
-    flex-wrap: nowrap;
+    gap: 16px;
     overflow-x: auto;
-    gap: 10px;
-    padding-bottom: 10px;
+    padding: 4px 2px 14px;
     margin-bottom: clamp(28px, 5vw, 44px);
     scrollbar-width: none;
   }
 
-  .filter-bar::-webkit-scrollbar { display: none; }
+  .circle-filter-bar::-webkit-scrollbar { display: none; }
 
   @media (min-width: 720px) {
-    .filter-bar {
+    .circle-filter-bar {
       justify-content: center;
-      flex-wrap: wrap;
+      gap: 28px;
     }
   }
 
-  .filter-chip {
+  .circle-cat {
     flex-shrink: 0;
-    padding: 9px 18px;
-    border-radius: 999px;
-    border: 1px solid var(--rule);
-    background-color: var(--bg-blush);
-    font-size: 0.82rem;
-    color: var(--ink-secondary);
-    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 86px;
+    text-align: center;
   }
 
-  .filter-chip.is-active,
-  .filter-chip:hover {
-    background-color: var(--amber);
-    border-color: var(--amber);
-    color: #FFFFFF;
+  .circle-thumb {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    padding: 3px;
+    border: 1.5px solid var(--rule);
+    background-color: var(--bg-pure);
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.3s var(--ease-organic), box-shadow 0.3s ease;
+  }
+
+  .circle-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .circle-cat.is-active .circle-thumb,
+  .circle-cat:hover .circle-thumb {
+    border-color: var(--serenity-deep);
+    box-shadow: 0 0 0 3px var(--custard);
+    transform: translateY(-2px);
+  }
+
+  .circle-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    line-height: 1.3;
+  }
+
+  .circle-cat.is-active .circle-label {
+    color: var(--ink);
   }
 
   .masonry-grid {
@@ -196,10 +285,10 @@ const { categories, items } = pages.gallery;
     display: flex;
     flex-direction: column;
     text-align: left;
-    background-color: var(--bg-blush);
+    background-color: var(--bg-mist);
     padding: 8px 8px 14px;
     border-radius: 18px;
-    border: 1px solid rgba(201, 123, 66, 0.14);
+    border: 1px solid rgba(146, 159, 193, 0.24);
     transition: transform 0.4s var(--ease-organic), box-shadow 0.4s ease;
   }
 
@@ -234,45 +323,150 @@ const { categories, items } = pages.gallery;
   }
 
   .gal-season {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--rose-clay);
+    color: var(--serenity-deep);
   }
 
   .gal-title {
     font-family: var(--font-serif);
-    font-size: 1.12rem;
+    font-size: 1.06rem;
     font-weight: 500;
     color: var(--ink);
-    line-height: 1.28;
+    line-height: 1.32;
   }
 
-  .gal-footer-note {
-    margin-top: clamp(44px, 7vw, 72px);
-    padding: clamp(26px, 4vw, 40px);
-    border-radius: 24px;
-    background-color: var(--bg-blush);
+  /* Product Showcase Bộ Kit */
+  .kits-head {
     text-align: center;
+    max-width: 620px;
+    margin-inline: auto;
+    margin-bottom: clamp(34px, 6vw, 56px);
+  }
+
+  .kits-eyebrow {
+    display: block;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--serenity-deep);
+    margin-bottom: 6px;
+  }
+
+  .kits-head .body-copy {
+    margin-top: 12px;
+  }
+
+  .kits-stack {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 18px;
+    gap: clamp(36px, 6vw, 56px);
   }
 
-  .gal-footer-links {
+  .kit-showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    align-items: center;
+    background-color: var(--bg-pure);
+    border-radius: 26px;
+    padding: clamp(18px, 4vw, 38px);
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (min-width: 840px) {
+    .kit-showcase {
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+    }
+
+    .kit-showcase.is-reversed .kit-media {
+      order: 2;
+    }
+  }
+
+  .kit-main-frame {
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3.6;
+    background-color: var(--bg-mist);
+  }
+
+  .kit-main-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kit-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .kit-thumb-btn {
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border: 2px solid transparent;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+
+  .kit-thumb-btn.is-active,
+  .kit-thumb-btn:hover {
+    opacity: 1;
+    border-color: var(--serenity-deep);
+  }
+
+  .kit-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kit-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: var(--bg-butter);
+    color: var(--ink);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .kit-title {
+    margin-top: 12px;
+    font-size: clamp(1.7rem, 4.2vw, 2.35rem);
+  }
+
+  .kit-sub {
+    margin-top: 10px;
+  }
+
+  .kit-list {
+    list-style: none;
+    margin-block: 18px 24px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 16px 24px;
+    flex-direction: column;
+    gap: 9px;
   }
 
-  .gal-text-link {
-    font-size: 0.86rem;
-    color: var(--rose-clay);
-    border-bottom: 1px solid var(--rule-soft);
-    padding-bottom: 3px;
+  .kit-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  .kit-list li span:first-child {
+    color: var(--serenity-deep);
+    font-size: 0.72rem;
+    margin-top: 4px;
   }
 
   /* Lightbox */
@@ -298,13 +492,13 @@ const { categories, items } = pages.gallery;
   .gal-lb-backdrop {
     position: absolute;
     inset: 0;
-    background-color: rgba(54, 38, 30, 0.78);
+    background-color: rgba(34, 42, 62, 0.78);
     backdrop-filter: blur(6px);
   }
 
   .gal-lb-box {
     position: relative;
-    background-color: var(--bg-milk);
+    background-color: var(--bg-pure);
     padding: 14px;
     border-radius: 22px;
     max-width: min(92vw, 680px);
@@ -330,14 +524,14 @@ const { categories, items } = pages.gallery;
     font-size: 0.7rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--rose-clay);
+    color: var(--serenity-deep);
   }
 
   .gal-lb-box strong {
     font-family: var(--font-serif);
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 500;
-    color: var(--amber);
+    color: var(--ink);
   }
 
   .gal-lb-close {
@@ -347,7 +541,7 @@ const { categories, items } = pages.gallery;
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: rgba(253, 249, 245, 0.92);
+    background-color: rgba(254, 254, 242, 0.94);
     color: var(--ink);
     display: grid;
     place-items: center;

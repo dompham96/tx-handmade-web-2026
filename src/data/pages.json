@@ -1,31 +1,70 @@
 {
   "gallery": {
     "categories": [
-      { "id": "all", "label": "Tất cả" },
-      { "id": "coastal", "label": "Vỏ sò & Ngọc trai" },
-      { "id": "stones", "label": "Đá tự nhiên" },
-      { "id": "gold", "label": "Sắc vàng đại dương" },
-      { "id": "atelier", "label": "Phác thảo & Chế tác" }
+      { "id": "all", "label": "Tất cả", "thumb": "/images/hero-editorial.webp" },
+      { "id": "coastal", "label": "Vỏ sò & Ngọc trai", "thumb": "/images/product-pearl-gold.webp" },
+      { "id": "stones", "label": "Đá tự nhiên", "thumb": "/images/product-coral-stones.webp" },
+      { "id": "gold", "label": "Sắc vàng biển", "thumb": "/images/product-gold-charms.webp" },
+      { "id": "atelier", "label": "Phác thảo & Xưởng", "thumb": "/images/product-sketch.webp" }
     ],
     "items": [
       { "src": "/images/hero-editorial.webp", "title": "Vòng cổ Vỏ ốc Xà cừ & Ngọc trai", "category": "coastal", "season": "Coastal Collection" },
+      { "src": "/images/products/tx-product-1.webp", "title": "Thiết kế Vỏ sò Biển xanh", "category": "coastal", "season": "Coastal Collection" },
+      { "src": "/images/products/tx-product-2.webp", "title": "Ngọc trai & Sắc hè dịu nhẹ", "category": "coastal", "season": "Summer Breeze" },
       { "src": "/images/drive/about-editorial-1.webp", "title": "Nắng biển & Vỏ ốc tự nhiên", "category": "coastal", "season": "Coastal Collection" },
       { "src": "/images/drive/about-editorial-2.webp", "title": "Dây chuyền Vỏ sò Hoàng hôn", "category": "coastal", "season": "Coastal Collection" },
       { "src": "/images/product-pearl-gold.webp", "title": "Ngọc trai nước ngọt & Vỏ ốc mạ vàng", "category": "gold", "season": "Golden Tide" },
       { "src": "/images/product-gold-charms.webp", "title": "Dây chuyền Charm biển xi mạ", "category": "gold", "season": "Golden Tide" },
+      { "src": "/images/products/tx-product-3.webp", "title": "Dây chuyền Ánh vàng Thủ công", "category": "gold", "season": "Golden Tide" },
       { "src": "/images/product-conch-gold.webp", "title": "Mặt vỏ ốc mạ vàng thủ công", "category": "gold", "season": "Golden Tide" },
       { "src": "/images/product-coral-stones.webp", "title": "Đá san hô đỏ & Ngọc lam", "category": "stones", "season": "Earth & Stone" },
+      { "src": "/images/products/tx-product-4.webp", "title": "Phối hạt Đá tự nhiên Độc bản", "category": "stones", "season": "Earth & Stone" },
       { "src": "/images/hero-duo.webp", "title": "Bông tai đá tự nhiên đa sắc", "category": "stones", "season": "Earth & Stone" },
+      { "src": "/images/products/tx-product-5.webp", "title": "Trang sức Đá màu Thủ công", "category": "stones", "season": "Soft Pastel" },
       { "src": "/images/drive/course-dn-4.webp", "title": "Dây chuyền đá đỏ dáng dài", "category": "stones", "season": "Earth & Stone" },
+      { "src": "/images/products/tx-product-6.webp", "title": "Bộ sưu tập Theo mùa TX’s", "category": "coastal", "season": "Seasonal Edit" },
       { "src": "/images/drive/course-nc-1.webp", "title": "Vòng tay charm sò & đá xanh biển", "category": "coastal", "season": "Summer Breeze" },
       { "src": "/images/product-starfish.webp", "title": "Sao biển & Ngọc trai mùa hè", "category": "coastal", "season": "Summer Breeze" },
-      { "src": "/images/drive/course-dn-2.webp", "title": "Vòng cổ sò cam & ngọc trai", "category": "coastal", "season": "Summer Breeze" },
       { "src": "/images/drive/course-dn-1.webp", "title": "Bông tai ánh vàng dáng mảnh", "category": "gold", "season": "Golden Tide" },
       { "src": "/images/product-shells-card.webp", "title": "Trang sức vỏ ốc hoàn thiện trên thiệp", "category": "atelier", "season": "TX's Atelier" },
-      { "src": "/images/drive/about-hand.webp", "title": "Dây chuyền ngọc trai & charm vỏ sò", "category": "atelier", "season": "TX's Atelier" },
       { "src": "/images/product-sketch.webp", "title": "Bản phác thảo vòng cổ vỏ ốc", "category": "atelier", "season": "TX's Atelier" },
-      { "src": "/images/drive/course-dn-3.webp", "title": "Từ nét vẽ chì đến vòng tay ngọc trai", "category": "atelier", "season": "TX's Atelier" },
-      { "src": "/images/drive/course-nc-3.webp", "title": "Vòng tay hạt trong & đá hồng", "category": "stones", "season": "Soft Pastel" }
+      { "src": "/images/drive/course-dn-3.webp", "title": "Từ nét vẽ chì đến vòng tay ngọc trai", "category": "atelier", "season": "TX's Atelier" }
+    ],
+    "kits": [
+      {
+        "id": "kit-lam-khoa",
+        "tag": "Our Products · DIY Kit",
+        "title": "Bộ Kit Làm Khóa Trang Sức",
+        "subtitle": "Gọn gàng đủ mọi phụ kiện khóa cài, khoen, bi chặn & hướng dẫn thao tác chuẩn kỹ thuật tại nhà.",
+        "highlights": [
+          "Đầy đủ các nhóm đầu khóa, khoen nối và phụ kiện kim loại bền màu",
+          "Phù hợp cho người mới tập hoàn thiện vòng tay & dây chuyền tại nhà",
+          "Đóng hộp phân ngăn ngăn nắp, dễ bảo quản và mang theo"
+        ],
+        "images": [
+          "/images/products/kit-khoa-1.webp",
+          "/images/products/kit-khoa-2.webp",
+          "/images/products/kit-khoa-3.webp",
+          "/images/products/kit-khoa-4.webp"
+        ]
+      },
+      {
+        "id": "kit-tong-hop",
+        "tag": "Our Products · Full DIY Box",
+        "title": "Bộ Kit Chế Tác Tổng Hợp",
+        "subtitle": "Trọn bộ hạt đá tự nhiên, ngọc trai, charm vỏ sò cùng phụ kiện cơ bản để bạn tự do sáng tạo nhiều kiểu trang sức ngay tại nhà.",
+        "highlights": [
+          "Tuyển chọn đa dạng bảng màu đá, ngọc trai & charm biển hài hòa",
+          "Thích hợp làm quà tặng sáng tạo hoặc thực hành sau khi đi Workshop",
+          "Nhắn TX để được tư vấn phiên bản màu sắc phù hợp với gu của bạn"
+        ],
+        "images": [
+          "/images/products/kit-tonghop-1.webp",
+          "/images/products/kit-tonghop-2.webp",
+          "/images/products/kit-tonghop-3.webp",
+          "/images/products/kit-tonghop-4.webp"
+        ]
+      }
     ]
   },
   "workshop": {
