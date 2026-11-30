@@ -1,32 +1,34 @@
 :root {
-  /* Bảng màu Vàng Chanh Tươi & Xanh Biển Sáng (Sunny Yellow & Sky Blue — theo tham khảo người dùng) */
-  --yellow-bright: #FFD814;   /* Vàng nắng tươi rực cho khối nổi bật, tab active, CTA */
-  --yellow-vivid: #FFE135;    /* Vàng chanh sáng cho hover & dải nhấn */
-  --yellow-gold: #B89312;     /* Vàng mật đậm thanh lịch cho tiêu đề serif trên nền sáng */
-  --yellow-soft: #FEF9D9;     /* Nền kem vàng ấm sáng */
-  --yellow-grid: #FAF1BA;     /* Đường kẻ caro gingham mảnh nhẹ tinh tế */
+  /* Bảng màu Vàng – Ấm Chủ Đạo (85-90%) + Xanh Biển Điểm Nhấn (10-15%) */
+  --yellow-bright: #FFD814;   /* Vàng nắng tươi rực cho thẻ nổi bật, tab active, dải nhấn */
+  --yellow-vivid: #FFE135;    /* Vàng chanh sáng cho highlight */
+  --yellow-gold: #B68214;     /* Vàng mật ong ấm cho tiêu đề nhấn & chữ ấm */
+  --yellow-soft: #FEF8D8;     /* Nền kem vàng ấm sáng (gingham) */
+  --yellow-warm: #FBF0BE;     /* Nền vàng kem ấm đậm hơn 1 nấc cho hộp nội dung */
+  --yellow-border: #F2D25C;   /* Viền vàng ấm mềm mại */
 
-  --blue-vivid: #199CE0;      /* Xanh biển tươi sáng cho tem/badge, số thứ tự, link, nút */
-  --blue-deep: #117CB5;       /* Xanh biển đậm vừa khi hover (sáng sủa, không navy tối) */
-  --blue-sky: #8CD6E8;        /* Xanh trời trong trẻo cho dải xen kẽ thoáng mát */
-  --blue-ice: #E9F7FC;        /* Nền xanh trời siêu nhẹ cho hộp phụ trợ */
+  /* Màu xanh biển CHỈ dùng cho điểm nhấn ~10-15% (nút action, đề mục, badge, highlight) */
+  --blue-vivid: #199CE0;      /* Xanh biển tươi làm nút action, đề mục badge, tem số */
+  --blue-deep: #137CB4;       /* Xanh biển đậm hơn nhẹ khi hover nút/link */
 
-  /* Hệ nền sáng sủa, sạch sẽ, không tối nặng */
-  --bg-pure: #FFFFFF;         /* Trắng tinh cho thẻ nội dung & khoảng nghỉ sạch */
-  --bg-gingham: #FEF9DC;      /* Nền kem vàng có họa tiết ô gingham nhẹ */
-  --bg-mist: #EDF8FC;         /* Nền xanh trời trong trẻo */
-  --bg-gelato-soft: #FEF9DC;  /* Đồng bộ nền vàng kem */
-  --bg-petal: #E4F4FA;        /* Nền thẻ xanh trời nhẹ */
+  /* Toàn bộ bề mặt nền đều là tone Vàng – Kem Ấm (loại bỏ hoàn toàn mảng nền xanh lớn) */
+  --blue-sky: var(--yellow-border);
+  --blue-ice: #FCF4CE;        /* Hộp Bộ KIT, Lịch Workshop, Cẩm nang dùng vàng kem ấm */
+  --bg-pure: #FFFDF7;         /* Trắng kem ấm sạch để tôn ảnh sản phẩm & poster */
+  --bg-gingham: #FEF8D8;      /* Nền kem vàng có họa tiết ô gingham nhẹ */
+  --bg-mist: #FCF4CE;         /* Nền vàng kem ấm */
+  --bg-gelato-soft: #FEF8D8;  /* Đồng bộ nền kem vàng */
+  --bg-petal: #F7EAC0;        /* Nền thẻ vàng ấm dịu */
   --bg-butter: #FFD814;       /* Vàng nắng rực rỡ */
-  --bg-cocoa: #2B5E7E;        /* Nền dự phòng cho ảnh hero có lớp phủ */
+  --bg-cocoa: #4A3826;        /* Nâu ấm dự phòng dưới ảnh hero */
 
   /* Alias tương thích toàn site */
   --amalfi: var(--blue-vivid);
   --amalfi-deep: var(--ink);
-  --amalfi-dark: #1E445C;
+  --amalfi-dark: #3B2F23;
   --citrus: var(--yellow-bright);
   --citrus-deep: var(--yellow-gold);
-  --breeze: var(--blue-sky);
+  --breeze: var(--yellow-border);
   --gelato: var(--yellow-soft);
 
   --bg-milk: var(--bg-pure);
@@ -40,20 +42,20 @@
   --serenity-deep: var(--blue-deep);
   --custard: var(--yellow-bright);
   --custard-deep: var(--yellow-gold);
-  --amber: var(--blue-vivid);
-  --amber-deep: var(--blue-deep);
-  --amber-soft: var(--blue-sky);
+  --amber: var(--yellow-gold);
+  --amber-deep: #8F620B;
+  --amber-soft: var(--yellow-border);
   --rose-clay: var(--yellow-gold);
   --tx-sun: var(--yellow-bright);
 
-  /* Hệ màu chữ Đen Than ấm áp, dễ đọc, không bị xanh đen lạnh */
-  --ink: #2C3038;
-  --ink-secondary: #5B616E;
-  --ink-muted: #868D9B;
+  /* Hệ màu chữ 100% Tone Nâu Ấm (tiêu đề & văn bản ấm áp, dễ đọc, giàu chất thủ công) */
+  --ink: #3B2F23;
+  --ink-secondary: #6C5B4A;
+  --ink-muted: #988673;
 
-  --rule: rgba(44, 48, 56, 0.1);
-  --rule-soft: rgba(25, 156, 224, 0.24);
-  --rule-amber: rgba(255, 216, 20, 0.72);
+  --rule: rgba(94, 71, 44, 0.12);
+  --rule-soft: rgba(182, 130, 20, 0.28);
+  --rule-amber: rgba(255, 216, 20, 0.75);
 
   /* Hệ Typography chính thức: Temeraire (Brand/Latin) + Lora (Serif Tiếng Việt) + Montserrat (Body) */
   --font-display: 'Temeraire', 'Lora', Georgia, serif;
@@ -65,9 +67,9 @@
   --section-space: clamp(62px, 8.5vw, 104px);
   --header-h: 68px;
 
-  --shadow-soft: 0 14px 34px -16px rgba(44, 48, 56, 0.12);
-  --shadow-card: 0 10px 28px -14px rgba(184, 147, 18, 0.18);
-  --shadow-float: 0 12px 28px -6px rgba(25, 156, 224, 0.36);
+  --shadow-soft: 0 14px 34px -16px rgba(74, 56, 38, 0.13);
+  --shadow-card: 0 10px 28px -14px rgba(168, 126, 24, 0.2);
+  --shadow-float: 0 12px 28px -6px rgba(25, 156, 224, 0.4);
 
   --ease-organic: cubic-bezier(0.25, 0.8, 0.25, 1);
   --ease-editorial: var(--ease-organic);

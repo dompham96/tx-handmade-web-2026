@@ -63,26 +63,26 @@ button {
   background-color: var(--bg-pure);
 }
 
-/* Nền kem vàng có họa tiết ô caro gingham mảnh nhẹ thủ công giống trang tham khảo */
+/* Nền kem vàng có họa tiết ô caro gingham mảnh nhẹ thủ công */
 .section--cream,
 .section--gelato {
   background-color: var(--yellow-soft);
   background-image:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.56) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.56) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
-/* Dải nền xanh trời trong trẻo dùng xen kẽ tạo sự tươi mát */
+/* Nền vàng ấm nhẹ (thay thế nền xanh lớn trước đây để giữ 85-90% sắc vàng ấm áp) */
 .section--sky {
-  background-color: var(--blue-ice);
+  background-color: var(--yellow-warm);
   background-image:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.65) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(255, 255, 255, 0.65) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(255, 253, 247, 0.55) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 253, 247, 0.55) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
-/* Dải nhấn Vàng Chanh Tươi Rực cho các khối nổi bật */
+/* Dải nhấn Vàng Nắng Tươi Rực cho các khối nổi bật */
 .section--amalfi,
 .section--deep {
   background-color: var(--yellow-bright);
@@ -93,7 +93,7 @@ button {
   font-family: var(--font-display);
 }
 
-/* Tiêu đề biên tập tươi sáng, thanh lịch */
+/* Tiêu đề & chữ 100% tone nâu ấm & vàng mật ong */
 .editorial-heading {
   font-family: var(--font-serif);
   font-weight: 600;
@@ -116,7 +116,7 @@ button {
 
 .section--amalfi .editorial-heading em,
 .section--deep .editorial-heading em {
-  color: var(--blue-deep);
+  color: #7A4F08;
 }
 
 .body-copy {
@@ -128,10 +128,10 @@ button {
 
 .section--amalfi .body-copy,
 .section--deep .body-copy {
-  color: rgba(44, 48, 56, 0.88);
+  color: rgba(59, 47, 35, 0.9);
 }
 
-/* Nút chính Vàng Chanh Tươi chữ Đen Than (hoặc chuyển Xanh Biển Tươi khi hover) */
+/* Nút Action chính dùng điểm nhấn Xanh Biển Tươi (~10-15%) nổi bật trên nền vàng ấm */
 .btn-editorial {
   display: inline-flex;
   align-items: center;
@@ -140,23 +140,23 @@ button {
   min-height: 46px;
   padding: 11px 28px;
   border-radius: 999px;
-  border: 2px solid var(--yellow-bright);
-  color: var(--ink);
-  background-color: var(--yellow-bright);
+  border: 2px solid var(--blue-vivid);
+  color: #FFFFFF;
+  background-color: var(--blue-vivid);
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  box-shadow: 0 8px 20px -8px rgba(184, 147, 18, 0.42);
+  box-shadow: 0 8px 20px -8px rgba(25, 156, 224, 0.45);
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.24s ease, box-shadow 0.25s ease;
 }
 
 .btn-editorial:hover {
-  background-color: var(--blue-vivid);
-  border-color: var(--blue-vivid);
+  background-color: var(--blue-deep);
+  border-color: var(--blue-deep);
   color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -8px rgba(25, 156, 224, 0.48);
+  box-shadow: 0 12px 26px -8px rgba(19, 124, 180, 0.5);
 }
 
 .btn-outline {
@@ -187,7 +187,7 @@ button {
   background-color: var(--blue-vivid);
   border-color: var(--blue-vivid);
   color: #FFFFFF;
-  box-shadow: 0 10px 24px -8px rgba(25, 156, 224, 0.45);
+  box-shadow: 0 10px 24px -8px rgba(25, 156, 224, 0.46);
 }
 
 .btn-custard:hover {
