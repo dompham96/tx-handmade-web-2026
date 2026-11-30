@@ -19,7 +19,7 @@ function isNavActive(href: string) {
 <header class:list={['site-header', { 'is-transparent': transparent }]} id="site-header">
   <div class="container header-inner">
     <a href={withBase('/')} class="brand-wordmark" aria-label="TX's Handmade — Về trang chủ">
-      TX’s <em>Handmade</em>
+      <span class="brand-tx">TX’s</span> <em>Handmade</em>
     </a>
 
     <nav class="desktop-nav" aria-label="Điều hướng chính">
@@ -78,12 +78,14 @@ function isNavActive(href: string) {
   </div>
 </header>
 
-<!-- Mobile Hierarchical Drawer -->
+<!-- Mobile Hierarchical Drawer — Tươi sáng Vàng Kem & Trắng -->
 <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
   <div class="drawer-backdrop" data-close-drawer></div>
   <div class="drawer-panel">
     <div class="drawer-top">
-      <a href={withBase('/')} class="drawer-brand" data-close-drawer>TX’s <em>Handmade</em></a>
+      <a href={withBase('/')} class="drawer-brand" data-close-drawer>
+        <span>TX’s</span> <em>Handmade</em>
+      </a>
       <button type="button" class="drawer-close" data-close-drawer aria-label="Đóng menu">
         ✕
       </button>
@@ -144,17 +146,18 @@ function isNavActive(href: string) {
 </div>
 
 <style>
+  /* Header trắng tinh sạch sẽ giống thanh top của trang tham khảo */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 400;
     height: var(--header-h);
-    background-color: rgba(255, 253, 246, 0.96);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1.5px solid var(--rule);
-    color: var(--amalfi-deep);
-    transition: background-color 0.32s ease, border-color 0.32s ease, color 0.32s ease;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--yellow-bright);
+    color: var(--ink);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .site-header.is-transparent {
@@ -165,15 +168,16 @@ function isNavActive(href: string) {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-bottom-color: transparent;
-    color: #FFFDF6;
+    color: #FFFFFF;
   }
 
   .site-header.is-transparent.is-scrolled {
-    background-color: rgba(23, 51, 105, 0.96);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom-color: rgba(134, 197, 255, 0.25);
-    color: #FFFDF6;
+    background-color: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--yellow-bright);
+    box-shadow: 0 8px 24px -12px rgba(44, 48, 56, 0.14);
+    color: var(--ink);
   }
 
   .header-inner {
@@ -186,23 +190,33 @@ function isNavActive(href: string) {
 
   .brand-wordmark {
     font-family: var(--font-display);
-    font-size: 1.44rem;
-    font-weight: 500;
-    letter-spacing: 0.03em;
+    font-size: 1.46rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     color: inherit;
     white-space: nowrap;
   }
 
+  .site-header:not(.is-transparent) .brand-tx,
+  .site-header.is-scrolled .brand-tx {
+    color: var(--blue-vivid);
+  }
+
   .brand-wordmark em {
     font-style: italic;
-    font-weight: 400;
-    color: var(--citrus);
+    font-weight: 500;
+    color: var(--yellow-bright);
+  }
+
+  .site-header:not(.is-transparent) .brand-wordmark em,
+  .site-header.is-scrolled .brand-wordmark em {
+    color: var(--yellow-gold);
   }
 
   .desktop-nav {
     display: none;
     align-items: center;
-    gap: 34px;
+    gap: 32px;
     height: 100%;
   }
 
@@ -219,17 +233,17 @@ function isNavActive(href: string) {
     gap: 6px;
     font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: inherit;
     padding: 8px 2px;
-    border-bottom: 2px solid transparent;
+    border-bottom: 2.5px solid transparent;
     transition: color 0.2s ease, border-color 0.22s ease;
   }
 
   .nav-chevron {
     transition: transform 0.24s ease;
-    opacity: 0.78;
+    opacity: 0.75;
   }
 
   .nav-group:hover .nav-chevron,
@@ -239,17 +253,19 @@ function isNavActive(href: string) {
 
   .nav-link:hover,
   .nav-link.is-active {
-    border-bottom-color: var(--citrus);
-    color: var(--citrus);
+    border-bottom-color: var(--yellow-bright);
+    color: var(--yellow-bright);
   }
 
   .site-header:not(.is-transparent) .nav-link:hover,
-  .site-header:not(.is-transparent) .nav-link.is-active {
-    color: var(--amalfi);
-    border-bottom-color: var(--citrus);
+  .site-header:not(.is-transparent) .nav-link.is-active,
+  .site-header.is-scrolled .nav-link:hover,
+  .site-header.is-scrolled .nav-link.is-active {
+    color: var(--blue-vivid);
+    border-bottom-color: var(--yellow-bright);
   }
 
-  /* Dropdown Menu đậm sắc Amalfi Coast */
+  /* Dropdown sạch sẽ nền trắng tinh + viền vàng nắng */
   .nav-dropdown {
     position: absolute;
     top: calc(100% - 2px);
@@ -272,13 +288,13 @@ function isNavActive(href: string) {
   }
 
   .nav-dropdown-inner {
-    background-color: #FFFDF6;
-    color: var(--amalfi-deep);
-    border: 1.5px solid var(--amalfi);
-    border-top: 4px solid var(--citrus);
-    border-radius: 16px;
+    background-color: #FFFFFF;
+    color: var(--ink);
+    border: 1.5px solid rgba(25, 156, 224, 0.2);
+    border-top: 4px solid var(--yellow-bright);
+    border-radius: 18px;
     padding: 14px 16px;
-    box-shadow: 0 22px 44px -14px rgba(23, 51, 105, 0.3);
+    box-shadow: 0 20px 44px -14px rgba(44, 48, 56, 0.16);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -292,15 +308,15 @@ function isNavActive(href: string) {
   .drop-link {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--amalfi-deep);
+    color: var(--ink);
     padding: 6px 10px;
     border-radius: 10px;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   .drop-link:hover {
-    background-color: var(--bg-mist);
-    color: var(--amalfi);
+    background-color: var(--yellow-soft);
+    color: var(--blue-deep);
   }
 
   .drop-sublist {
@@ -308,7 +324,7 @@ function isNavActive(href: string) {
     flex-direction: column;
     padding: 2px 0 4px 14px;
     gap: 2px;
-    border-left: 2px solid var(--gelato);
+    border-left: 2px solid var(--blue-sky);
     margin-left: 12px;
     margin-top: 2px;
   }
@@ -323,8 +339,8 @@ function isNavActive(href: string) {
   }
 
   .drop-sublink:hover {
-    background-color: var(--bg-gelato-soft);
-    color: var(--amalfi-deep);
+    background-color: var(--blue-ice);
+    color: var(--blue-deep);
   }
 
   .menu-toggle {
@@ -348,7 +364,11 @@ function isNavActive(href: string) {
 
   .menu-line--short {
     width: 16px;
-    background-color: var(--citrus);
+    background-color: var(--blue-vivid);
+  }
+
+  .site-header.is-transparent:not(.is-scrolled) .menu-line--short {
+    background-color: var(--yellow-bright);
   }
 
   @media (min-width: 900px) {
@@ -372,7 +392,7 @@ function isNavActive(href: string) {
     }
   }
 
-  /* Mobile Drawer đậm cá tính Amalfi */
+  /* Mobile Drawer sáng sủa nền kem vàng gingham + thẻ trắng */
   .mobile-drawer {
     position: fixed;
     inset: 0;
@@ -390,7 +410,7 @@ function isNavActive(href: string) {
   .drawer-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(16, 37, 77, 0.56);
+    background: rgba(44, 48, 56, 0.36);
     backdrop-filter: blur(4px);
     opacity: 0;
     transition: opacity 0.32s ease;
@@ -406,9 +426,13 @@ function isNavActive(href: string) {
     right: 0;
     bottom: 0;
     width: min(88vw, 360px);
-    background-color: var(--amalfi-deep);
-    color: #FFFDF6;
-    padding: 20px 24px 28px;
+    background-color: var(--yellow-soft);
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+    background-size: 18px 18px;
+    color: var(--ink);
+    padding: 20px 22px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -425,18 +449,19 @@ function isNavActive(href: string) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(134, 197, 255, 0.25);
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--yellow-bright);
   }
 
   .drawer-brand {
     font-family: var(--font-display);
-    font-size: 1.4rem;
-    color: #FFFDF6;
+    font-size: 1.42rem;
+    font-weight: 600;
+    color: var(--blue-vivid);
   }
 
   .drawer-brand em {
-    color: var(--citrus);
+    color: var(--yellow-gold);
     font-style: italic;
   }
 
@@ -444,34 +469,40 @@ function isNavActive(href: string) {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: #FFFFFF;
     display: grid;
     place-items: center;
     font-size: 0.95rem;
-    color: #FFFDF6;
+    color: var(--ink);
+    box-shadow: var(--shadow-soft);
   }
 
   .drawer-nav {
     display: flex;
     flex-direction: column;
-    margin-block: 14px auto;
+    gap: 8px;
+    margin-block: 16px auto;
   }
 
   .drawer-top-link {
     font-family: var(--font-serif);
-    font-size: 1.25rem;
-    font-weight: 500;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(134, 197, 255, 0.18);
-    color: #FFFDF6;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background-color: #FFFFFF;
+    color: var(--ink);
   }
 
   .drawer-top-link.is-active {
-    color: var(--citrus);
+    background-color: var(--yellow-bright);
   }
 
   .drawer-group {
-    border-bottom: 1px solid rgba(134, 197, 255, 0.18);
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    padding: 4px 16px;
+    box-shadow: 0 4px 14px -8px rgba(44, 48, 56, 0.1);
   }
 
   .drawer-summary {
@@ -479,7 +510,7 @@ function isNavActive(href: string) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 0;
+    padding: 10px 0;
     cursor: pointer;
   }
 
@@ -489,88 +520,88 @@ function isNavActive(href: string) {
 
   .drawer-parent-link {
     font-family: var(--font-serif);
-    font-size: 1.28rem;
-    font-weight: 500;
-    color: #FFFDF6;
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--ink);
   }
 
   .drawer-summary.is-active .drawer-parent-link {
-    color: var(--citrus);
+    color: var(--blue-vivid);
   }
 
   .drawer-plus {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--yellow-soft);
     display: grid;
     place-items: center;
     font-size: 1rem;
-    color: var(--gelato);
+    color: var(--ink);
     transition: transform 0.25s ease;
   }
 
   .drawer-group[open] .drawer-plus {
     transform: rotate(45deg);
-    background-color: var(--citrus);
-    color: var(--amalfi-deep);
+    background-color: var(--blue-vivid);
+    color: #FFFFFF;
   }
 
   .drawer-children {
-    padding: 0 0 14px 12px;
+    padding: 0 0 12px 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    border-left: 2px solid var(--citrus);
-    margin-left: 4px;
-    margin-bottom: 8px;
+    gap: 7px;
+    border-left: 2.5px solid var(--yellow-bright);
+    margin-left: 2px;
+    margin-bottom: 6px;
   }
 
   .drawer-child-link {
     display: block;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    color: var(--gelato);
-    padding: 3px 0;
+    color: var(--blue-deep);
+    padding: 2px 0;
   }
 
   .drawer-subitems {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding-left: 10px;
-    margin-top: 4px;
+    gap: 3px;
+    padding-left: 8px;
+    margin-top: 3px;
   }
 
   .drawer-sublink {
-    font-size: 0.82rem;
-    color: rgba(255, 253, 246, 0.82);
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
     padding: 2px 0;
   }
 
   .drawer-footer {
-    padding-top: 18px;
-    border-top: 1px solid rgba(134, 197, 255, 0.22);
+    padding-top: 16px;
+    border-top: 1.5px solid rgba(184, 147, 18, 0.24);
     margin-top: 14px;
   }
 
   .drawer-note {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 0.9rem;
-    color: rgba(255, 253, 246, 0.8);
-    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    margin-bottom: 10px;
   }
 
   .drawer-socials {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    gap: 10px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--citrus);
+    color: var(--blue-vivid);
   }
 </style>
 

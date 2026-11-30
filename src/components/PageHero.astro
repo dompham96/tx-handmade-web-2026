@@ -63,9 +63,9 @@ const { eyebrow, titleLine1, titleItalic, description, image, imageAlt = '' } = 
     inset: 0;
     background: linear-gradient(
       to bottom,
-      rgba(23, 51, 105, 0.7) 0%,
-      rgba(46, 90, 167, 0.52) 55%,
-      rgba(23, 51, 105, 0.78) 100%
+      rgba(22, 108, 152, 0.56) 0%,
+      rgba(25, 134, 186, 0.42) 55%,
+      rgba(22, 98, 140, 0.62) 100%
     );
   }
 
@@ -80,19 +80,20 @@ const { eyebrow, titleLine1, titleItalic, description, image, imageAlt = '' } = 
 
   .sub-eyebrow {
     display: inline-block;
-    padding: 5px 14px;
+    padding: 6px 16px;
     border-radius: 999px;
-    background-color: var(--citrus);
-    color: var(--amalfi-deep);
+    background-color: var(--yellow-bright);
+    color: var(--ink);
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.18);
   }
 
   .sub-hero--with-photo .sub-eyebrow {
-    background-color: var(--citrus);
-    color: var(--amalfi-deep);
+    background-color: var(--yellow-bright);
+    color: var(--ink);
   }
 
   .sub-title {
@@ -101,23 +102,23 @@ const { eyebrow, titleLine1, titleItalic, description, image, imageAlt = '' } = 
     font-size: clamp(2.35rem, 7.2vw, 4rem);
     line-height: 1.08;
     margin-top: 14px;
-    color: var(--amalfi-deep);
+    color: var(--ink);
   }
 
   .sub-title em {
     font-style: italic;
     font-weight: 500;
-    color: var(--amalfi);
+    color: var(--yellow-gold);
   }
 
   .sub-hero--with-photo .sub-title {
-    color: #FFFDF6;
-    text-shadow: 0 4px 26px rgba(16, 37, 77, 0.45);
+    color: #FFFFFF;
+    text-shadow: 0 3px 22px rgba(17, 86, 122, 0.38);
   }
 
   .sub-hero--with-photo .sub-title em {
-    color: var(--gelato);
-    text-shadow: 0 4px 26px rgba(16, 37, 77, 0.45);
+    color: var(--yellow-bright);
+    text-shadow: 0 3px 22px rgba(17, 86, 122, 0.42);
   }
 
   .sub-desc {

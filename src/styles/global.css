@@ -63,52 +63,60 @@ button {
   background-color: var(--bg-pure);
 }
 
-.section--cream {
-  background-color: var(--bg-mist);
-}
-
+/* Nền kem vàng có họa tiết ô caro gingham mảnh nhẹ thủ công giống trang tham khảo */
+.section--cream,
 .section--gelato {
-  background-color: var(--bg-gelato-soft);
+  background-color: var(--yellow-soft);
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-.section--amalfi {
-  background-color: var(--amalfi);
-  color: #FFFDF6;
+/* Dải nền xanh trời trong trẻo dùng xen kẽ tạo sự tươi mát */
+.section--sky {
+  background-color: var(--blue-ice);
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.65) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.65) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
+/* Dải nhấn Vàng Chanh Tươi Rực cho các khối nổi bật */
+.section--amalfi,
 .section--deep {
-  background-color: var(--amalfi-deep);
-  color: #FFFDF6;
+  background-color: var(--yellow-bright);
+  color: var(--ink);
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
-/* Tiêu đề biên tập đậm đà, sắc nét trên bảng màu Amalfi Coast */
+/* Tiêu đề biên tập tươi sáng, thanh lịch */
 .editorial-heading {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2.05rem, 5.4vw, 3.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  color: var(--amalfi-deep);
+  font-size: clamp(2.05rem, 5.4vw, 3.2rem);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  color: var(--ink);
 }
 
 .editorial-heading em {
   font-style: italic;
   font-weight: 500;
-  color: var(--amalfi);
+  color: var(--yellow-gold);
 }
 
 .section--amalfi .editorial-heading,
 .section--deep .editorial-heading {
-  color: #FFFDF6;
+  color: var(--ink);
 }
 
 .section--amalfi .editorial-heading em,
 .section--deep .editorial-heading em {
-  color: var(--gelato);
+  color: var(--blue-deep);
 }
 
 .body-copy {
@@ -120,10 +128,10 @@ button {
 
 .section--amalfi .body-copy,
 .section--deep .body-copy {
-  color: rgba(255, 253, 246, 0.9);
+  color: rgba(44, 48, 56, 0.88);
 }
 
-/* Nút chính đậm cá tính — Amalfi Tile Cobalt & Citrus Zest */
+/* Nút chính Vàng Chanh Tươi chữ Đen Than (hoặc chuyển Xanh Biển Tươi khi hover) */
 .btn-editorial {
   display: inline-flex;
   align-items: center;
@@ -132,23 +140,23 @@ button {
   min-height: 46px;
   padding: 11px 28px;
   border-radius: 999px;
-  border: 1.5px solid var(--amalfi);
-  color: #FFFDF6;
-  background-color: var(--amalfi);
+  border: 2px solid var(--yellow-bright);
+  color: var(--ink);
+  background-color: var(--yellow-bright);
   font-family: var(--font-sans);
-  font-size: 0.83rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  box-shadow: 0 8px 20px -8px rgba(46, 90, 167, 0.45);
-  transition: background-color 0.26s ease, color 0.26s ease, border-color 0.26s ease, transform 0.24s ease, box-shadow 0.26s ease;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px -8px rgba(184, 147, 18, 0.42);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.24s ease, box-shadow 0.25s ease;
 }
 
 .btn-editorial:hover {
-  background-color: var(--citrus);
-  border-color: var(--citrus);
-  color: var(--amalfi-deep);
+  background-color: var(--blue-vivid);
+  border-color: var(--blue-vivid);
+  color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -8px rgba(255, 166, 43, 0.52);
+  box-shadow: 0 10px 24px -8px rgba(25, 156, 224, 0.48);
 }
 
 .btn-outline {
@@ -159,33 +167,33 @@ button {
   min-height: 46px;
   padding: 11px 26px;
   border-radius: 999px;
-  border: 1.5px solid var(--amalfi);
-  color: var(--amalfi);
-  background-color: transparent;
+  border: 1.5px solid var(--blue-vivid);
+  color: var(--blue-vivid);
+  background-color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.83rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  transition: background-color 0.26s ease, color 0.26s ease, transform 0.24s ease;
+  letter-spacing: 0.02em;
+  transition: background-color 0.24s ease, color 0.24s ease, transform 0.24s ease;
 }
 
 .btn-outline:hover {
-  background-color: var(--amalfi);
-  color: #FFFDF6;
+  background-color: var(--blue-vivid);
+  color: #FFFFFF;
   transform: translateY(-1px);
 }
 
 .btn-custard {
-  background-color: var(--citrus);
-  border-color: var(--citrus);
-  color: var(--amalfi-deep);
-  box-shadow: 0 10px 24px -8px rgba(255, 166, 43, 0.5);
+  background-color: var(--blue-vivid);
+  border-color: var(--blue-vivid);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -8px rgba(25, 156, 224, 0.45);
 }
 
 .btn-custard:hover {
-  background-color: var(--gelato);
-  border-color: var(--gelato);
-  color: var(--amalfi-deep);
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--yellow-bright);
 }
 
 .reveal {
@@ -208,6 +216,6 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--citrus);
+  outline: 2px solid var(--blue-vivid);
   outline-offset: 3px;
 }

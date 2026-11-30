@@ -182,7 +182,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   </section>
 
   <!-- 6. KHÓA HỌC 1-1 — BỐ CỤC BẤT ĐỐI XỨNG ĐƯỜNG CONG HỮU CƠ -->
-  <section id="courses" class="section section--cream courses-section">
+  <section id="courses" class="section section--sky courses-section">
     <div class="container">
       <div class="courses-split">
         <div class="courses-left reveal">
@@ -236,7 +236,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   <!-- 7. HỢP TÁC B2B — 1 HÌNH LỚN CHẠY SLIDE GIỐNG ẢNH BÌA, TITLE THAY ĐỔI THEO TỪNG HÌNH -->
   <section id="b2b" class="b2b-hero-band" aria-label="Hợp tác sự kiện B2B">
     <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,0 L1440,0 L1440,36 C1160,72 880,6 540,42 C280,70 110,24 0,40 Z" fill="var(--bg-mist)" />
+      <path d="M0,0 L1440,0 L1440,36 C1160,72 880,6 540,42 C280,70 110,24 0,40 Z" fill="var(--blue-ice)" />
     </svg>
 
     <div class="b2b-slides" id="b2b-slides">
@@ -291,7 +291,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     </div>
 
     <svg class="wave-bottom" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,38 C300,78 600,6 920,44 C1160,72 1320,24 1440,36 L1440,72 L0,72 Z" fill="var(--amalfi-deep)" />
+      <path d="M0,38 C300,78 600,6 920,44 C1160,72 1320,24 1440,36 L1440,72 L0,72 Z" fill="var(--yellow-soft)" />
     </svg>
   </section>
 
@@ -814,18 +814,18 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   .window-outer {
     display: block;
     width: 100%;
-    padding: 7px;
-    border: 2px solid var(--amalfi);
+    padding: 8px;
+    border: 2px solid #FFFFFF;
     border-radius: 999px 999px 24px 24px;
-    background-color: var(--bg-pure);
-    box-shadow: var(--shadow-soft);
+    background-color: #FFFFFF;
+    box-shadow: 0 14px 32px -14px rgba(184, 147, 18, 0.24);
     transition: border-color 0.35s ease, box-shadow 0.35s ease;
   }
 
   .window-item:hover .window-outer,
   .window-item.is-center .window-outer {
-    border-color: var(--citrus);
-    box-shadow: 0 22px 46px -14px rgba(46, 90, 167, 0.36);
+    border-color: var(--blue-vivid);
+    box-shadow: 0 20px 42px -14px rgba(25, 156, 224, 0.3);
   }
 
   .window-inner {
@@ -834,7 +834,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     aspect-ratio: 3 / 3.9;
     border-radius: 999px 999px 18px 18px;
     overflow: hidden;
-    background-color: var(--bg-petal);
+    background-color: var(--blue-ice);
   }
 
   .window-inner img {
@@ -853,8 +853,8 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 600;
-    font-size: 1.12rem;
-    color: var(--amalfi-deep);
+    font-size: 1.08rem;
+    color: var(--ink);
   }
 
   /* ================= 4. KHOẢNG NGHỈ THỊ GIÁC TRƯỚC WORKSHOP ================= */
@@ -865,7 +865,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     display: grid;
     place-items: center;
     overflow: hidden;
-    background-color: var(--amalfi-deep);
+    background-color: var(--bg-cocoa);
   }
 
   .interlude-bg {
@@ -880,14 +880,14 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   .interlude-veil {
     position: absolute;
     inset: 0;
-    background: rgba(23, 51, 105, 0.54);
+    background: rgba(24, 96, 134, 0.44);
   }
 
   .interlude-content {
     position: relative;
     z-index: 2;
     text-align: center;
-    color: var(--bg-pure);
+    color: #FFFFFF;
     max-width: 700px;
     padding-block: 76px;
   }
@@ -898,17 +898,20 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     font-size: clamp(1.5rem, 4.4vw, 2.4rem);
     font-weight: 400;
     line-height: 1.35;
-    text-shadow: 0 3px 24px rgba(16, 37, 77, 0.42);
+    text-shadow: 0 3px 20px rgba(17, 72, 102, 0.36);
   }
 
   .interlude-caption {
     display: inline-block;
     margin-top: 16px;
-    font-size: 0.76rem;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background-color: var(--yellow-bright);
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--citrus);
+    color: var(--ink);
   }
 
   /* ================= 5. WORKSHOP: 3 THẺ VÒM MỘC MẠC ================= */
@@ -936,14 +939,15 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     text-align: center;
     border-radius: 999px 999px 22px 22px;
     overflow: hidden;
-    background-color: var(--bg-mist);
-    border: 1.5px solid var(--amalfi);
+    background-color: var(--yellow-soft);
+    border: 2px solid var(--yellow-bright);
+    box-shadow: var(--shadow-card);
     transition: transform 0.45s var(--ease-organic), box-shadow 0.45s ease;
   }
 
   .ws-arch-card:hover {
     transform: translateY(-5px);
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 18px 36px -14px rgba(184, 147, 18, 0.28);
   }
 
   @media (min-width: 760px) {
@@ -965,7 +969,7 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     width: 100%;
     aspect-ratio: 1 / 1.05;
     overflow: hidden;
-    background-color: var(--bg-petal);
+    background-color: #FFFFFF;
   }
 
   .ws-arch-photo img {
@@ -984,13 +988,14 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    background-color: #FFFFFF;
   }
 
   .ws-card-title {
     font-family: var(--font-serif);
-    font-size: 1.32rem;
+    font-size: 1.28rem;
     font-weight: 600;
-    color: var(--amalfi-deep);
+    color: var(--ink);
     line-height: 1.25;
   }
 
@@ -1023,11 +1028,11 @@ const b2bGroup = showcases.find((g) => g.id === 'b2b')!;
   }
 
   .courses-outline-box {
-    border: 2px solid var(--amalfi);
-    border-left: 6px solid var(--citrus);
+    border: 2px solid var(--blue-sky);
+    border-left: 6px solid var(--yellow-bright);
     border-radius: 22px 120px 22px 22px;
     padding: clamp(26px, 4.5vw, 42px) clamp(24px, 4vw, 38px);
-    background-color: var(--bg-pure);
+    background-color: #FFFFFF;
     box-shadow: var(--shadow-soft);
   }
 

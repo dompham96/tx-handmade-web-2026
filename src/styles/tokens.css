@@ -1,48 +1,59 @@
 :root {
-  /* Bảng màu chính thức mới của TX's Handmade (Amalfi Coast — đậm đà & cá tính) */
-  --amalfi: #2E5AA7;        /* Amalfi Tile — Xanh Cobalt đậm chủ đạo */
-  --amalfi-deep: #173369;   /* Cobalt sâu cho chữ chính & nền tương phản */
-  --amalfi-dark: #10254D;   /* Xanh đêm Địa Trung Hải */
-  --citrus: #FFA62B;        /* Citrus Zest — Vàng Cam Chanh đậm nắng */
-  --citrus-deep: #D98008;   /* Cam Chanh đậm cho text/hover trên nền sáng */
-  --breeze: #86C5FF;        /* Sea Breeze — Xanh trời biển tươi sáng */
-  --gelato: #F8E6A0;        /* Cream Gelato — Vàng kem ấm áp đậm sắc */
+  /* Bảng màu Vàng Chanh Tươi & Xanh Biển Sáng (Sunny Yellow & Sky Blue — theo tham khảo người dùng) */
+  --yellow-bright: #FFD814;   /* Vàng nắng tươi rực cho khối nổi bật, tab active, CTA */
+  --yellow-vivid: #FFE135;    /* Vàng chanh sáng cho hover & dải nhấn */
+  --yellow-gold: #B89312;     /* Vàng mật đậm thanh lịch cho tiêu đề serif trên nền sáng */
+  --yellow-soft: #FEF9D9;     /* Nền kem vàng ấm sáng */
+  --yellow-grid: #FAF1BA;     /* Đường kẻ caro gingham mảnh nhẹ tinh tế */
 
-  /* Hệ nền chuyển nhịp rõ ràng, có chiều sâu, không bị pastel nhạt */
-  --bg-pure: #FFFDF6;       /* Trắng kem sáng để tôn ảnh sản phẩm & poster */
-  --bg-mist: #EBF4FF;       /* Nền xanh Sea Breeze trong trẻo */
-  --bg-gelato-soft: #FDF3CC;/* Nền vàng Cream Gelato ấm nắng */
-  --bg-petal: #DCEBFF;      /* Nền thẻ xanh nhấn */
-  --bg-butter: #F8E6A0;     /* Cream Gelato nguyên bản */
-  --bg-cocoa: #173369;      /* Khối nền tối cá tính Amalfi Deep */
+  --blue-vivid: #199CE0;      /* Xanh biển tươi sáng cho tem/badge, số thứ tự, link, nút */
+  --blue-deep: #117CB5;       /* Xanh biển đậm vừa khi hover (sáng sủa, không navy tối) */
+  --blue-sky: #8CD6E8;        /* Xanh trời trong trẻo cho dải xen kẽ thoáng mát */
+  --blue-ice: #E9F7FC;        /* Nền xanh trời siêu nhẹ cho hộp phụ trợ */
 
-  /* Alias đồng bộ toàn bộ component & trang phụ */
+  /* Hệ nền sáng sủa, sạch sẽ, không tối nặng */
+  --bg-pure: #FFFFFF;         /* Trắng tinh cho thẻ nội dung & khoảng nghỉ sạch */
+  --bg-gingham: #FEF9DC;      /* Nền kem vàng có họa tiết ô gingham nhẹ */
+  --bg-mist: #EDF8FC;         /* Nền xanh trời trong trẻo */
+  --bg-gelato-soft: #FEF9DC;  /* Đồng bộ nền vàng kem */
+  --bg-petal: #E4F4FA;        /* Nền thẻ xanh trời nhẹ */
+  --bg-butter: #FFD814;       /* Vàng nắng rực rỡ */
+  --bg-cocoa: #2B5E7E;        /* Nền dự phòng cho ảnh hero có lớp phủ */
+
+  /* Alias tương thích toàn site */
+  --amalfi: var(--blue-vivid);
+  --amalfi-deep: var(--ink);
+  --amalfi-dark: #1E445C;
+  --citrus: var(--yellow-bright);
+  --citrus-deep: var(--yellow-gold);
+  --breeze: var(--blue-sky);
+  --gelato: var(--yellow-soft);
+
   --bg-milk: var(--bg-pure);
-  --bg-blush: var(--bg-gelato-soft);
+  --bg-blush: var(--bg-gingham);
   --bg-white: var(--bg-pure);
-  --bg-cream: var(--bg-mist);
+  --bg-cream: var(--bg-gingham);
   --bg-sand: var(--bg-petal);
   --bg-espresso: var(--bg-cocoa);
 
-  /* Alias sắc nhấn tương thích toàn site */
-  --serenity: var(--amalfi);
-  --serenity-deep: var(--amalfi-deep);
-  --custard: var(--citrus);
-  --custard-deep: var(--citrus-deep);
-  --amber: var(--amalfi);
-  --amber-deep: var(--amalfi-deep);
-  --amber-soft: var(--breeze);
-  --rose-clay: var(--citrus-deep);
-  --tx-sun: var(--citrus);
+  --serenity: var(--blue-vivid);
+  --serenity-deep: var(--blue-deep);
+  --custard: var(--yellow-bright);
+  --custard-deep: var(--yellow-gold);
+  --amber: var(--blue-vivid);
+  --amber-deep: var(--blue-deep);
+  --amber-soft: var(--blue-sky);
+  --rose-clay: var(--yellow-gold);
+  --tx-sun: var(--yellow-bright);
 
-  /* Hệ màu chữ Cobalt đậm sắc nét, tương phản cao chuẩn WCAG AAA/AA */
-  --ink: #173369;
-  --ink-secondary: #374E78;
-  --ink-muted: #5F749C;
+  /* Hệ màu chữ Đen Than ấm áp, dễ đọc, không bị xanh đen lạnh */
+  --ink: #2C3038;
+  --ink-secondary: #5B616E;
+  --ink-muted: #868D9B;
 
-  --rule: rgba(46, 90, 167, 0.16);
-  --rule-soft: rgba(46, 90, 167, 0.32);
-  --rule-amber: rgba(255, 166, 43, 0.55);
+  --rule: rgba(44, 48, 56, 0.1);
+  --rule-soft: rgba(25, 156, 224, 0.24);
+  --rule-amber: rgba(255, 216, 20, 0.72);
 
   /* Hệ Typography chính thức: Temeraire (Brand/Latin) + Lora (Serif Tiếng Việt) + Montserrat (Body) */
   --font-display: 'Temeraire', 'Lora', Georgia, serif;
@@ -51,11 +62,12 @@
 
   --container-max: 1160px;
   --gutter: clamp(20px, 5vw, 48px);
-  --section-space: clamp(64px, 8.5vw, 108px);
+  --section-space: clamp(62px, 8.5vw, 104px);
   --header-h: 68px;
 
-  --shadow-soft: 0 20px 44px -18px rgba(23, 51, 105, 0.18);
-  --shadow-float: 0 14px 32px -8px rgba(23, 51, 105, 0.34);
+  --shadow-soft: 0 14px 34px -16px rgba(44, 48, 56, 0.12);
+  --shadow-card: 0 10px 28px -14px rgba(184, 147, 18, 0.18);
+  --shadow-float: 0 12px 28px -6px rgba(25, 156, 224, 0.36);
 
   --ease-organic: cubic-bezier(0.25, 0.8, 0.25, 1);
   --ease-editorial: var(--ease-organic);

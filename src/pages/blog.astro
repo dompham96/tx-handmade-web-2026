@@ -192,8 +192,7 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
 
 <style>
   .blog-subnav {
-    background-color: var(--amalfi-deep);
-    border-bottom: 3px solid var(--citrus);
+    background-color: var(--yellow-bright);
     padding-block: 14px;
   }
 
@@ -201,41 +200,40 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px 14px;
+    gap: 10px 12px;
   }
 
   .subnav-pill {
-    padding: 7px 16px;
+    padding: 7px 18px;
     border-radius: 999px;
-    background-color: rgba(255, 253, 246, 0.12);
-    border: 1px solid rgba(134, 197, 255, 0.35);
-    color: #FFFDF6;
+    background-color: #FFFFFF;
+    color: var(--ink);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 700;
+    box-shadow: 0 4px 12px -6px rgba(44, 48, 56, 0.2);
     transition: all 0.2s ease;
   }
 
   .subnav-pill:hover {
-    background-color: var(--citrus);
-    border-color: var(--citrus);
-    color: var(--amalfi-deep);
+    background-color: var(--blue-vivid);
+    color: #FFFFFF;
   }
 
   .blog-badge {
     display: inline-block;
     padding: 5px 14px;
     border-radius: 999px;
-    background-color: var(--amalfi);
-    color: #FFFDF6;
+    background-color: var(--blue-vivid);
+    color: #FFFFFF;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
   .blog-badge--deep {
-    background-color: var(--amalfi-deep);
-    color: var(--gelato);
+    background-color: var(--blue-vivid);
+    color: #FFFFFF;
   }
 
   .blog-head {
@@ -280,26 +278,27 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
   }
 
   .post-card {
-    background-color: #FFFDF6;
-    border: 1.5px solid var(--rule-soft);
+    background-color: #FFFFFF;
+    border: 1.5px solid rgba(44, 48, 56, 0.08);
     border-radius: 22px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    box-shadow: var(--shadow-soft);
     transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
   }
 
   .post-card:hover {
     transform: translateY(-4px);
-    border-color: var(--amalfi);
-    box-shadow: var(--shadow-soft);
+    border-color: var(--yellow-bright);
+    box-shadow: var(--shadow-card);
   }
 
   .post-cover {
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background-color: var(--bg-mist);
+    background-color: var(--yellow-soft);
   }
 
   .post-cover img {
@@ -319,11 +318,12 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
     top: 14px;
     padding: 5px 14px;
     border-radius: 999px;
-    background-color: var(--amalfi-deep);
-    color: var(--citrus);
+    background-color: var(--blue-vivid);
+    color: #FFFFFF;
     font-size: 0.74rem;
     font-weight: 700;
-    border: 1.5px solid #FFFDF6;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 14px rgba(25, 156, 224, 0.34);
   }
 
   .post-body {
@@ -339,14 +339,14 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--citrus-deep);
+    color: var(--yellow-gold);
   }
 
   .post-title {
     font-family: var(--font-serif);
     font-size: 1.24rem;
     font-weight: 600;
-    color: var(--amalfi-deep);
+    color: var(--ink);
     line-height: 1.32;
   }
 
@@ -359,25 +359,25 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
     padding-top: 8px;
     font-size: 0.84rem;
     font-weight: 700;
-    color: var(--amalfi);
+    color: var(--blue-vivid);
   }
 
   /* TikTok Section */
   .tiktok-block {
     margin-top: clamp(44px, 6vw, 68px);
     padding-top: clamp(36px, 5vw, 52px);
-    border-top: 1.5px solid rgba(46, 90, 167, 0.2);
+    border-top: 2px dashed rgba(184, 147, 18, 0.32);
   }
 
   .tiktok-heading {
     font-family: var(--font-serif);
     font-size: clamp(1.65rem, 4vw, 2.25rem);
     font-weight: 600;
-    color: var(--amalfi-deep);
+    color: var(--ink);
   }
 
   .tiktok-heading em {
-    color: var(--amalfi);
+    color: var(--blue-vivid);
   }
 
   .blog-filters {
@@ -389,18 +389,19 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
   .blog-chip {
     padding: 8px 18px;
     border-radius: 999px;
-    border: 1.5px solid var(--amalfi);
-    background-color: #FFFDF6;
+    border: 1.5px solid rgba(44, 48, 56, 0.12);
+    background-color: #FFFFFF;
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--amalfi-deep);
+    color: var(--ink);
     transition: all 0.22s ease;
   }
 
   .blog-chip.is-active,
   .blog-chip:hover {
-    background-color: var(--amalfi);
-    color: #FFFDF6;
+    background-color: var(--blue-vivid);
+    border-color: var(--blue-vivid);
+    color: #FFFFFF;
   }
 
   .tiktok-grid {
@@ -417,10 +418,11 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
   }
 
   .video-card {
-    background-color: #FFFDF6;
+    background-color: #FFFFFF;
     border-radius: 18px;
     overflow: hidden;
-    border: 1.5px solid var(--rule-soft);
+    border: 1.5px solid rgba(44, 48, 56, 0.08);
+    box-shadow: var(--shadow-soft);
     display: flex;
     flex-direction: column;
     transition: transform 0.25s ease, border-color 0.25s ease;
@@ -428,7 +430,7 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
 
   .video-card:hover {
     transform: translateY(-3px);
-    border-color: var(--amalfi);
+    border-color: var(--blue-vivid);
   }
 
   .video-thumb {
@@ -452,15 +454,16 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
     position: absolute;
     right: 12px;
     bottom: 12px;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background-color: var(--citrus);
-    color: var(--amalfi-deep);
+    background-color: var(--yellow-bright);
+    color: var(--ink);
+    border: 2px solid #FFFFFF;
     display: grid;
     place-items: center;
     font-size: 0.78rem;
-    box-shadow: 0 6px 16px rgba(16, 37, 77, 0.35);
+    box-shadow: 0 6px 16px rgba(44, 48, 56, 0.24);
   }
 
   .video-meta {
@@ -472,7 +475,7 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--amalfi);
+    color: var(--blue-vivid);
   }
 
   .video-meta h4 {
@@ -480,7 +483,7 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
     font-family: var(--font-serif);
     font-size: 0.96rem;
     font-weight: 600;
-    color: var(--amalfi-deep);
+    color: var(--ink);
     line-height: 1.4;
   }
 
@@ -491,8 +494,8 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
     gap: 28px;
     padding: clamp(24px, 4.5vw, 42px);
     border-radius: 26px;
-    background-color: var(--bg-mist);
-    border: 2px solid var(--amalfi);
+    background-color: var(--blue-ice);
+    border: 2px solid var(--blue-sky);
     align-items: center;
   }
 
@@ -506,6 +509,7 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
   .handbook-cover {
     border-radius: 18px;
     overflow: hidden;
+    border: 3px solid #FFFFFF;
     box-shadow: var(--shadow-soft);
   }
 
@@ -521,11 +525,11 @@ const techniquePosts = posts.filter((p) => p.category === 'ky-thuat');
     display: flex;
     gap: 10px;
     font-size: 0.9rem;
-    color: var(--amalfi-deep);
+    color: var(--ink);
   }
 
   .handbook-list li span:first-child {
-    color: var(--citrus-deep);
+    color: var(--blue-vivid);
   }
 
   .handbook-actions {

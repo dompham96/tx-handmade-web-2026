@@ -5,22 +5,26 @@ import { withBase } from '../utils/paths';
 
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand-col">
-        <a href={withBase('/')} class="footer-brand">TX’s <em>Handmade</em></a>
-        <p class="footer-tagline">{site.brand.tagline}</p>
-        <p class="footer-hotline">
+    <!-- Dải liên kết mạng xã hội vàng nắng + nút tròn trắng tươi sáng theo cảm hứng trang tham khảo -->
+    <div class="footer-yellow-pill">
+      <div class="footer-pill-left">
+        <a href={withBase('/')} class="footer-brand">
+          <span>TX’s</span> <em>Handmade</em>
+        </a>
+        <span class="footer-hotline">
           Hotline / Zalo: <a href={site.contact.zaloUrl} target="_blank" rel="noopener noreferrer">{site.contact.hotline}</a>
-        </p>
-        <div class="footer-socials">
-          <a href={site.contact.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a>
-          <span aria-hidden="true">·</span>
-          <a href={site.contact.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
-          <span aria-hidden="true">·</span>
-          <a href={site.contact.tiktokUrl} target="_blank" rel="noopener noreferrer">TikTok</a>
-        </div>
+        </span>
       </div>
 
+      <div class="footer-social-circles">
+        <a href={site.contact.zaloUrl} target="_blank" rel="noopener noreferrer" class="social-circle">Zalo</a>
+        <a href={site.contact.facebookUrl} target="_blank" rel="noopener noreferrer" class="social-circle">FB</a>
+        <a href={site.contact.instagramUrl} target="_blank" rel="noopener noreferrer" class="social-circle">IG</a>
+        <a href={site.contact.tiktokUrl} target="_blank" rel="noopener noreferrer" class="social-circle">TikTok</a>
+      </div>
+    </div>
+
+    <div class="footer-card-grid">
       {site.nav.map((col) => (
         <div class="footer-col">
           <a href={withBase(col.href)} class="footer-col-title">{col.label}</a>
@@ -45,113 +49,159 @@ import { withBase } from '../utils/paths';
 </footer>
 
 <style>
+  /* Footer nền kem vàng gingham sáng sủa + dải vàng chanh rực rỡ & nút tròn trắng xanh biển */
   .site-footer {
-    background-color: var(--amalfi-deep);
-    color: #FFFDF6;
-    border-top: 4px solid var(--citrus);
-    padding-top: clamp(56px, 7vw, 84px);
-    padding-bottom: clamp(82px, 9vw, 96px);
+    background-color: var(--yellow-soft);
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.58) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(255, 255, 255, 0.58) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    padding-top: clamp(46px, 6vw, 68px);
+    padding-bottom: clamp(78px, 9vw, 94px);
   }
 
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .footer-yellow-pill {
+    background-color: var(--yellow-bright);
+    border-radius: 22px;
+    padding: clamp(20px, 3.2vw, 28px) clamp(22px, 4vw, 36px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: var(--shadow-card);
   }
 
-  @media (min-width: 720px) {
-    .footer-grid {
-      grid-template-columns: 1.5fr repeat(4, 1fr);
-      gap: 28px;
+  @media (min-width: 760px) {
+    .footer-yellow-pill {
+      flex-direction: row;
+    }
+  }
+
+  .footer-pill-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  @media (min-width: 760px) {
+    .footer-pill-left {
+      align-items: flex-start;
     }
   }
 
   .footer-brand {
     font-family: var(--font-display);
-    font-size: 2.1rem;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    color: #FFFDF6;
-    display: inline-block;
+    font-size: 1.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .footer-brand span {
+    color: var(--blue-deep);
   }
 
   .footer-brand em {
     font-style: italic;
-    color: var(--citrus);
-  }
-
-  .footer-tagline {
-    margin-top: 10px;
-    font-size: 0.87rem;
-    color: rgba(255, 253, 246, 0.82);
-    max-width: 34ch;
-    line-height: 1.75;
   }
 
   .footer-hotline {
-    margin-top: 14px;
     font-size: 0.85rem;
-    color: var(--gelato);
+    font-weight: 500;
+    color: var(--ink);
   }
 
   .footer-hotline a {
-    font-weight: 600;
-    color: var(--citrus);
+    font-weight: 700;
+    color: var(--blue-deep);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  .footer-socials {
+  .footer-social-circles {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--breeze);
-    margin-top: 16px;
   }
 
-  .footer-socials a:hover {
-    color: var(--citrus);
+  .social-circle {
+    min-width: 48px;
+    height: 48px;
+    padding-inline: 12px;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    color: var(--blue-vivid);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 14px -6px rgba(44, 48, 56, 0.2);
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  }
+
+  .social-circle:hover {
+    background-color: var(--blue-vivid);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  .footer-card-grid {
+    margin-top: 26px;
+    background-color: #FFFFFF;
+    border-radius: 22px;
+    padding: clamp(24px, 4vw, 36px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 20px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (min-width: 760px) {
+    .footer-card-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
   }
 
   .footer-col-title {
     display: inline-block;
     font-family: var(--font-serif);
-    font-size: 1.05rem;
+    font-size: 1.06rem;
     font-weight: 600;
-    color: var(--gelato);
-    margin-bottom: 12px;
+    color: var(--yellow-gold);
+    margin-bottom: 10px;
   }
 
   .footer-col-title:hover {
-    color: var(--citrus);
+    color: var(--blue-vivid);
   }
 
   .footer-col-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
 
   .footer-col-list a {
     font-size: 0.84rem;
-    color: rgba(255, 253, 246, 0.8);
+    color: var(--ink-secondary);
     transition: color 0.2s ease, padding-left 0.2s ease;
   }
 
   .footer-col-list a:hover {
-    color: var(--citrus);
+    color: var(--blue-vivid);
     padding-left: 3px;
   }
 
   .footer-bottom {
-    margin-top: 42px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(134, 197, 255, 0.22);
+    margin-top: 24px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -160,18 +210,17 @@ import { withBase } from '../utils/paths';
   }
 
   .footer-copy {
-    font-size: 0.76rem;
-    color: rgba(255, 253, 246, 0.65);
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
   }
 
   .footer-gallery-link {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--breeze);
-    letter-spacing: 0.06em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--blue-vivid);
   }
 
   .footer-gallery-link:hover {
-    color: var(--citrus);
+    text-decoration: underline;
   }
 </style>
